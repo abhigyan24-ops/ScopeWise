@@ -3,11 +3,11 @@
 tiers:
   small:
     backend: ollama
-    id: TODO_SMALL_OLLAMA_TAG      # e.g. a 1B-4B Q4 model you pulled
+    id: llama3.2:3b-instruct-q4_K_M      # e.g. a 1B-4B Q4 model you pulled
     max_tokens: 400
   large:
     backend: ollama
-    id: TODO_LARGE_OLLAMA_TAG      # e.g. a 7B-8B Q4 model that fits your GPU
+    id: qwen2.5:7b-instruct-q4_K_M      # e.g. a 7B-8B Q4 model that fits your GPU
     max_tokens: 500
 embedder:
   name: BAAI/bge-small-en-v1.5
