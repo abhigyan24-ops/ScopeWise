@@ -1,0 +1,7 @@
+numpy
+pyyaml
+requests
+boto3
+sentence-transformers
+streamlit
+pytest

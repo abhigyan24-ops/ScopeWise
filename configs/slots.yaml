@@ -1,0 +1,12 @@
+# Example for the fictional company in the seed policies. Align with YOUR fact sheet.
+slots:
+  grade:
+    patterns: ['grade\s*[-:]?\s*(\d+)', '\bg(\d)\b']
+    ask: "Which grade are you (for example Grade 3)?"
+  city_tier:
+    patterns: ['tier\s*[-:]?\s*(\d)']
+    ask: "Which city tier is it (Tier 1, 2 or 3)?"
+categories:
+  meals:    {keywords: [meal, food, lunch, dinner, breakfast, per diem], requires: [grade, city_tier]}
+  internet: {keywords: [internet, broadband, wifi, wi-fi], requires: [grade]}
+  claims:   {keywords: [submit, deadline, receipt, approval, reimburse], requires: []}

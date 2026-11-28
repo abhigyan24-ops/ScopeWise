@@ -1,0 +1,11 @@
+# Every value here is an assumption YOU choose and state openly in the deck.
+gpu_watts: TODO                # measured or rated draw while the GPU is busy
+cpu_watts: TODO                # draw for CPU-only work
+kwh_price_usd: TODO            # electricity price per kWh in USD
+hw_price_usd: TODO             # laptop price in USD
+hw_life_hours: TODO            # assumed useful life in hours
+utilization: TODO              # fraction of life hours the machine is busy (0-1)
+employees: TODO                # assumed company size for the scale scenario
+convs_per_employee_month: TODO # assumed HR-bot conversations per employee per month
+monthly_infra_usd: TODO        # assumed hosting cost per month (0 if purely local, state it)
+ingest_amortize_convs: TODO    # conversations over which one-time ingestion cost is spread

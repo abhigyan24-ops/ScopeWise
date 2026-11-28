@@ -1,0 +1,13 @@
+# DEV-WIRING ONLY. These are placeholders so smoke tests and prompt debugging can run on the second laptop.
+# They are NOT measurements and NOT results. Use with:  GALENT_ASSUMPTIONS=configs/assumptions_4050.yaml
+# The headline numbers come only from configs/assumptions.yaml filled on the machine that runs the final evaluation.
+gpu_watts: 1
+cpu_watts: 1
+kwh_price_usd: 0.0
+hw_price_usd: 1
+hw_life_hours: 1000
+utilization: 0.5
+employees: 1
+convs_per_employee_month: 1
+monthly_infra_usd: 0
+ingest_amortize_convs: 1

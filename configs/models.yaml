@@ -1,0 +1,15 @@
+# Both tiers run on Ollama. Fill the two tags from `ollama list`.
+# "large" is a bigger LOCAL model. Stage 9 (optional, last) switches it to Bedrock.
+tiers:
+  small:
+    backend: ollama
+    id: TODO_SMALL_OLLAMA_TAG      # e.g. a 1B-4B Q4 model you pulled
+    max_tokens: 400
+  large:
+    backend: ollama
+    id: TODO_LARGE_OLLAMA_TAG      # e.g. a 7B-8B Q4 model that fits your GPU
+    max_tokens: 500
+embedder:
+  name: BAAI/bge-small-en-v1.5
+reranker:
+  name: cross-encoder/ms-marco-MiniLM-L-6-v2

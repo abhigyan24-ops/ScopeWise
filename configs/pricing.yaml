@@ -1,0 +1,9 @@
+# USD per 1,000,000 tokens, on-demand LIST price (never your credit-discounted bill).
+# Copy from the official Bedrock pricing page for your model and region.
+hosted:
+  TODO_BEDROCK_MODEL_ID:       # must equal tiers.large.id in models.yaml
+    in: TODO
+    out: TODO
+    source: TODO               # URL of the pricing page
+    checked: TODO              # date you checked it
+usd_per_inr: TODO              # state the rate you used
