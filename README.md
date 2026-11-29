@@ -35,15 +35,25 @@ python eval/run_eval.py --split heldout --confirm-heldout --configs B0 ALL --rep
 
 ## Results
 
-Results are from the **dev split** (tuning set — not a final test). The final held-out test has not been run yet.
+**Label: dev (tuning set — not a final test). 1 repeat. Held-out test not yet run.**  
+Machine: RTX 5050 laptop. Both model tiers run locally (Llama 3.2 3B small, Qwen 2.5 7B large).
 
 | Metric | B0 (baseline) | ALL (optimised) |
 |---|---|---|
-| Cost per conversation (USD) | \$0.000587 | \$0.000406 |
-| Cost saving vs B0 | — | ~31% |
+| Conversations | 26 | 26 |
+| Turns | 31 | 31 |
+| Turn accuracy | 77.4% (24 / 31) | 77.4% (24 / 31) |
+| **Conv accuracy** | **73.1% (19 / 26)** | **73.1% (19 / 26)** |
+| Cost per conversation (USD) | \$0.000144 | \$0.000107 |
+| Cost per correct conv (USD) | \$0.000196 | \$0.000146 |
+| Avg latency per turn (s) | 2.84 | 2.11 |
+| Cache hit rate | 0% | 0% |
+| Escalation rate | 0% | 0% |
 
-> **Label:** dev smoke run, 1 repeat each. Full eval (3 repeats, held-out) pending.  
-> Models run locally on the engine laptop. No external API calls.
+ALL is **26% cheaper** per conversation and **26% faster** than B0, with identical accuracy on dev.  
+Cache hit rate is 0% because dev questions do not repeat within one run.
+
+> These are results on the tuning set, not a final test. The accuracy rule (ALL ≥ B0 on fully correct held-out conversations) has not been evaluated yet.
 
 ## Cost assumptions
 
