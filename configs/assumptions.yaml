@@ -1,11 +1,11 @@
 # Every value here is an assumption YOU choose and state openly in the deck.
-gpu_watts: TODO                # measured or rated draw while the GPU is busy
-cpu_watts: TODO                # draw for CPU-only work
-kwh_price_usd: TODO            # electricity price per kWh in USD
-hw_price_usd: TODO             # laptop price in USD
-hw_life_hours: TODO            # assumed useful life in hours
-utilization: TODO              # fraction of life hours the machine is busy (0-1)
-employees: TODO                # assumed company size for the scale scenario
-convs_per_employee_month: TODO # assumed HR-bot conversations per employee per month
-monthly_infra_usd: TODO        # assumed hosting cost per month (0 if purely local, state it)
-ingest_amortize_convs: TODO    # conversations over which one-time ingestion cost is spread
+gpu_watts: 69                 # measured: median of 13 nvidia-smi 1s samples (util >= 50%) during qwen2.5:7b-instruct-q4_K_M generation (68.82 W)
+cpu_watts: 45                 # assumed: not measured (13th Gen Intel Core i7-13620H)
+kwh_price_usd: 0.0858         # assumed: 8.00 INR/kWh at 1 USD = 93.236 INR (tradingeconomics.com, 27 Nov 2026)
+hw_price_usd: 1286.95         # assumed: 119990 INR (current listing of the same model) at 1 USD = 93.236 INR (tradingeconomics.com, 27 Nov 2026)
+hw_life_hours: 35040          # assumed: 4 years of calendar hours (4 x 8760)
+utilization: 0.25             # assumed: busy 6 hours a day
+employees: 500                # scenario: assumed company size
+convs_per_employee_month: 2   # scenario: assumed HR-bot conversations per employee per month
+monthly_infra_usd: 0          # assumed: everything runs on this laptop (purely local)
+ingest_amortize_convs: 1000   # assumed: one month of the scenario volume
