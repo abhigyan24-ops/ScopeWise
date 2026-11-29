@@ -87,6 +87,9 @@ def summarize(rows):
     out = {}
     for k in rows[0]:
         vals = [r[k] for r in rows]
+        if any(v == float("inf") for v in vals):     # cost/correct is inf when nothing was correct
+            out[k] = (float("inf"), 0.0)
+            continue
         out[k] = (st.mean(vals), st.pstdev(vals) if len(vals) > 1 else 0.0)
     return out
 
