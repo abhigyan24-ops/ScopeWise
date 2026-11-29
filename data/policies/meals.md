@@ -3,11 +3,15 @@
 ## Allowance by grade and city tier
 Meal allowance applies to business travel days. Limits are per day, in rupees.
 
-| Grade | Tier 1 | Tier 2 | Tier 3 |
-|---|---|---|---|
-| Grades 1 to 3 | 800 | 600 | 500 |
-| Grades 4 to 5 | 1200 | 900 | 700 |
-| Grades 6 to 7 | 1800 | 1400 | 1100 |
+Grade 1, 2 or 3 in a Tier 1 city: 800 rupees per day.
+Grade 1, 2 or 3 in a Tier 2 city: 600 rupees per day.
+Grade 1, 2 or 3 in a Tier 3 city: 500 rupees per day.
+Grade 4 or 5 in a Tier 1 city: 1200 rupees per day.
+Grade 4 or 5 in a Tier 2 city: 900 rupees per day.
+Grade 4 or 5 in a Tier 3 city: 700 rupees per day.
+Grade 6 or 7 in a Tier 1 city: 1800 rupees per day.
+Grade 6 or 7 in a Tier 2 city: 1400 rupees per day.
+Grade 6 or 7 in a Tier 3 city: 1100 rupees per day.
 
 ## Client dinners
 Client dinners are claimed separately from the daily meal allowance. A client dinner above 3000 rupees needs prior manager approval. The claim must name the client and list the people who attended.

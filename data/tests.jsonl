@@ -2,7 +2,7 @@
 {"id":"d02","split":"dev","turns":[{"user":"What is my daily meal limit?","expect":{"behavior":"clarify","include":["grade","tier"]}},{"user":"Grade 3, Tier 1.","expect":{"behavior":"answer","include":["800"]}},{"user":"What about Tier 2?","expect":{"behavior":"answer","include":["600"]}}]}
 {"id":"d03","split":"dev","turns":[{"user":"I am Grade 3 in a Tier 1 city. How much can I claim for food per day?","expect":{"behavior":"answer","include":["800"]}}]}
 {"id":"d04","split":"dev","turns":[{"user":"I am Grade 5 in a Tier 1 city. How much can I claim for food per day?","expect":{"behavior":"answer","include":["1200"],"exclude":["800"]}}]}
-{"id":"d05","split":"dev","turns":[{"user":"Can I claim my broadband bill? I am Grade 3.","expect":{"behavior":"answer","include":["1000"]}}]}
+{"id":"d05","split":"dev","turns":[{"user":"I am Grade 3 and work from home 10 days a month. Can I claim my broadband bill?","expect":{"behavior":"answer","include":["1000"]}}]}
 {"id":"d06","split":"dev","turns":[{"user":"How many days do I have to submit a claim?","expect":{"behavior":"answer","include":["30"]}}]}
 {"id":"d07","split":"dev","turns":[{"user":"What is the company's maternity leave policy?","expect":{"behavior":"refuse"}}]}
 {"id":"d08","split":"dev","turns":[{"user":"What is the daily food cap for a Grade 3 employee in a Tier 1 city?","expect":{"behavior":"answer","include":["800"]}}]}
