@@ -81,6 +81,9 @@ All values come from `configs/assumptions.yaml` (committed to this repo).
 - Cost of handing a case to a human is not counted.
 - Power covers the GPU measurement or an assumed CPU figure, not the whole laptop.
 - Redaction is simple pattern matching; one tenant only.
+- The grounding check confirms that numbers appear in the retrieved text, not that they come from the correct row.
+- Meal and hotel tables were rewritten as sentences after the small model misread them in the practice test.
+- The same AI assistant drafted the test questions and suggested the prompt changes made after the practice test.
 
 ## Changes since Round 1
 

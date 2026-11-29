@@ -118,7 +118,7 @@ const DEMO=[
  {u:"What's my daily meal limit?",a:"Which grade are you, and which city tier?",chips:[["0 model calls","green"],["asked by rule","green"]]},
  {u:"Grade 3, Tier 1.",a:"Your daily meal limit is Rs.800. [meals-001]",chips:[["local small model","amber"],["cited source","green"]]},
  {u:"How much can a Grade 3 claim for food in a Tier 1 city?",a:"Rs.800 per day. [meals-001]",chips:[["cache hit","green"],["0 model calls","green"]]},
- {u:"Same question, but I'm Grade 5.",a:"Your limit is higher. See the Grade 4 to 5 row. [meals-001]",chips:[["slot changed: cache miss","red"],["fresh grounded answer","amber"]]}
+ {u:"Same question, but I'm Grade 5.",a:"Your limit is higher. It is Rs.1200 per day. [meals-001]",chips:[["slot changed: cache miss","red"],["fresh grounded answer","amber"]]}
 ];
 const chat=document.getElementById("chat");
 function bubble(cls,text,chips){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;
