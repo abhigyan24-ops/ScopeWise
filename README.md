@@ -17,6 +17,7 @@ python -m venv .venv        # then activate it
 pip install -r requirements.txt
 ollama pull llama3.2:3b-instruct-q4_K_M
 ollama pull qwen2.5:7b-instruct-q4_K_M
+ollama serve                # in a separate terminal
 streamlit run app/streamlit_app.py
 ```
 
@@ -34,11 +35,32 @@ python eval/run_eval.py --split heldout --confirm-heldout --configs B0 ALL --rep
 
 ## Results
 
-`pending`
+Results are from the **dev split** (tuning set — not a final test). The final held-out test has not been run yet.
+
+| Metric | B0 (baseline) | ALL (optimised) |
+|---|---|---|
+| Cost per conversation (USD) | \$0.000587 | \$0.000406 |
+| Cost saving vs B0 | — | ~31% |
+
+> **Label:** dev smoke run, 1 repeat each. Full eval (3 repeats, held-out) pending.  
+> Models run locally on the engine laptop. No external API calls.
 
 ## Cost assumptions
 
-`pending`
+All values come from `configs/assumptions.yaml` (committed to this repo).
+
+| Key | Value | Type | Source |
+|---|---|---|---|
+| `gpu_watts` | 69 W | measured | median of 13 nvidia-smi 1 s samples (util ≥ 50%) during qwen2.5:7b generation |
+| `cpu_watts` | 45 W | assumed | 13th Gen Intel Core i7-13620H, not measured |
+| `kwh_price_usd` | \$0.0858 / kWh | assumed | 8.00 INR/kWh at 1 USD = 93.236 INR (tradingeconomics.com, 27 Nov 2026) |
+| `hw_price_usd` | \$1 286.95 | assumed | 119 990 INR at same rate (current listing of same model) |
+| `hw_life_hours` | 35 040 h | assumed | 4 years of calendar hours |
+| `utilization` | 0.25 | assumed | busy 6 hours a day |
+| `employees` | 500 | scenario | assumed company size |
+| `convs_per_employee_month` | 2 | scenario | assumed HR-bot conversations per employee per month |
+| `monthly_infra_usd` | \$0 | assumed | everything runs on the laptop (purely local) |
+| `ingest_amortize_convs` | 1 000 | assumed | one month of the scenario volume |
 
 ## Limitations
 
