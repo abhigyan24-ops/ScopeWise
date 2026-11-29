@@ -2,6 +2,8 @@
 
 "A reimbursement assistant that counts its own cost." A cost-measured multi-turn RAG HR assistant on a fictional company's policies. Team cache hit.
 
+**Live demo:** https://scopewisee.netlify.app/
+
 ## How it works
 
 Baseline `B0` and optimized `ALL` run the same code with different settings:
