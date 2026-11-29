@@ -1,4 +1,4 @@
-# Example for the fictional company in the seed policies. Align with YOUR fact sheet.
+# Order matters: the first category with a matching keyword wins. Keep claims last.
 slots:
   grade:
     patterns: ['grade\s*[-:]?\s*(\d+)', '\bg(\d)\b']
@@ -7,6 +7,13 @@ slots:
     patterns: ['tier\s*[-:]?\s*(\d)']
     ask: "Which city tier is it (Tier 1, 2 or 3)?"
 categories:
-  meals:    {keywords: [meal, food, lunch, dinner, breakfast, per diem], requires: [grade, city_tier]}
-  internet: {keywords: [internet, broadband, wifi, wi-fi], requires: [grade]}
-  claims:   {keywords: [submit, deadline, receipt, approval, reimburse], requires: []}
+  meals: {keywords: [meal, food, lunch, dinner, breakfast, per diem], requires: [grade, city_tier]}
+  hotel lodging: {keywords: [hotel, lodging, accommodation, per night], requires: [grade, city_tier]}
+  relocation: {keywords: [relocat, moving household, movers, transfer to], requires: [grade]}
+  training certification: {keywords: [training, course, certification, exam fee, learning], requires: []}
+  train or flight class: {keywords: [flight, fly, airfare, train ticket, train class, by train, baggage, business class], requires: [grade]}
+  taxi mileage toll: {keywords: [taxi, cab, mileage, own car, two wheeler, commut, toll, airport transfer], requires: []}
+  internet: {keywords: [internet, broadband, wifi, wi-fi, mobile data], requires: [grade]}
+  home office equipment: {keywords: [chair, desk, monitor, headset, keyboard, mouse, home office], requires: []}
+  health wellness: {keywords: [gym, fitness, wellness, health check, spectacles, supplement], requires: []}
+  claims: {keywords: [submit, deadline, receipt, approv, reimburse, claim], requires: []}
