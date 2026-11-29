@@ -25,16 +25,22 @@ st.set_page_config(page_title="ScopeWise", layout="wide")
 
 CSS = """
 <style>
-.block-container{padding-top:1.6rem;max-width:1500px}
-.kpi{background:#15151c;border:1px solid #26262f;border-radius:14px;padding:14px 16px}
-.kl{color:#9a9aa6;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.kv{font-size:1.45rem;font-weight:700;margin-top:2px}
-.ks{color:#9a9aa6;font-size:.78rem;margin-top:2px}
-.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.74rem;border:1px solid #333;margin-right:6px}
-.chip.red{border-color:#e53935;color:#ff8a80}.chip.green{border-color:#22c55e;color:#86efac}
-.chip.amber{border-color:#f59e0b;color:#fcd34d}.chip.purple{border-color:#8b5cf6;color:#c4b5fd}
-.ribbon{background:#e53935;color:#fff;text-align:center;font-weight:700;padding:6px;border-radius:8px;margin-bottom:10px}
-.hero{font-size:2rem;font-weight:800;margin:0}.sub{color:#9a9aa6;margin:0 0 .8rem 0}
+.block-container{padding-top:3.2rem;padding-bottom:2rem;max-width:1460px}
+section[data-testid="stSidebar"] .block-container{padding-top:1.5rem}
+.kpi{background:linear-gradient(145deg,#181822,#121218);border:1px solid #2b2b38;border-radius:14px;padding:14px 16px;box-shadow:0 4px 18px rgba(0,0,0,.25);margin-bottom:8px}
+.kl{color:#9a9aa6;font-size:.70rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.kv{font-size:1.38rem;font-weight:750;margin-top:3px;color:#f3f3f5}
+.ks{color:#9a9aa6;font-size:.76rem;margin-top:3px}
+.chip{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.74rem;font-weight:500;background:#1a1a24;border:1px solid #323242;margin:4px 6px 4px 0}
+.chip.red{border-color:#e53935;color:#ff8a80;background:rgba(229,57,53,.10)}
+.chip.green{border-color:#22c55e;color:#86efac;background:rgba(34,197,94,.10)}
+.chip.amber{border-color:#f59e0b;color:#fcd34d;background:rgba(245,158,11,.10)}
+.chip.purple{border-color:#8b5cf6;color:#c4b5fd;background:rgba(139,92,246,.10)}
+.ribbon{background:linear-gradient(90deg,#c62828,#e53935);color:#fff;text-align:center;font-weight:700;font-size:.86rem;padding:8px 12px;border-radius:10px;margin-bottom:14px;letter-spacing:.02em}
+.hero-wrap{padding:4px 0 10px 0;border-bottom:1px solid #242430;margin-bottom:14px}
+.hero{font-size:2.1rem;font-weight:800;margin:0;letter-spacing:-.02em}.hero span{color:#e53935}
+.sub{color:#9a9aa6;margin:4px 0 0 0;font-size:.98rem}
+.panel-hdr{background:#15151c;border:1px solid #262632;border-radius:12px;padding:10px 14px;margin-bottom:10px}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -85,37 +91,68 @@ def stage_chart(stages):
     df = pd.DataFrame([{"stage": k, "cost": v, "group": GROUP.get(k, "Other")} for k, v in stages.items()])
     if df.empty:
         return None
-    return (alt.Chart(df).mark_bar(cornerRadiusEnd=4).encode(
-        x=alt.X("cost:Q", title="USD this turn"), y=alt.Y("stage:N", sort="-x", title=None),
-        color=alt.Color("group:N", scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values())), legend=None),
-        tooltip=["stage", alt.Tooltip("cost:Q", format=".8f")]).properties(height=max(120, 34 * len(df))))
+    return (alt.Chart(df).mark_bar(cornerRadiusEnd=5).encode(
+        x=alt.X("cost:Q", title="USD this turn"),
+        y=alt.Y("stage:N", sort="-x", title=None),
+        color=alt.Color("group:N", scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values())), legend=alt.Legend(orient="bottom", title=None)),
+        tooltip=["stage", "group", alt.Tooltip("cost:Q", format=".8f")]
+    ).properties(height=max(140, 34 * len(df))).configure(background="transparent").configure_axis(gridColor="#262632", labelColor="#d4d4dc", titleColor="#9a9aa6"))
 
 
-def panel(name, height=430):
-    s = get_state(name)
-    st.markdown(f"**{name}**" + ("  \n*baseline: large model every turn, no cache*" if name == "B0" else
-                                  "  \n*all four optimizations on*" if name == "ALL" else ""))
-    box = st.container(height=height)
-    with box:
-        if not s["log"]:
-            st.caption("Send a message, or use the demo prompts in the sidebar.")
-        for role, text, _ in s["log"]:
-            st.chat_message(role).write(text)
+def _render_telemetry(s):
     last = s["last"]
+    conv = s["conv"]
+    st.markdown(
+        f'<span class="chip purple">category: {conv.category or "none"}</span>'
+        + "".join(f'<span class="chip purple">{k}: {v}</span>' for k, v in conv.slots.items()),
+        unsafe_allow_html=True,
+    )
     if last:
         res = last["res"]
         label, color = TIER.get(res.tier, (res.tier, "amber"))
-        c = st.columns(4)
-        c[0].markdown(card("This turn", fmt(res.cost_usd)), unsafe_allow_html=True)
-        c[1].markdown(card("Conversation", fmt(last["conv_total"])), unsafe_allow_html=True)
-        c[2].markdown(card("Latency", f"{res.latency_s:.2f}s"), unsafe_allow_html=True)
-        c[3].markdown(card("Behavior", res.behavior), unsafe_allow_html=True)
-        st.markdown(f'<span class="chip {color}">{label}</span>'
-                    f'<span class="chip">cache hit: {res.cache_hit}</span>'
-                    f'<span class="chip">cited: {", ".join(res.chunk_ids) or "none"}</span>', unsafe_allow_html=True)
+        c1, c2 = st.columns(2)
+        c1.markdown(card("This turn", fmt(res.cost_usd)), unsafe_allow_html=True)
+        c2.markdown(card("Conversation", fmt(last["conv_total"])), unsafe_allow_html=True)
+        c3, c4 = st.columns(2)
+        c3.markdown(card("Latency", f"{res.latency_s:.2f}s"), unsafe_allow_html=True)
+        c4.markdown(card("Behavior", res.behavior), unsafe_allow_html=True)
+        st.markdown(
+            f'<span class="chip {color}">{label}</span>'
+            f'<span class="chip">cache hit: {res.cache_hit}</span>'
+            f'<span class="chip">cited: {", ".join(res.chunk_ids) or "none"}</span>',
+            unsafe_allow_html=True,
+        )
         ch = stage_chart(last["stages"])
         if ch is not None:
             st.altair_chart(ch, width="stretch")
+    else:
+        st.info("Send a message or click a Demo script prompt to inspect per-stage costs and slots.")
+
+
+def panel(name, height=430, split_cols=False):
+    s = get_state(name)
+    desc = "baseline: large model every turn, no cache" if name == "B0" else "all four optimizations on" if name == "ALL" else "single-lever ablation"
+    st.markdown(f'<div class="panel-hdr"><b>{name}</b> &nbsp; <span style="color:#9a9aa6;font-size:.86rem">{desc}</span></div>', unsafe_allow_html=True)
+    if split_cols:
+        col_chat, col_tel = st.columns([1.35, 1.0], gap="large")
+        with col_chat:
+            box = st.container(height=height)
+            with box:
+                if not s["log"]:
+                    st.caption("Ask a reimbursement question below, or pick a prompt from the sidebar.")
+                for role, text, _ in s["log"]:
+                    st.chat_message(role).write(text)
+        with col_tel:
+            st.markdown("##### Live Cost & Slot Telemetry")
+            _render_telemetry(s)
+    else:
+        box = st.container(height=height)
+        with box:
+            if not s["log"]:
+                st.caption("Send a message, or use the demo prompts in the sidebar.")
+            for role, text, _ in s["log"]:
+                st.chat_message(role).write(text)
+        _render_telemetry(s)
 
 
 # ---------------------------------------------------------------- sidebar
@@ -150,7 +187,7 @@ if PREVIEW:
 if os.environ.get("GALENT_ASSUMPTIONS"):
     st.markdown('<div class="ribbon" style="background:#b45309">DEV-WIRING ASSUMPTIONS in use: costs are placeholders. Do not capture.</div>',
                 unsafe_allow_html=True)
-st.markdown('<p class="hero">ScopeWise</p><p class="sub">A reimbursement assistant that counts its own cost.</p>',
+st.markdown('<div class="hero-wrap"><p class="hero">Scope<span>Wise</span></p><p class="sub">A reimbursement assistant that counts its own cost.</p></div>',
             unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- input
@@ -187,7 +224,7 @@ with tab_demo:
             st.line_chart(pd.DataFrame({"B0": cb[:n], "ALL": ca[:n]}, index=range(1, n + 1)),
                           y_label="Cumulative USD", x_label="Turn")
     else:
-        panel(cfg_name, height=470)
+        panel(cfg_name, height=470, split_cols=True)
 
 # ---------------------------------------------------------------- results
 def load_summary():
