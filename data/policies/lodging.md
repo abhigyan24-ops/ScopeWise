@@ -3,11 +3,15 @@
 ## Nightly hotel limit by grade and city tier
 Hotel limits are per night, in rupees, and exclude taxes.
 
-| Grade | Tier 1 | Tier 2 | Tier 3 |
-|---|---|---|---|
-| Grades 1 to 3 | 4500 | 3500 | 2500 |
-| Grades 4 to 5 | 7000 | 5500 | 4000 |
-| Grades 6 to 7 | 11000 | 8500 | 6500 |
+Grade 1, 2 or 3 in a Tier 1 city: 4500 rupees per night.
+Grade 1, 2 or 3 in a Tier 2 city: 3500 rupees per night.
+Grade 1, 2 or 3 in a Tier 3 city: 2500 rupees per night.
+Grade 4 or 5 in a Tier 1 city: 7000 rupees per night.
+Grade 4 or 5 in a Tier 2 city: 5500 rupees per night.
+Grade 4 or 5 in a Tier 3 city: 4000 rupees per night.
+Grade 6 or 7 in a Tier 1 city: 11000 rupees per night.
+Grade 6 or 7 in a Tier 2 city: 8500 rupees per night.
+Grade 6 or 7 in a Tier 3 city: 6500 rupees per night.
 
 ## Booking rules
 Hotel stays must be booked through the company travel desk at least 3 days before check in. A direct booking is accepted only when the travel desk cannot offer a room within the limit, and the claim must say why.
