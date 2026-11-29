@@ -35,25 +35,45 @@ python eval/run_eval.py --split heldout --confirm-heldout --configs B0 ALL --rep
 
 ## Results
 
-**Label: dev (tuning set — not a final test). 1 repeat. Held-out test not yet run.**  
-Machine: RTX 5050 laptop. Both model tiers run locally (Llama 3.2 3B small, Qwen 2.5 7B large).
+**Label: held-out, 3 repeats.**  
+**Verdict: PASS** (`B0 correct 10.0 | ALL correct 11.0 | PASS`).  
+Machine: RTX 5050 Laptop GPU (8151 MiB VRAM). Both model tiers run locally (`llama3.2:3b-instruct-q4_K_M` small, `qwen2.5:7b-instruct-q4_K_M` large).
 
-| Metric | B0 (baseline) | ALL (optimised) |
+Values below are **mean ± spread** across 3 held-out repeats (`n_conv = 13`, `n_turns = 16`):
+
+| Metric (summary field) | B0 (baseline) | ALL (optimised) |
 |---|---|---|
-| Conversations | 26 | 26 |
-| Turns | 31 | 31 |
-| Turn accuracy | 77.4% (24 / 31) | 77.4% (24 / 31) |
-| **Conv accuracy** | **73.1% (19 / 26)** | **73.1% (19 / 26)** |
-| Cost per conversation (USD) | \$0.000144 | \$0.000107 |
-| Cost per correct conv (USD) | \$0.000196 | \$0.000146 |
-| Avg latency per turn (s) | 2.84 | 2.11 |
-| Cache hit rate | 0% | 0% |
-| Escalation rate | 0% | 0% |
+| Fully correct conversations (`conv_acc × n_conv`) | 10.0 ± 0.0 of 13 (0.769 ± 0.000) | 11.0 ± 0.0 of 13 (0.846 ± 0.000) |
+| Turn accuracy (`turn_acc`) | 0.688 ± 0.000 (11 / 16) | 0.875 ± 0.000 (14 / 16) |
+| Cost per conversation, USD (`cost_per_conv`) | 0.000149 ± 0.000003 | 0.000116 ± 0.000008 |
+| Cost per correct resolution, USD (`cost_per_correct`) | 0.000194 ± 0.000003 | 0.000137 ± 0.000010 |
+| Cache hit rate (`cache_hit_rate`) | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| Escalation rate (`escalation_rate`) | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| Mean latency, s (`latency_s`) | 2.856 ± 0.050 | 2.213 ± 0.157 |
 
-ALL is **26% cheaper** per conversation and **26% faster** than B0, with identical accuracy on dev.  
-Cache hit rate is 0% because dev questions do not repeat within one run.
+Exact unrounded means from `app/landing/results.json`: `cost_per_conv` `0.00014924` (B0) vs `0.00011566` (ALL, 22.5% lower); `cost_per_correct` `0.00019401` (B0) vs `0.00013669` (ALL, 29.5% lower); `latency_s` `2.856` s (B0) vs `2.213` s (ALL, 22.5% lower). Cache hit rate is `0.000` because held-out test questions do not repeat within a run.
 
-> These are results on the tuning set, not a final test. The accuracy rule (ALL ≥ B0 on fully correct held-out conversations) has not been evaluated yet.
+### Stage breakdown (first repeat only: `B0-heldout-r0`, `ALL-heldout-r0`)
+
+| stage | B0-heldout-r0 | ALL-heldout-r0 |
+|---|---|---|
+| guard_in | 0.000000 | 0.000000 |
+| memory_update | 0.000000 | 0.000000 |
+| embed_query | 0.000001 | 0.000004 |
+| vector_search | 0.000000 | 0.000000 |
+| rerank | 0.000003 | 0.000002 |
+| llm_generate | 0.000149 | 0.000122 |
+| ingestion_share | 0.000000 | 0.000000 |
+| infrastructure_share | 0.000000 | 0.000000 |
+| cache_lookup | 0.000000 | 0.000000 |
+| **total per conversation** | **0.000153** | **0.000127** |
+
+### Scale curve (first repeat only: `B0-heldout-r0`, `ALL-heldout-r0`)
+
+| run | 1,000 convs/month | 10,000 convs/month | 100,000 convs/month | 1,000,000 convs/month |
+|---|---|---|---|---|
+| B0-heldout-r0 | 0.000153 | 0.000153 | 0.000153 | 0.000153 |
+| ALL-heldout-r0 | 0.000127 | 0.000127 | 0.000127 | 0.000127 |
 
 ## Cost assumptions
 
@@ -61,21 +81,21 @@ All values come from `configs/assumptions.yaml` (committed to this repo).
 
 | Key | Value | Type | Source |
 |---|---|---|---|
-| `gpu_watts` | 69 W | measured | median of 13 nvidia-smi 1 s samples (util ≥ 50%) during qwen2.5:7b generation |
-| `cpu_watts` | 45 W | assumed | 13th Gen Intel Core i7-13620H, not measured |
-| `kwh_price_usd` | \$0.0858 / kWh | assumed | 8.00 INR/kWh at 1 USD = 93.236 INR (tradingeconomics.com, 27 Nov 2026) |
-| `hw_price_usd` | \$1 286.95 | assumed | 119 990 INR at same rate (current listing of same model) |
-| `hw_life_hours` | 35 040 h | assumed | 4 years of calendar hours |
+| `gpu_watts` | 69 | measured | median of 13 nvidia-smi 1 s samples (util >= 50%) during qwen2.5:7b-instruct-q4_K_M generation (68.82 W) |
+| `cpu_watts` | 45 | assumed | not measured (13th Gen Intel Core i7-13620H) |
+| `kwh_price_usd` | 0.0858 | assumed | 8.00 INR/kWh at 1 USD = 93.236 INR (tradingeconomics.com, 27 Nov 2026) |
+| `hw_price_usd` | 1286.95 | assumed | 119990 INR (current listing of the same model) at 1 USD = 93.236 INR (tradingeconomics.com, 27 Nov 2026) |
+| `hw_life_hours` | 35040 | assumed | 4 years of calendar hours (4 x 8760) |
 | `utilization` | 0.25 | assumed | busy 6 hours a day |
 | `employees` | 500 | scenario | assumed company size |
 | `convs_per_employee_month` | 2 | scenario | assumed HR-bot conversations per employee per month |
-| `monthly_infra_usd` | \$0 | assumed | everything runs on the laptop (purely local) |
-| `ingest_amortize_convs` | 1 000 | assumed | one month of the scenario volume |
+| `monthly_infra_usd` | 0 | assumed | everything runs on this laptop (purely local) |
+| `ingest_amortize_convs` | 1000 | assumed | one month of the scenario volume |
 
 ## Limitations
 
 - Small test set: 26 dev and 13 held-out conversations. Counts are reported; no significance claim.
-- Policies are fictional and short (10 files, about 1,400 words).
+- Policies are fictional and short (10 files, about 1,550 words).
 - Policies and test conversations were drafted with an AI assistant.
 - Cache savings depend on how often questions repeat.
 - Cost of handing a case to a human is not counted.
@@ -84,6 +104,8 @@ All values come from `configs/assumptions.yaml` (committed to this repo).
 - The grounding check confirms that numbers appear in the retrieved text, not that they come from the correct row.
 - Meal and hotel tables were rewritten as sentences after the small model misread them in the practice test.
 - The same AI assistant drafted the test questions and suggested the prompt changes made after the practice test.
+- GPU is RTX 5050 Laptop GPU (8151 MiB VRAM); models swap on 8 GB VRAM (only qwen2.5:7b stayed loaded in ollama ps), though B0 and ALL run in separate passes.
+- `torch.cuda.is_available()` was `False`, so search and rerank ran on CPU while being costed at GPU watts.
 
 ## Changes since Round 1
 
