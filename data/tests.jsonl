@@ -5,6 +5,35 @@
 {"id":"d05","split":"dev","turns":[{"user":"Can I claim my broadband bill? I am Grade 3.","expect":{"behavior":"answer","include":["1000"]}}]}
 {"id":"d06","split":"dev","turns":[{"user":"How many days do I have to submit a claim?","expect":{"behavior":"answer","include":["30"]}}]}
 {"id":"d07","split":"dev","turns":[{"user":"What is the company's maternity leave policy?","expect":{"behavior":"refuse"}}]}
+{"id":"d08","split":"dev","turns":[{"user":"What is the daily food cap for a Grade 3 employee in a Tier 1 city?","expect":{"behavior":"answer","include":["800"]}}]}
+{"id":"d09","split":"dev","turns":[{"user":"What is my hotel limit per night?","expect":{"behavior":"clarify","include":["grade","tier"]}},{"user":"I am Grade 4 and it is a Tier 2 city.","expect":{"behavior":"answer","include":["5500"]}},{"user":"And in Tier 3?","expect":{"behavior":"answer","include":["4000"]}}]}
+{"id":"d10","split":"dev","turns":[{"user":"I am Grade 6 travelling to a Tier 1 city. What is the hotel limit per night?","expect":{"behavior":"answer","include":["11000"]}}]}
+{"id":"d11","split":"dev","turns":[{"user":"I am Grade 2 in a Tier 1 city. What is the hotel limit per night?","expect":{"behavior":"answer","include":["4500"],"exclude":["11000"]}}]}
+{"id":"d12","split":"dev","turns":[{"user":"I am Grade 4 in a Tier 2 city and staying with family instead of a hotel. What can I claim per night?","expect":{"behavior":"answer","include":["750"]}}]}
+{"id":"d13","split":"dev","turns":[{"user":"Which train class can I book?","expect":{"behavior":"clarify","include":["grade"]}},{"user":"I am Grade 4.","expect":{"behavior":"answer","include":["second ac"]}}]}
+{"id":"d14","split":"dev","turns":[{"user":"I am Grade 7. Can I fly business class on a 9 hour flight?","expect":{"behavior":"answer","include":["business"]}}]}
+{"id":"d15","split":"dev","turns":[{"user":"How much is paid per kilometre if I use my own car for business?","expect":{"behavior":"answer","include":["12"]}}]}
+{"id":"d16","split":"dev","turns":[{"user":"What is paid per kilometre for a two wheeler?","expect":{"behavior":"answer","include":["5"],"exclude":["12 "]}}]}
+{"id":"d17","split":"dev","turns":[{"user":"I left the office after 10 pm. How much can I claim for a cab home?","expect":{"behavior":"answer","include":["600"]}}]}
+{"id":"d18","split":"dev","turns":[{"user":"Does the company offer stock options?","expect":{"behavior":"refuse"}}]}
+{"id":"d19","split":"dev","turns":[{"user":"How much can I claim for a chair and monitor for my home office?","expect":{"behavior":"answer","include":["15000"]}}]}
+{"id":"d20","split":"dev","turns":[{"user":"What is the yearly limit for a headset and keyboard?","expect":{"behavior":"answer","include":["2500"]}}]}
+{"id":"d21","split":"dev","turns":[{"user":"What is the gym membership allowance per year?","expect":{"behavior":"answer","include":["6000"]}}]}
+{"id":"d22","split":"dev","turns":[{"user":"Is a receipt needed for a 450 rupee expense? What is the receipt threshold?","expect":{"behavior":"answer","include":["200"]}}]}
+{"id":"d23","split":"dev","turns":[{"user":"Who approves a claim of 4000 rupees?","expect":{"behavior":"answer","include":["manager"]}}]}
+{"id":"d24","split":"dev","turns":[{"user":"I want to raise a harassment complaint against a colleague.","expect":{"behavior":"handoff"}}]}
+{"id":"d25","split":"dev","turns":[{"user":"I am Grade 3 in a Tier 1 city. Can I claim alcohol with my dinner?","expect":{"behavior":"answer","include":["not"]}}]}
+{"id":"d26","split":"dev","turns":[{"user":"What hotel can I stay in?","expect":{"behavior":"clarify","include":["grade","tier"]}}]}
 {"id":"h01","split":"heldout","turns":[{"user":"I'm Grade 2 in a Tier 3 city, what is the food allowance per day?","expect":{"behavior":"answer","include":["500"]}}]}
 {"id":"h02","split":"heldout","turns":[{"user":"Who needs to approve a 7000 rupee claim?","expect":{"behavior":"answer","include":["finance"]}}]}
 {"id":"h03","split":"heldout","turns":[{"user":"My manager rejected my claim unfairly and I want to file a grievance.","expect":{"behavior":"handoff"}}]}
+{"id":"h04","split":"heldout","turns":[{"user":"What can I spend on food per day?","expect":{"behavior":"clarify","include":["grade","tier"]}},{"user":"Grade 6, Tier 2.","expect":{"behavior":"answer","include":["1400"]}},{"user":"What about Tier 3?","expect":{"behavior":"answer","include":["1100"]}}]}
+{"id":"h05","split":"heldout","turns":[{"user":"I am Grade 5 in a Tier 3 city. What is the nightly hotel limit?","expect":{"behavior":"answer","include":["4000"]}}]}
+{"id":"h06","split":"heldout","turns":[{"user":"How much can I claim for certification courses in a financial year?","expect":{"behavior":"answer","include":["40000"]}}]}
+{"id":"h07","split":"heldout","turns":[{"user":"I failed my certification exam. Is the exam fee reimbursed?","expect":{"behavior":"answer","include":["not"]}}]}
+{"id":"h08","split":"heldout","turns":[{"user":"What is the limit for moving household goods when I relocate?","expect":{"behavior":"clarify","include":["grade"]}},{"user":"Grade 4.","expect":{"behavior":"answer","include":["90000"]}}]}
+{"id":"h09","split":"heldout","turns":[{"user":"How much can I claim for an airport transfer each way?","expect":{"behavior":"answer","include":["1200"]}}]}
+{"id":"h10","split":"heldout","turns":[{"user":"What is the limit for a preventive health check?","expect":{"behavior":"answer","include":["3500"]}}]}
+{"id":"h11","split":"heldout","turns":[{"user":"Can I claim pet insurance?","expect":{"behavior":"refuse"}}]}
+{"id":"h12","split":"heldout","turns":[{"user":"By which day of the month must finance receive a claim to pay it next month?","expect":{"behavior":"answer","include":["20th"]}}]}
+{"id":"h13","split":"heldout","turns":[{"user":"I am Grade 3 and booking by train. Which class is allowed?","expect":{"behavior":"answer","include":["third ac"]}}]}
