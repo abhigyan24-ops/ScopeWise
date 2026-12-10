@@ -8,7 +8,8 @@ import time
 def _oracle(tier, system, messages):
     time.sleep(1.1 if tier == "large" else 0.5)   # make latency visible in the UI
     last = messages[-1]["content"]
-    q = re.search(r"Question: (.*)", last, re.S).group(1).lower()
+    m = re.search(r"Question: (.*)", last, re.S)
+    q = (m.group(1) if m else last).lower()
     qw = set(re.findall(r"\w+", q))
     best, best_s = None, 0
     for cid, text in re.findall(r"^\[([a-z0-9_]+-\d{3})\] (.*?)(?=^\[[a-z0-9_]+-\d{3}\]|\Z)", last, re.S | re.M):
@@ -26,7 +27,7 @@ def enable():
     config.override("models", {"tiers": {
         "small": {"backend": "ollama", "id": "preview-small", "max_tokens": 100},
         "large": {"backend": "ollama", "id": "preview-large", "max_tokens": 100}},
-        "embedder": {"name": "x"}, "reranker": {"name": "x"}})
+        "embedder": {"name": "x", "device": "cpu"}, "reranker": {"name": "x", "device": "cpu"}})
     # FAKE numbers, inflated so the UI has something to draw. NOT measurements.
     config.override("assumptions", {"gpu_watts": 400, "cpu_watts": 40, "kwh_price_usd": 0.5,
                                     "hw_price_usd": 500000, "hw_life_hours": 2000, "utilization": 0.5,
