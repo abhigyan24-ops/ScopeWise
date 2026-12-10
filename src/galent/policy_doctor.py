@@ -10,6 +10,7 @@ _GRADE_SPAN_RE = re.compile(
     r"\bgrades?\s*(\d(?:\s*(?:-|to|–)\s*\d|(?:\s*,\s*\d)*\s*(?:,?\s*(?:or|and)\s*\d))*)",
     re.I,
 )
+_RANGE_RE = re.compile(r"(\d)\s*(?:-|to|–)\s*(\d)", re.I)
 _ALL_GRADES_RE = re.compile(r"\ball\s+grades?\b", re.I)
 _TIER_RE = re.compile(r"\btier\s*(\d)\b", re.I)
 _RUPEE_RE = re.compile(
@@ -17,12 +18,14 @@ _RUPEE_RE = re.compile(
     re.I,
 )
 _SENT_SPLIT_RE = re.compile(r"(?<!\brs)(?<!\.\d)[.!?]\s+", re.I)
-_SKIP_PHRASES = ("not reimbursable", "not covered", "example", "percent", "if reimbursed")
+_TABLE_ROW_RE = re.compile(r"^\|.+\|$", re.M)
+_SKIP_PHRASES = ("not reimbursable", "not covered", "example", "50 percent of", "25 percent of", "deduct ", "if reimbursed")
 
+# Order specific phrases ahead of broader category tokens (e.g. "airport transfer" before relocation).
 _TOPIC_RULES = (
-    ("relocation", ("relocat", "moving household", "mover", "transfer")),
-    ("training certification", ("train", "course", "certif", "exam fee", "learning", "subscription")),
     ("taxi mileage toll", ("conveyance", "taxi", "cab", "mileage", "own car", "two wheeler", "commut", "toll", "airport transfer")),
+    ("relocation", ("relocat", "moving household", "mover", "company requested transfer", "transfer to")),
+    ("training certification", ("train", "course", "certif", "exam fee", "learning", "subscription")),
     ("train or flight class", ("air_rail", "flight", "fly", "airfare", "train", "rail", "baggage", "business class")),
     ("hotel lodging", ("lodg", "hotel", "accommodation", "per night", "check in", "friends or family", "laundry", "minibar", "spa")),
     ("home office equipment", ("equipment", "chair", "desk", "monitor", "headset", "keyboard", "mouse", "home office")),
@@ -44,8 +47,8 @@ def _extract_grade_spans(text: str) -> list[set[int]]:
     """Parse 'Grade 1, 2 or 3', 'Grade 4 or 5', 'Grades 1-3', 'Grades 1 to 3', 'Grade 3' -> sets."""
     spans: list[set[int]] = []
     for m in _GRADE_SPAN_RE.finditer(text):
-        raw = m.group(1)
-        range_m = re.fullmatch(r"(\d)\s*(?:-|to|–)\s*(\d)", raw.strip(), re.I)
+        raw = m.group(1).strip()
+        range_m = _RANGE_RE.fullmatch(raw)
         if range_m:
             lo, hi = sorted((int(range_m.group(1)), int(range_m.group(2))))
             spans.append(set(range(lo, hi + 1)))
@@ -60,9 +63,11 @@ def _extract_rupee_values(text: str) -> list[str]:
     return [(m.group(1) or m.group(2)).replace(",", "") for m in _RUPEE_RE.finditer(text)]
 
 
-def _topic_hint(filename: str, heading: str, sent: str = "") -> str:
+def _topic_hint(filename: str, heading: str, sent_low: str = "") -> str:
     """Map filename/heading/sentence context cleanly to one of the 10 configs/slots.yaml categories."""
-    for layer in (f"{filename} {heading}".lower(), sent.lower()):
+    for layer in (f"{filename} {heading}".lower(), sent_low):
+        if not layer:
+            continue
         for topic, kws in _TOPIC_RULES:
             if any(kw in layer for kw in kws):
                 return topic
@@ -78,14 +83,27 @@ def _format_grade_label(grades: list[int]) -> str:
     return "grades " + ",".join(str(g) for g in gs)
 
 
-def find_numeric_conflicts(
-    policy_dir: str | Path,
-    fact_sheet_path: str | Path | None = None,
-) -> list[dict]:
-    """Detect conflicting rupee caps across policy sentences (and optional YAML fact sheet)."""
-    files = _iter_policy_files(policy_dir)
+def _extract_clause_pairs(sent: str) -> list[tuple[set[int], str]]:
+    """Pair grade spans with rupee values in a single rule sentence."""
+    rupees = _extract_rupee_values(sent)
+    if not rupees:
+        return []
+    grade_spans = _extract_grade_spans(sent)
+    if not grade_spans and _ALL_GRADES_RE.search(sent):
+        grade_spans = [{1, 2, 3, 4, 5, 6, 7}]
+    if len(grade_spans) == 1 and len(rupees) == 1:
+        return [(grade_spans[0], rupees[0])]
+    if len(grade_spans) == len(rupees) > 1:
+        return list(zip(grade_spans, rupees))
+    return []
+
+
+def _collect_policy_rules(
+    files: list[Path],
+) -> tuple[dict[tuple[str, int, str], list[tuple[str, int, str, str]]], list[str]]:
+    """Index per-(topic, grade, tier) rupee caps across policy markdown files."""
     seen: dict[tuple[str, int, str], list[tuple[str, int, str, str]]] = {}
-    full_parts = []
+    full_parts: list[str] = []
 
     for fpath in files:
         text = fpath.read_text(encoding="utf-8")
@@ -103,31 +121,29 @@ def find_numeric_conflicts(
                 heading = stripped.lstrip("#").strip()
                 continue
             for sent in _SENT_SPLIT_RE.split(stripped):
-                if any(neg in sent.lower() for neg in _SKIP_PHRASES):
+                sent_low = sent.lower()
+                if any(neg in sent_low for neg in _SKIP_PHRASES):
                     continue
-                grade_spans = _extract_grade_spans(sent)
-                tiers = sorted(set(_TIER_RE.findall(sent)))
-                rupees = _extract_rupee_values(sent)
-                if not rupees:
+                pairs = _extract_clause_pairs(sent)
+                if not pairs:
                     continue
-                if not grade_spans and _ALL_GRADES_RE.search(sent):
-                    grade_spans = [{1, 2, 3, 4, 5, 6, 7}]
-                if len(grade_spans) == 1 and len(rupees) == 1:
-                    pairs = [(grade_spans[0], rupees[0])]
-                elif len(grade_spans) == len(rupees) > 1:
-                    pairs = list(zip(grade_spans, rupees))
-                else:
-                    pairs = []
-                if pairs:
-                    topic = _topic_hint(f"{fpath.name} {doc_title}", heading, sent)
-                    tier_keys = [f"tier-{t}" for t in tiers] if tiers else ["all"]
-                    for span, val in pairs:
-                        for g in span:
-                            for t_key in tier_keys:
-                                seen.setdefault((topic, g, t_key), []).append(
-                                    (fpath.name, lineno, val, sent.strip())
-                                )
+                topic = _topic_hint(f"{fpath.name} {doc_title}", heading, sent_low)
+                tiers = sorted(set(_TIER_RE.findall(sent_low)))
+                tier_keys = [f"tier-{t}" for t in tiers] if tiers else ["all"]
+                clean_sent = sent.strip()
+                for span, val in pairs:
+                    for g in span:
+                        for t_key in tier_keys:
+                            seen.setdefault((topic, g, t_key), []).append(
+                                (fpath.name, lineno, val, clean_sent)
+                            )
+    return seen, full_parts
 
+
+def _group_conflicts(
+    seen: dict[tuple[str, int, str], list[tuple[str, int, str, str]]],
+) -> list[dict]:
+    """Collapse identical multi-grade conflict signatures into structured conflict dicts."""
     grouped: dict[tuple[str, str, tuple[tuple[str, int, str, str], ...]], list[int]] = {}
     for (topic, g, t_key), entries in sorted(seen.items()):
         if len({e[2] for e in entries}) > 1:
@@ -149,23 +165,42 @@ def find_numeric_conflicts(
             ],
             "detail": f"Conflicting rupee caps {distinct} for {topic} ({g_label}, {t_key}).",
         })
+    return conflicts
 
+
+def _check_fact_sheet(
+    fact_sheet_path: str | Path,
+    combined_text: str,
+    policy_dir: str | Path,
+) -> list[dict]:
+    """Verify every unscoped numeric fact from fact_sheet_path appears in policy text."""
+    fs = yaml.safe_load(Path(fact_sheet_path).read_text(encoding="utf-8"))
+    missing: list[dict] = []
+    for fact in fs.get("facts", []):
+        if fact.get("scope"):
+            continue
+        val = str(fact["value"])
+        if val not in combined_text:
+            missing.append({
+                "kind": "missing_fact_value",
+                "topic": fact.get("topic", ""),
+                "fact_id": fact["id"],
+                "values": [val],
+                "detail": f"Fact {fact['id']} expects value {val}, not found in {policy_dir}.",
+            })
+    return missing
+
+
+def find_numeric_conflicts(
+    policy_dir: str | Path,
+    fact_sheet_path: str | Path | None = None,
+) -> list[dict]:
+    """Detect conflicting rupee caps across policy sentences (and optional YAML fact sheet)."""
+    files = _iter_policy_files(policy_dir)
+    seen, full_parts = _collect_policy_rules(files)
+    conflicts = _group_conflicts(seen)
     if fact_sheet_path is not None:
-        fs = yaml.safe_load(Path(fact_sheet_path).read_text(encoding="utf-8"))
-        combined = "\n".join(full_parts)
-        for fact in fs.get("facts", []):
-            if fact.get("scope"):
-                continue
-            val = str(fact["value"])
-            if val not in combined:
-                conflicts.append({
-                    "kind": "missing_fact_value",
-                    "topic": fact.get("topic", ""),
-                    "fact_id": fact["id"],
-                    "values": [val],
-                    "detail": f"Fact {fact['id']} expects value {val}, not found in {policy_dir}.",
-                })
-
+        conflicts.extend(_check_fact_sheet(fact_sheet_path, "\n".join(full_parts), policy_dir))
     return conflicts
 
 
@@ -183,14 +218,15 @@ def find_gap_patterns(
     categories = slots_cfg.get("categories", {})
 
     file_texts = {f.name: f.read_text(encoding="utf-8") for f in files}
-    combined_lower = "\n".join(file_texts.values()).lower()
+    file_lowers = {name: txt.lower() for name, txt in file_texts.items()}
+    combined_lower = "\n".join(file_lowers.values())
     gaps: list[dict] = []
 
     for cat, spec in categories.items():
         keywords = [kw.lower() for kw in spec.get("keywords", [])]
         matched_files = [
-            name for name, txt in file_texts.items()
-            if any(kw in txt.lower() for kw in keywords)
+            name for name, low in file_lowers.items()
+            if any(kw in low for kw in keywords)
         ]
         if not matched_files:
             gaps.append({
@@ -202,9 +238,9 @@ def find_gap_patterns(
             continue
 
         cat_text = "\n".join(file_texts[n] for n in matched_files)
-        cat_low = cat_text.lower()
+        cat_low = "\n".join(file_lowers[n] for n in matched_files)
         requires = spec.get("requires", [])
-        if "grade" in requires and not (_extract_grade_spans(cat_text) or _ALL_GRADES_RE.search(cat_text)):
+        if "grade" in requires and not (_extract_grade_spans(cat_text) or _ALL_GRADES_RE.search(cat_low)):
             gaps.append({
                 "kind": "missing_grade_rules",
                 "category": cat,
@@ -222,7 +258,7 @@ def find_gap_patterns(
                 })
 
     for name, txt in file_texts.items():
-        if re.search(r"^\|.+\|$", txt, re.M):
+        if _TABLE_ROW_RE.search(txt):
             gaps.append({
                 "kind": "markdown_table_present",
                 "category": "formatting",
