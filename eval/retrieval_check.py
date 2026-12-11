@@ -31,7 +31,7 @@ ap.add_argument("questions", nargs="*")
 ap.add_argument("--k", type=int, default=3)
 ap.add_argument("--split", default="all", choices=["all", "dev", "heldout"])
 ap.add_argument("--tests", default="data/tests.jsonl")
-ap.add_argument("--policies", default="data/policies")
+ap.add_argument("--policy-dir", "--policies", dest="policies", default="data/policies")
 a = ap.parse_args()
 
 store, version, _ = get_index(Path(a.policies))

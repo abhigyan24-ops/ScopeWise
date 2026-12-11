@@ -51,6 +51,25 @@ class Reranker:
         return [float(s) for s in self.model.predict([(query, d) for d in docs])]
 
 
+def _detect_watts_key(model_obj=None):
+    """Return 'gpu_watts' only if embedding/reranking actually runs on CUDA, else 'cpu_watts'."""
+    forced = os.environ.get("GALENT_FORCE_DEVICE", "").strip().lower()
+    if forced == "cuda":
+        return "gpu_watts"
+    if forced == "cpu":
+        return "cpu_watts"
+    if model_obj is not None:
+        inner = getattr(model_obj, "model", model_obj)
+        dev = getattr(inner, "device", None)
+        if dev is not None:
+            return "gpu_watts" if "cuda" in str(dev).lower() else "cpu_watts"
+    try:
+        import torch
+        return "gpu_watts" if torch.cuda.is_available() else "cpu_watts"
+    except Exception:
+        return "cpu_watts"
+
+
 def get_embedder():
     global _EMB
     if _EMB is None:

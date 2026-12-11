@@ -4,6 +4,7 @@ import re
 import time
 from dataclasses import dataclass, field, replace
 from .cache import SemanticCache
+from .embed import _detect_watts_key
 from .grounding import grounded, parse_tag
 from .llm import llm
 from .retrieve import search_and_rank
@@ -106,7 +107,7 @@ class Pipeline:
             return self._finish(conv, msg, "clarify", conv.clarify_text(), n0, t0, "rule")
 
         qtext = self._query(msg, conv)
-        with L.timed("embed_query", watts_key="gpu_watts"):
+        with L.timed("embed_query", watts_key=_detect_watts_key(self.emb)):
             qvec = self.emb.encode([qtext])[0]
 
         sig = conv.signature()
@@ -117,7 +118,8 @@ class Pipeline:
             if hit:
                 return self._finish(conv, msg, "answer", hit["text"], n0, t0, "cache", True, hit["ids"])
 
-        chunks, _ = search_and_rank(qvec, qtext, self.store, self.rer, L, cfg)
+        chunks, _ = search_and_rank(qvec, qtext, self.store, self.rer, L, cfg,
+                                    role=conv.role, tenant_id=conv.tenant_id)
         ctx = "\n".join(f"[{c['id']}] {c['text']}" for c in chunks)
         facts = f"Known user facts: {conv.known_facts()}\n\n" if cfg.compress and conv.slots else ""
         user_prompt = f"Policy excerpts:\n{ctx}\n\n{facts}Question: {msg}"
