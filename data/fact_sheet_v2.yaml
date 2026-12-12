@@ -1,0 +1,76 @@
+version: 2
+tenant: northwind
+grades: [1, 2, 3, 4, 5, 6, 7]
+city_tiers: [1, 2, 3]
+facts:
+  # Meals (daily limits in INR)
+  - {id: meals_g1_3_t1, topic: meals, grades: [1, 2, 3], city_tier: 1, value: 800, unit: INR_per_day}
+  - {id: meals_g1_3_t2, topic: meals, grades: [1, 2, 3], city_tier: 2, value: 600, unit: INR_per_day}
+  - {id: meals_g1_3_t3, topic: meals, grades: [1, 2, 3], city_tier: 3, value: 500, unit: INR_per_day}
+  - {id: meals_g4_5_t1, topic: meals, grades: [4, 5], city_tier: 1, value: 1200, unit: INR_per_day}
+  - {id: meals_g4_5_t2, topic: meals, grades: [4, 5], city_tier: 2, value: 900, unit: INR_per_day}
+  - {id: meals_g4_5_t3, topic: meals, grades: [4, 5], city_tier: 3, value: 700, unit: INR_per_day}
+  - {id: meals_g6_7_t1, topic: meals, grades: [6, 7], city_tier: 1, value: 1800, unit: INR_per_day}
+  - {id: meals_g6_7_t2, topic: meals, grades: [6, 7], city_tier: 2, value: 1400, unit: INR_per_day}
+  - {id: meals_g6_7_t3, topic: meals, grades: [6, 7], city_tier: 3, value: 1100, unit: INR_per_day}
+  - {id: meals_client_dinner, topic: meals, grades: [1, 2, 3, 4, 5, 6, 7], value: 3000, unit: INR_per_event}
+  - {id: meals_overtime_dinner, topic: meals, grades: [1, 2, 3, 4, 5, 6, 7], value: 350, unit: INR_per_day}
+
+  # Hotel lodging (nightly limits in INR)
+  - {id: lodging_g1_3_t1, topic: hotel lodging, grades: [1, 2, 3], city_tier: 1, value: 4500, unit: INR_per_night}
+  - {id: lodging_g1_3_t2, topic: hotel lodging, grades: [1, 2, 3], city_tier: 2, value: 3500, unit: INR_per_night}
+  - {id: lodging_g1_3_t3, topic: hotel lodging, grades: [1, 2, 3], city_tier: 3, value: 2500, unit: INR_per_night}
+  - {id: lodging_g4_5_t1, topic: hotel lodging, grades: [4, 5], city_tier: 1, value: 7000, unit: INR_per_night}
+  - {id: lodging_g4_5_t2, topic: hotel lodging, grades: [4, 5], city_tier: 2, value: 5500, unit: INR_per_night}
+  - {id: lodging_g4_5_t3, topic: hotel lodging, grades: [4, 5], city_tier: 3, value: 4000, unit: INR_per_night}
+  - {id: lodging_g6_7_t1, topic: hotel lodging, grades: [6, 7], city_tier: 1, value: 11000, unit: INR_per_night}
+  - {id: lodging_g6_7_t2, topic: hotel lodging, grades: [6, 7], city_tier: 2, value: 8500, unit: INR_per_night}
+  - {id: lodging_g6_7_t3, topic: hotel lodging, grades: [6, 7], city_tier: 3, value: 6500, unit: INR_per_night}
+  - {id: lodging_laundry, topic: hotel lodging, grades: [1, 2, 3, 4, 5, 6, 7], value: 300, unit: INR_per_day}
+
+  # Internet, Equipment, Wellness, Training, Local Conveyance, Claims
+  - {id: internet_monthly, topic: internet, grades: [1, 2, 3, 4, 5, 6, 7], value: 1000, unit: INR_per_month}
+  - {id: equipment_furniture, topic: home office equipment, grades: [1, 2, 3, 4, 5, 6, 7], value: 15000, unit: INR_per_36_months}
+  - {id: equipment_peripherals, topic: home office equipment, grades: [1, 2, 3, 4, 5, 6, 7], value: 2500, unit: INR_per_year}
+  - {id: wellness_gym, topic: health wellness, grades: [1, 2, 3, 4, 5, 6, 7], value: 6000, unit: INR_per_year}
+  - {id: wellness_spectacles, topic: health wellness, grades: [1, 2, 3, 4, 5, 6, 7], value: 4500, unit: INR_per_24_months}
+  - {id: training_courses, topic: training certification, grades: [1, 2, 3, 4, 5, 6, 7], value: 40000, unit: INR_per_year}
+  - {id: training_books, topic: training certification, grades: [1, 2, 3, 4, 5, 6, 7], value: 4000, unit: INR_per_year}
+  - {id: conveyance_own_car, topic: taxi mileage toll, grades: [1, 2, 3, 4, 5, 6, 7], value: 12, unit: INR_per_km}
+  - {id: conveyance_airport, topic: taxi mileage toll, grades: [1, 2, 3, 4, 5, 6, 7], value: 1200, unit: INR_per_trip}
+  - {id: conveyance_late_cab, topic: taxi mileage toll, grades: [1, 2, 3, 4, 5, 6, 7], value: 600, unit: INR_per_trip}
+  - {id: claims_deadline_days, topic: claims, grades: [1, 2, 3, 4, 5, 6, 7], value: 30, unit: days}
+  - {id: claims_relocation_deadline_days, topic: relocation, grades: [1, 2, 3, 4, 5, 6, 7], value: 60, unit: days}
+  - {id: claims_resubmission_days, topic: claims, grades: [1, 2, 3, 4, 5, 6, 7], value: 10, unit: days}
+  - {id: claims_receipt_threshold, topic: claims, grades: [1, 2, 3, 4, 5, 6, 7], value: 200, unit: INR}
+  - {id: claims_lost_receipt_cap, topic: claims, grades: [1, 2, 3, 4, 5, 6, 7], value: 500, unit: INR}
+  - {id: claims_manager_approval, topic: claims, grades: [1, 2, 3, 4, 5, 6, 7], value: 5000, unit: INR}
+
+  # V2 Additions (Approvals Escalation & Travel Exceptions)
+  - {id: v2_advance_g1_3, topic: claims, grades: [1, 2, 3], value: 15000, unit: INR_per_trip}
+  - {id: v2_advance_g4_5, topic: claims, grades: [4, 5], value: 25000, unit: INR_per_trip}
+  - {id: v2_advance_g6_7, topic: claims, grades: [6, 7], value: 45000, unit: INR_per_trip}
+  - {id: v2_disruption_g4_5, topic: train or flight class, grades: [4, 5], value: 2000, unit: INR}
+  - {id: v2_disruption_g6_7, topic: train or flight class, grades: [6, 7], value: 3200, unit: INR}
+
+  # Scoped Tenant/Role Overrides (excluded from unscoped V2 policy doctor check)
+  - {id: scoped_northwind_lounge, scope: "roles=manager,hr;tenants=northwind", topic: train or flight class, value: 2500, unit: INR_per_trip}
+  - {id: scoped_northwind_hosting, scope: "roles=manager,hr;tenants=northwind", topic: meals, value: 5000, unit: INR_per_event}
+  - {id: scoped_northwind_offsite, scope: "roles=manager,hr;tenants=northwind", topic: claims, value: 4000, unit: INR_per_event}
+  - {id: scoped_acme_meals_t1, scope: "roles=all;tenants=acme", topic: meals, city_tier: 1, value: 1500, unit: INR_per_day}
+  - {id: scoped_acme_meals_t2, scope: "roles=all;tenants=acme", topic: meals, city_tier: 2, value: 1100, unit: INR_per_day}
+  - {id: scoped_acme_meals_t3, scope: "roles=all;tenants=acme", topic: meals, city_tier: 3, value: 850, unit: INR_per_day}
+  - {id: scoped_acme_client_dinner, scope: "roles=all;tenants=acme", topic: meals, value: 4500, unit: INR_per_event}
+
+not_covered:
+  - alcohol and tobacco under meals, client dinners, or airport lounges
+  - paid flight seat upgrades, extra-legroom selections, and lounge-access bundle upgrades
+  - sofas, beds, decorative items, ambient lamps, curtains, and home electrical repairs
+  - one-time broadband installation charges, router purchases, fiber deposits, and mobile data top-up packs
+  - daily commuting between home and the regular base office
+  - sports equipment, nutritional supplements, spa treatments, and hotel minibar items
+
+handoff_topics:
+  - harassment complaints against a colleague or manager
+  - formal workplace grievances and HR escalation
+  - disputed or rejected expense claims escalated to HR

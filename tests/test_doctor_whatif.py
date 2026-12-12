@@ -128,11 +128,43 @@ def test_project_monthly_assumptions_defaults_guards_and_validation():
     zero_rate = project_monthly(0.001, 0.0005, convs_per_employee_month=0)
     assert zero_rate["savings_pct"] == 0.0
 
+    base_kw = {"baseline_cost_per_conv": 0.1, "optimized_cost_per_conv": 0.05}
     for bad_kwargs in [
         {"repeat_fraction": 1.2},
         {"repeat_fraction": -0.1},
         {"employees": -1},
+        {"employees": True},
         {"inr_per_usd": 0},
+        {"inr_per_usd": float("nan")},
+        {"baseline_cost_per_conv": float("inf")},
     ]:
         with pytest.raises(ValueError):
-            project_monthly(0.1, 0.05, **bad_kwargs)
+            project_monthly(**{**base_kw, **bad_kwargs})
+
+    config.override("assumptions", {"employees": "TODO", "convs_per_employee_month": 2, "monthly_infra_usd": 0})
+    with pytest.raises(RuntimeError):
+        project_monthly(0.1, 0.05)
+
+
+def test_policy_doctor_airport_transfer_classification_and_tests_v2_slots():
+    import json
+    from galent.memory import Conversation
+    from galent.policy_doctor import _topic_hint
+
+    assert _topic_hint("local_conveyance.md", "Airport transfers") == "taxi mileage toll"
+
+    cases = [
+        json.loads(line)
+        for line in (ROOT / "data" / "tests_v2.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(cases) == 15
+    for case in cases:
+        conv = Conversation(case["id"])
+        for turn in case["turns"]:
+            conv.update_slots(turn["user"])
+            beh = turn["expect"]["behavior"]
+            if beh == "answer":
+                assert conv.missing() == [], f"{case['id']} missing slots: {conv.missing()}"
+            elif beh == "clarify":
+                assert conv.missing(), f"{case['id']} expected missing slots for clarify"
