@@ -107,18 +107,30 @@ def test_repeat_bench_parses_expect_cache_hit_and_exclude(tmp_path):
     rb = _load_eval("run_repeat_bench")
     tests_file = tmp_path / "repeat.jsonl"
     cases = [
-        {"id": "s1", "kind": "base", "expect_cache_hit": False,
+        # With explicit "kind"
+        {"id": "s1", "kind": "seed", "expect_cache_hit": False,
          "turns": [{"user": "I am Grade 3 in Tier 1. Meal limit?", "expect": {"behavior": "answer", "include": ["800"]}}]},
-        {"id": "p1", "kind": "paraphrase", "expect_cache_hit": True,
+        # Without "kind" -> inferred: seed (expect_cache_hit=False, no exclude), paraphrase (True), hard_negative (False + exclude)
+        {"id": "s2", "expect_cache_hit": False,
+         "turns": [{"user": "I am Grade 2 in Tier 1. Hotel limit?", "expect": {"behavior": "answer", "include": ["4500"]}}]},
+        {"id": "p1", "expect_cache_hit": True,
          "turns": [{"user": "I am Grade 3 in Tier 1. Meal limit?", "expect": {"behavior": "answer", "include": ["800"]}}]},
-        {"id": "n1", "kind": "hard_negative", "expect_cache_hit": False, "exclude": ["800"],
+        {"id": "n1", "expect_cache_hit": False, "exclude": ["800"],
          "turns": [{"user": "I am Grade 5 in Tier 1. Meal limit?", "expect": {"behavior": "answer", "include": ["1200"]}}]},
     ]
     tests_file.write_text("\n".join(json.dumps(c) for c in cases) + "\n", encoding="utf-8")
     out_file = tmp_path / "repeat_bench.json"
-    payload, _ = rb.run_repeat_bench(str(tests_file), str(out_file))
-    assert payload["configs"]["ALL"]["paraphrase_hit_rate"] == pytest.approx(1.0)
-    assert payload["configs"]["ALL"]["wrong_hit_rate"] == pytest.approx(0.0)
+    payload, _ = rb.run_repeat_bench(str(tests_file), str(out_file), policy_dir=str(ROOT / "data" / "policies"))
+    m_all = payload["configs"]["ALL"]
+    assert payload["policy_dir"] == str(ROOT / "data" / "policies")
+    assert m_all["seed_total"] == 2
+    assert m_all["para_total"] == 1
+    assert m_all["neg_total"] == 1
+    assert m_all["paraphrase_hit_rate"] == pytest.approx(1.0)
+    assert m_all["wrong_hit_rate"] == pytest.approx(0.0)
+    assert m_all["avg_hit_cost_usd"] is not None
+    assert m_all["avg_miss_cost_usd"] is not None
+    assert "chunk_ids" in payload["cases"][0]
 
 
 def test_export_results_preserves_r1_and_adds_v2(tmp_path):
@@ -140,3 +152,63 @@ def test_export_results_preserves_r1_and_adds_v2(tmp_path):
     assert res["label"] == "held-out"
     assert res["v2"]["stats_report"] == {"n_conversations": 15}
     assert res["v2"]["repeat_bench"] == {"status": "pending"}
+
+
+def test_receipt_stage_scale_and_doctor_fact_sheet(tmp_path):
+    pol_dir = tmp_path / "pols"
+    pol_dir.mkdir()
+    (pol_dir / "meals.md").write_text("# Meals\n\nGrade 1, 2 or 3 in a Tier 1 city: 800 rupees per day.\n", encoding="utf-8")
+    tests_file = tmp_path / "tests.jsonl"
+    tests_file.write_text('{"id":"x1","split":"dev","turns":[]}\n', encoding="utf-8")
+    rdir = tmp_path / "runs_custom"
+    rdir.mkdir()
+    ingest_csv = rdir / "ingest.csv"
+    ingest_csv.write_text("conv_id,stage,cost_usd\ningest,embed_ingest,0.0001\n", encoding="utf-8")
+    run_csv = rdir / "B0-heldout-r0.csv"
+    run_csv.write_text("conv_id,stage,cost_usd\nc1,llm_generate,0.0002\n", encoding="utf-8")
+
+    env = {**os.environ, "GALENT_FAKE_MODELS": "1"}
+    rec_out = tmp_path / "out" / "receipt.json"
+    subprocess.run(
+        [sys.executable, str(ROOT / "eval" / "receipt.py"),
+         "--policy-dir", str(pol_dir), "--tests", str(tests_file),
+         "--runs-dir", str(rdir), "--out", str(rec_out)],
+        cwd=str(ROOT), env=env, check=True,
+    )
+    rec = json.loads(rec_out.read_text(encoding="utf-8"))
+    assert "small_digest" in rec["models"] and "large_digest" in rec["models"]
+    assert "meals.md" in rec["policies"]
+    assert "B0-heldout-r0.csv" in rec["run_files"]
+
+    sb = subprocess.run(
+        [sys.executable, str(ROOT / "eval" / "stage_breakdown.py"), str(run_csv)],
+        cwd=str(ROOT), env=env, capture_output=True, text=True, check=True,
+    )
+    assert "B0-heldout-r0" in sb.stdout
+
+    sc = subprocess.run(
+        [sys.executable, str(ROOT / "eval" / "scale_curve.py"), str(run_csv)],
+        cwd=str(ROOT), env=env, capture_output=True, text=True, check=True,
+    )
+    assert "B0-heldout-r0" in sc.stdout
+
+    # Missing ingest.csv -> clean exit code 1
+    ingest_csv.unlink()
+    bad_sb = subprocess.run(
+        [sys.executable, str(ROOT / "eval" / "stage_breakdown.py"), str(run_csv)],
+        cwd=str(ROOT), env=env, capture_output=True, text=True,
+    )
+    assert bad_sb.returncode == 1 and "ingest file not found" in bad_sb.stderr
+
+    # Policy doctor accepts --fact-sheet
+    fs_file = tmp_path / "fact_sheet.yaml"
+    fs_file.write_text("meals:\n  grade_1_3_tier_1: 800\n", encoding="utf-8")
+    doc_out = tmp_path / "out" / "doc_fs.json"
+    subprocess.run(
+        [sys.executable, str(ROOT / "eval" / "run_policy_doctor.py"),
+         "--policy-dir", str(pol_dir), "--runs-dir", str(rdir),
+         "--fact-sheet", str(fs_file), "--out", str(doc_out)],
+        cwd=str(ROOT), env=env, check=True,
+    )
+    assert json.loads(doc_out.read_text(encoding="utf-8"))["fact_sheet"] == str(fs_file)
+

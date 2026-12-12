@@ -158,10 +158,11 @@ def test_calculator_exact_values():
 
 
 def test_api_endpoints():
-    fastapi = pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
     from galent import api
 
+    api._SESSIONS.clear()
+    api._PIPES.clear()
     client = TestClient(api.app)
     assert client.get("/health").status_code == 200
     r = client.post("/chat", json={
@@ -172,13 +173,69 @@ def test_api_endpoints():
         "config": "ALL",
     })
     assert r.status_code == 200
-    assert r.json()["behavior"] == "answer"
+    body = r.json()
+    assert body["behavior"] == "answer"
+    assert isinstance(body["citations"], list)
     c = client.get("/cost/s1")
     assert c.status_code == 200
     assert c.json()["turns"] == 1
     rs = client.post("/reset/s1")
     assert rs.status_code == 200 and rs.json()["reset"] is True
     assert client.get("/cost/s1").status_code == 404
+
+    # Scope isolation across separate session IDs (role & tenant)
+    r_emp = client.post("/chat", json={
+        "session_id": "iso_emp",
+        "message": "I am Grade 3 in Tier 1. How much can I claim for food per day?",
+        "role": "employee",
+        "tenant_id": "northwind",
+        "config": "ALL",
+    })
+    r_mgr = client.post("/chat", json={
+        "session_id": "iso_mgr",
+        "message": "I am Grade 3 in Tier 1. How much can I claim for food per day?",
+        "role": "manager",
+        "tenant_id": "northwind",
+        "config": "ALL",
+    })
+    r_acme = client.post("/chat", json={
+        "session_id": "iso_acme",
+        "message": "I am Grade 3 in Tier 1. How much can I claim for food per day?",
+        "role": "employee",
+        "tenant_id": "acme",
+        "config": "ALL",
+    })
+    assert r_emp.status_code == 200 and r_mgr.status_code == 200 and r_acme.status_code == 200
+    assert not r_mgr.json()["cache_hit"]
+    assert not r_acme.json()["cache_hit"]
+
+    # Session role/tenant mismatch returns HTTP 400 until /reset is called
+    r_bad_role = client.post("/chat", json={
+        "session_id": "iso_emp",
+        "message": "And Tier 2?",
+        "role": "manager",
+        "tenant_id": "northwind",
+    })
+    assert r_bad_role.status_code == 400
+    r_bad_tenant = client.post("/chat", json={
+        "session_id": "iso_emp",
+        "message": "And Tier 2?",
+        "role": "employee",
+        "tenant_id": "acme",
+    })
+    assert r_bad_tenant.status_code == 400
+    # Omitting role/tenant on existing session keeps working
+    r_same = client.post("/chat", json={"session_id": "iso_emp", "message": "And Tier 2?"})
+    assert r_same.status_code == 200
+    # After /reset, new role works
+    assert client.post("/reset/iso_emp").status_code == 200
+    r_after = client.post("/chat", json={
+        "session_id": "iso_emp",
+        "message": "I am Grade 3 in Tier 1. How much can I claim for food per day?",
+        "role": "manager",
+        "tenant_id": "northwind",
+    })
+    assert r_after.status_code == 200
 
 
 

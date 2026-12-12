@@ -37,6 +37,19 @@ def chat(req: ChatRequest):
         conv = Conversation(req.session_id, role=req.role, tenant_id=req.tenant_id)
         sess = {"conv": conv, "config": req.config, "total_cost_usd": 0.0, "turns": 0}
         _SESSIONS[req.session_id] = sess
+    else:
+        existing_role = sess["conv"].role
+        existing_tenant = sess["conv"].tenant_id
+        if (req.role is not None and req.role != existing_role) or (
+            req.tenant_id is not None and req.tenant_id != existing_tenant
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"session was created with role={existing_role} tenant={existing_tenant}; "
+                    f"use POST /reset/{req.session_id} first"
+                ),
+            )
     res = pipe.turn(sess["conv"], req.message)
     sess["total_cost_usd"] += float(res.cost_usd)
     sess["turns"] += 1
@@ -48,7 +61,8 @@ def chat(req: ChatRequest):
         "cache_hit": res.cache_hit,
         "cost_usd": res.cost_usd,
         "latency_s": res.latency_s,
-        "citations": res.citations,
+        "citations": res.chunk_ids,
+        "chunk_ids": res.chunk_ids,
         "slots": dict(sess["conv"].slots),
     }
 
