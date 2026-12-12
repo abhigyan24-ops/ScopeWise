@@ -43,6 +43,168 @@ h1 em{font-style:normal;color:var(--red)}h2{font-size:clamp(1.6rem,3vw,2.2rem);m
 footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
 @media(max-width:860px){.hero{grid-template-columns:1fr}nav a{display:none}}
 @media(prefers-reduced-motion:reduce){.msg{animation:none;opacity:1;transform:none}.reveal{opacity:1;transform:none;transition:none}}
+
+/* Round 2 styles */
+
+:root {
+ --bg:#0b0b0f;--surface:#15151c;--line:#26262f;
+ --text:#f3f3f5;--muted:#9a9aa6;--red:#e53935;
+ --amber:#f59e0b;--purple:#8b5cf6;--green:#22c55e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body {
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ line-height:1.55;overflow-x:hidden
+}
+.glow {
+ position:fixed;border-radius:50%;filter:blur(90px);
+ opacity:.35;z-index:-1;pointer-events:none
+}
+.g1{width:520px;height:520px;background:#b7791f;top:-160px;right:-120px}
+.g2{width:420px;height:420px;background:#6b21a8;bottom:-120px;left:-120px}
+nav {
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 6vw;position:sticky;top:0;
+ background:rgba(11,11,15,.9);backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);z-index:5
+}
+.logo{font-weight:800;letter-spacing:.02em}
+.logo b{color:var(--red)}
+nav a {
+ color:var(--muted);text-decoration:none;
+ margin-left:18px;font-size:.88rem
+}
+nav a:hover{color:var(--text)}
+section{padding:76px 6vw;max-width:1200px;margin:0 auto}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:0 0 16px}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px}
+h3{margin:0 0 8px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:720px}
+.eyebrow {
+ color:var(--muted);letter-spacing:.14em;
+ text-transform:uppercase;font-size:.75rem;margin-bottom:12px
+}
+.hero {
+ display:grid;grid-template-columns:1.05fr 1fr;
+ gap:44px;align-items:center;padding-top:64px
+}
+.btn {
+ display:inline-block;margin:20px 12px 0 0;padding:12px 22px;
+ border-radius:10px;background:var(--red);color:#fff;
+ text-decoration:none;font-weight:600;border:0;cursor:pointer
+}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.phone {
+ background:var(--surface);border:1px solid var(--line);
+ border-radius:18px;padding:16px;min-height:420px;
+ box-shadow:0 30px 80px rgba(0,0,0,.5)
+}
+.bar{display:flex;gap:6px;margin-bottom:12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#333}
+.msg {
+ max-width:88%;padding:10px 14px;border-radius:14px;
+ margin:8px 0;font-size:.93rem;opacity:0;
+ transform:translateY(8px);animation:in .4s forwards
+}
+.msg.u{background:#23232d;margin-left:auto}
+.msg.a{background:#1d1a24;border:1px solid var(--line)}
+.tags{margin-top:6px}
+.chip {
+ display:inline-block;padding:1px 9px;border-radius:999px;
+ font-size:.72rem;border:1px solid #333;margin:3px 6px 0 0
+}
+.chip.green{border-color:var(--green);color:#86efac}
+.chip.amber{border-color:var(--amber);color:#fcd34d}
+.chip.red{border-color:var(--red);color:#ff8a80}
+@keyframes in{to{opacity:1;transform:none}}
+.grid {
+ display:grid;gap:16px;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ margin-top:26px
+}
+.card,.kpi {
+ background:var(--surface);border:1px solid var(--line);
+ border-radius:14px;padding:20px
+}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.num{color:var(--red);font-weight:800;font-size:.8rem}
+.stages{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stages span {
+ padding:8px 14px;border-radius:10px;border:1px solid var(--line);
+ background:var(--surface);font-size:.9rem
+}
+.stages .seen{border-color:var(--red);color:#ff8a80}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px}
+.flow div {
+ padding:10px 14px;border-radius:10px;background:var(--surface);
+ border:1px solid var(--line);font-size:.88rem
+}
+.flow .llm{border-color:var(--red)}
+.flow .free{border-color:var(--green)}
+.flow b{color:var(--muted)}
+.kpis {
+ display:grid;gap:16px;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ margin-top:26px
+}
+.kpi .v{font-size:1.65rem;font-weight:800;overflow-wrap:anywhere}
+.kpi .l {
+ color:var(--muted);font-size:.78rem;
+ letter-spacing:.08em;text-transform:uppercase
+}
+.kpi .s{color:var(--muted);font-size:.82rem;margin-top:5px}
+.note{color:var(--muted);font-size:.85rem;margin-top:16px}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}
+.reveal.on{opacity:1;transform:none}
+.panel {
+ background:var(--surface);border:1px solid var(--line);
+ border-radius:14px;padding:22px;margin-top:24px
+}
+.panel h3{margin-bottom:12px}
+.table-wrap{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td{overflow-wrap:anywhere}
+input[type=number] {
+ width:100%;background:#0b0b0f;color:var(--text);
+ border:1px solid var(--line);padding:12px;border-radius:8px;
+ font:inherit;margin-top:6px
+}
+.calc-grid {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;margin-top:18px
+}
+.calc-result {
+ padding:16px;border:1px solid var(--line);
+ border-radius:12px;background:#101016
+}
+.calc-result strong{font-size:1.45rem;display:block}
+.status{color:var(--green)}
+.warning{color:var(--amber)}
+footer {
+ padding:42px 6vw;border-top:1px solid var(--line);
+ color:var(--muted);text-align:center;font-size:.9rem
+}
+.footer-art{margin:12px auto;max-width:260px}
+#demo-illustration-badge {
+ display:inline-block;border:1px solid var(--green);
+ color:#86efac;border-radius:99px;padding:5px 12px;font-size:.78rem
+}
+#demo-illustration-note{color:var(--muted);font-size:.82rem}
+@media(max-width:860px) {
+ .hero{grid-template-columns:1fr}
+ nav a{display:none}
+ section{padding:58px 6vw}
+}
+@media(prefers-reduced-motion:reduce) {
+ .msg{animation:none;opacity:1;transform:none}
+ .reveal{opacity:1;transform:none;transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -99,6 +261,110 @@ footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text
   <p class="note" id="proofNote">Cost = electricity + hardware amortization for local compute, plus ingestion and infrastructure shares. Both model tiers run locally on one laptop; costs are modelled estimates, not a cloud bill. Small test set: counts are shown, no significance claim.</p>
 </section>
 
+<section id="round2" class="reveal">
+ <div class="eyebrow">Round 2 · Evaluation</div>
+ <h2>Deeper evidence from the evaluation harness.</h2>
+ <p class="lead">
+  Held-out comparisons, paired statistical analysis, handoff sensitivity,
+  repeat tests, autopilot tuning and policy diagnostics.
+ </p>
+ <div id="round2-status" class="note">Loading Round 2 results...</div>
+
+ <div class="panel">
+  <h3>1. Held-out benchmark comparison</h3>
+  <div class="kpis" id="heldout-kpis"></div>
+ </div>
+
+ <div class="panel">
+  <h3>2. Latency and paired statistical analysis</h3>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Measure</th><th>Baseline B0</th><th>Optimized ALL</th></tr></thead>
+    <tbody id="stats-table"></tbody>
+   </table>
+  </div>
+  <div id="bootstrap-summary" class="note"></div>
+ </div>
+
+ <div class="panel">
+  <h3>3. Handoff-cost sensitivity</h3>
+  <p class="note">Cost per correct resolution under different assumed handoff costs.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Handoff cost</th><th>B0 cost/correct</th><th>ALL cost/correct</th><th>ALL handoffs</th></tr></thead>
+    <tbody id="handoff-table"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>4. Repeat benchmark</h3>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Measure</th><th>B0</th><th>ALL</th></tr></thead>
+    <tbody id="repeat-table"></tbody>
+   </table>
+  </div>
+  <p class="note">Repeat benchmark results are shown separately from the held-out evaluation.</p>
+ </div>
+
+ <div class="panel">
+  <h3>5. Autopilot development</h3>
+  <div class="kpis" id="autopilot-kpis"></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Setting</th><th>Accuracy</th><th>Cost / conversation</th></tr></thead>
+    <tbody id="autopilot-table"></tbody>
+   </table>
+  </div>
+  <p class="note">Development split results are tuning evidence, not held-out test results.</p>
+ </div>
+
+ <div class="panel">
+  <h3>6. Policy Doctor</h3>
+  <div class="kpis" id="doctor-kpis"></div>
+  <p class="note" id="doctor-note"></p>
+ </div>
+</section>
+<section id="calculator" class="reveal">
+ <div class="eyebrow">Interactive estimator</div>
+ <h2>Estimate conversation operating cost.</h2>
+ <p class="lead">
+  Change the monthly conversation volume and assumed handoff cost.
+  The calculator uses the measured held-out baseline and optimized
+  cost per conversation as its starting point.
+ </p>
+ <div class="panel">
+  <div class="calc-grid">
+   <div>
+    <label for="monthly">Monthly conversations</label>
+    <input id="monthly" type="number" min="0" step="100" value="10000">
+   </div>
+   <div>
+    <label for="handoff">Assumed cost per handoff (USD)</label>
+    <input id="handoff" type="number" min="0" step="0.5" value="0">
+   </div>
+  </div>
+  <div class="calc-grid">
+   <div class="calc-result">
+    <div class="note">Baseline estimated monthly cost</div>
+    <strong id="calc-baseline">—</strong>
+   </div>
+   <div class="calc-result">
+    <div class="note">Optimized estimated monthly cost</div>
+    <strong id="calc-optimized">—</strong>
+   </div>
+   <div class="calc-result">
+    <div class="note">Estimated difference</div>
+    <strong id="calc-saving">—</strong>
+   </div>
+  </div>
+  <p class="note" id="calc-note">
+   Waiting for measured results. This is an illustrative estimate,
+   not a pricing quote or production forecast.
+  </p>
+ </div>
+</section>
 <section class="reveal">
   <div class="eyebrow">Privacy-aware and honest</div>
   <h2>What this prototype is, and is not.</h2>
@@ -117,21 +383,247 @@ footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text
 <footer>ScopeWise prototype. Figures in the Proof section are loaded from the evaluation output (results.json). The animated chat is a scripted illustration. · <a href="https://github.com/abhigyan24-ops/ScopeWise" rel="noopener">Source on GitHub</a></footer>
 
 <script>
-// ---- animated demo: EDIT text to match your fact sheet. Chips are qualitative; no money figures are typed here.
+
+"use strict";
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+const num = (v, fallback=0) => {
+ const n=Number(v);
+ return Number.isFinite(n) ? n : fallback;
+};
+const first = v => Array.isArray(v) ? num(v[0]) : num(v);
+const money = v => v==null || !Number.isFinite(Number(v))
+ ? "n/a" : "$"+Number(v).toFixed(6);
+const pct = v => v==null || !Number.isFinite(Number(v))
+ ? "n/a" : (Number(v)*100).toFixed(1)+"%";
+const fixed = (v,d=3) => v==null || !Number.isFinite(Number(v))
+ ? "n/a" : Number(v).toFixed(d);
+const cell = (label,value) =>
+ `<div class="kpi"><div class="l">${label}</div><div class="v">${value}</div></div>`;
+const row = (label,a,b) =>
+ `<tr><td>${label}</td><td>${a}</td><td>${b}</td></tr>`;
+
+// ---------- Animated conversation demo ----------
 const DEMO=[
  {u:"What's my daily meal limit?",a:"Which grade are you, and which city tier?",chips:[["0 model calls","green"],["asked by rule","green"]]},
  {u:"Grade 3, Tier 1.",a:"Your daily meal limit is Rs.800. [meals-001]",chips:[["local small model","amber"],["cited source","green"]]},
  {u:"How much can a Grade 3 claim for food in a Tier 1 city?",a:"Rs.800 per day. [meals-001]",chips:[["cache hit","green"],["0 model calls","green"]]},
  {u:"Same question, but I'm Grade 5.",a:"Your limit is higher. It is Rs.1200 per day. [meals-001]",chips:[["slot changed: cache miss","red"],["fresh grounded answer","amber"]]}
 ];
-const chat=document.getElementById("chat");
-function bubble(cls,text,chips){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;
- if(chips){const t=document.createElement("div");t.className="tags";chips.forEach(c=>{const s=document.createElement("span");s.className="chip "+c[1];s.textContent=c[0];t.appendChild(s)});d.appendChild(t)}
- chat.appendChild(d)}
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-async function play(){const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
- for(;;){chat.innerHTML="";for(const t of DEMO){bubble("u",t.u);await wait(900);bubble("a",t.a,t.chips);await wait(1900)}await wait(3500)}}
+
+const chat=$("chat");
+function bubble(cls,text,chips) {
+ const d=document.createElement("div");
+ d.className="msg "+cls;
+ d.textContent=text;
+ if(chips) {
+  const t=document.createElement("div");
+  t.className="tags";
+  chips.forEach(c=>{
+   const s=document.createElement("span");
+   s.className="chip "+c[1];
+   s.textContent=c[0];
+   t.appendChild(s);
+  });
+  d.appendChild(t);
+ }
+ chat.appendChild(d);
+}
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+async function play() {
+ const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+ for(;;) {
+  chat.innerHTML="";
+  for(const t of DEMO) {
+   bubble("u",t.u);
+   await wait(900);
+   bubble("a",t.a,t.chips);
+   await wait(1900);
+  }
+  await wait(3500);
+ }
+}
 play();
+// ---------- Round 2 renderers ----------
+function renderHeldout(v) {
+ const B=v.configs?.B0,A=v.configs?.ALL;
+ if(!B||!A) return;
+
+ $("heldout-kpis").innerHTML=[
+  cell("Held-out conversations",first(B.n_conv)),
+  cell("Held-out turns",first(B.n_turns)),
+  cell("B0 turn accuracy",pct(first(B.turn_acc))),
+  cell("ALL turn accuracy",pct(first(A.turn_acc))),
+  cell("B0 conversation accuracy",pct(first(B.conv_acc))),
+  cell("ALL conversation accuracy",pct(first(A.conv_acc))),
+  cell("B0 cost / conversation",money(first(B.cost_per_conv))),
+  cell("ALL cost / conversation",money(first(A.cost_per_conv))),
+  cell("B0 cost / correct",money(first(B.cost_per_correct))),
+  cell("ALL cost / correct",money(first(A.cost_per_correct))),
+  cell("B0 mean latency",fixed(first(B.latency_s),3)+" s"),
+  cell("ALL mean latency",fixed(first(A.latency_s),3)+" s")
+ ].join("");
+
+ const saving=first(B.cost_per_conv)>0
+  ? (1-first(A.cost_per_conv)/first(B.cost_per_conv))*100 : null;
+ $("round2-status").textContent=
+  "Held-out split · "+v.repeats+" repeats · "+first(B.n_conv)+" conversations. "+
+  (saving==null?"": "Measured cost per conversation changed by "+fixed(saving,1)+"%.");
+}
+
+function renderStats(v) {
+ const B=v.configs?.B0,A=v.configs?.ALL;
+ if(!B||!A) return;
+ $("stats-table").innerHTML=[
+  row("Latency p50",fixed(B.latency_p50_s,3)+" s",fixed(A.latency_p50_s,3)+" s"),
+  row("Latency p95",fixed(B.latency_p95_s,3)+" s",fixed(A.latency_p95_s,3)+" s"),
+  row("Correct conversations",B.correct+" / "+B.total,A.correct+" / "+A.total),
+  row("Cost per correct resolution",money(B.cost_per_correct_usd),money(A.cost_per_correct_usd))
+ ].join("");
+
+ const boot=v.paired_bootstrap||{};
+ const cost=boot.cost_per_correct_diff_usd||{};
+ const acc=boot.correctness_diff||{};
+ $("bootstrap-summary").textContent=
+  "Paired bootstrap: cost-per-correct mean difference "+
+  money(cost.mean)+", 95% CI ["+money(cost.ci_lo)+", "+money(cost.ci_hi)+
+  "]. Correctness difference "+pct(acc.mean)+", 95% CI ["+
+  pct(acc.ci_lo)+", "+pct(acc.ci_hi)+"]. "+
+  "The correctness confidence interval crosses zero; a statistically significant correctness improvement is not established.";
+}
+
+function renderHandoff(v) {
+ const rows=v.rows||[];
+ $("handoff-table").innerHTML=rows.map(r=>
+  `<tr><td>${money(r.handoff_usd)}</td>
+  <td>${money(r.B0?.cost_per_correct_usd)}</td>
+  <td>${money(r.ALL?.cost_per_correct_usd)}</td>
+  <td>${fixed(r.ALL?.handoffs,0)}</td></tr>`
+ ).join("");
+ handoffData=rows;
+}
+
+function renderRepeat(v) {
+ const B=v.configs?.B0,A=v.configs?.ALL;
+ if(!B||!A) return;
+ const metrics=[
+  ["Accuracy",pct(B.accuracy),pct(A.accuracy)],
+  ["Cost / conversation",money(B.cost_per_conv_usd),money(A.cost_per_conv_usd)],
+  ["Paraphrase hit rate",pct(B.paraphrase_hit_rate),pct(A.paraphrase_hit_rate)],
+  ["Wrong hit rate",pct(B.wrong_hit_rate),pct(A.wrong_hit_rate)],
+  ["Exclude violations",B.exclude_violations,A.exclude_violations],
+  ["Average hit cost",money(B.avg_hit_cost),money(A.avg_hit_cost)],
+  ["Average miss cost",money(B.avg_miss_cost),money(A.avg_miss_cost)]
+ ];
+ $("repeat-table").innerHTML=metrics.map(x=>row(x[0],x[1],x[2])).join("");
+}
+
+function renderAutopilot(v) {
+ const base=v.baseline_dev||{};
+ const sweep=v.sweep||[];
+ const valid=sweep.filter(x=>x&&x.setting);
+ const floor=num(v.floor,0);
+
+ $("autopilot-kpis").innerHTML=[
+  cell("Development conversations",first(base.n_conv)),
+  cell("Development turn accuracy",pct(first(base.turn_acc))),
+  cell("Development conversation accuracy",pct(first(base.conv_acc))),
+  cell("Baseline cost / conversation",money(first(base.cost_per_conv))),
+  cell("Accuracy floor",pct(floor)),
+  cell("Tuning trials",valid.length)
+ ].join("");
+
+ const selected=valid
+  .filter(x=>num(x.accuracy,-1)>=floor)
+  .sort((a,b)=>num(a.cost_per_conv_usd)-num(b.cost_per_conv_usd))
+  .slice(0,5);
+
+ $("autopilot-table").innerHTML=selected.length
+  ? selected.map(x=>row(
+    x.name||"Candidate",
+    pct(x.accuracy),
+    money(x.cost_per_conv_usd)
+   )).join("")
+  : `<tr><td colspan="3">No sweep candidate met the recorded accuracy floor.</td></tr>`;
+}
+
+function renderDoctor(v) {
+ const planted=v.planted||{};
+ const hotspots=v.hotspots||{};
+ const refused=hotspots.refused?.length??0;
+ const clarified=hotspots.clarified?.length??0;
+ const failed=hotspots.failed?.length??0;
+
+ $("doctor-kpis").innerHTML=[
+  cell("Injected issues",planted.injected??"n/a"),
+  cell("Issues found",planted.found??"n/a"),
+  cell("Detection recall",pct(planted.recall)),
+  cell("Numeric conflicts",(v.numeric_conflicts||[]).length),
+  cell("Gap patterns",(v.gap_patterns||[]).length),
+  cell("Refused hotspots",refused),
+  cell("Clarified hotspots",clarified),
+  cell("Failed hotspots",failed)
+ ].join("");
+
+ $("doctor-note").textContent=
+  "Policy directory: "+(v.policy_dir||"not specified")+
+  ". Fact sheet: "+(v.fact_sheet||"not specified")+
+  ". Hotspot totals are derived from the returned diagnostic records.";
+}
+
+// ---------- Calculator ----------
+
+function updateCalculator() {
+ const monthly = Math.max(0, num($("monthly").value, 1000));
+ const handoffCost = Math.max(0, num($("handoff").value, 0));
+
+ const v = benchmarkData?.v2 || {};
+ const configs = benchmarkData?.configs || {};
+ const n = first(v.summary_heldout?.configs?.ALL?.n_conv) || 15;
+
+ const baselineCost = first(configs.B0?.cost_per_conv);
+ const optimizedCost = first(configs.ALL?.cost_per_conv);
+ const rows = v.handoff_sensitivity?.rows || [];
+
+ function measuredHandoffs(configName) {
+  const entry = rows.find(r =>
+   Object.values(r).some(value =>
+    String(value).toUpperCase() === configName
+   )
+  );
+  if (!entry) return 0;
+
+  const key = Object.keys(entry).find(k =>
+   /handoff/i.test(k) && !/usd|cost|rate/i.test(k)
+  );
+  return key ? num(entry[key], 0) : 0;
+ }
+
+ const baselineRate = measuredHandoffs("B0") / n;
+ const optimizedRate = measuredHandoffs("ALL") / n;
+
+ const baseline = monthly * (
+  baselineCost + baselineRate * handoffCost
+ );
+ const optimized = monthly * (
+  optimizedCost + optimizedRate * handoffCost
+ );
+ const saving = baseline - optimized;
+
+ $("calc-baseline").textContent = money(baseline);
+ $("calc-optimized").textContent = money(optimized);
+ $("calc-saving").textContent = money(saving);
+ $("calc-note").textContent =
+  "Illustrative monthly estimate using measured held-out base costs " +
+  "and handoffs per conversation. The handoff cost is an adjustable " +
+  "assumption; actual costs depend on traffic and real handoff frequency.";
+}
+
+$("monthly").addEventListener("input",updateCalculator);
+$("handoff").addEventListener("input",updateCalculator);
+
+
 // ---- proof numbers: only from results.json
 const fmt=x=>x==null?"n/a":"$"+Number(x).toFixed(6);
 fetch("results.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
@@ -144,10 +636,26 @@ fetch("results.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   ["Conversation accuracy","ALL "+A.conv_acc[0].toFixed(2),"B0 "+B.conv_acc[0].toFixed(2)+" · fully correct: ALL "+(A.conv_acc[0]*A.n_conv[0]).toFixed(1).replace(".0","")+" vs B0 "+(B.conv_acc[0]*B.n_conv[0]).toFixed(1).replace(".0","")+" of "+B.n_conv[0]],
   ["Change in cost per conversation",saving==null?"n/a":(saving>=0?"-":"+")+Math.abs(saving).toFixed(0)+"%","ALL vs B0, same test set"]];
  document.getElementById("kpis").innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");
+
+  benchmarkData=d;
+  const v=d.v2;
+  if(!v) throw new Error("Round 2 data not found in results.json");
+
+  renderHeldout(v.summary_heldout||{});
+  renderStats(v.stats_report||{});
+  renderHandoff(v.handoff_sensitivity||{});
+  renderRepeat(v.repeat_bench||{});
+  renderAutopilot(v.autopilot_dev||{});
+  renderDoctor(v.policy_doctor||{});
+
+  $("round2-status").classList.add("status");
+  updateCalculator();
+
 }).catch(()=>{document.getElementById("kpis").innerHTML=`<div class="kpi"><div class="l">Status</div><div class="v">Unavailable</div><div class="s">The results file could not be loaded. Please reload the page.</div></div>`});
 // ---- reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
 </script>
 </body>
 </html>
