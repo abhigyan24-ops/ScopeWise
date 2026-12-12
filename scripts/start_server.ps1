@@ -6,13 +6,16 @@ Starts:
   1. Ollama check & model warm-up (eval/preflight.py)
   2. Streamlit UI on 127.0.0.1:<StreamlitPort> (CORS/XSRF relaxed for reverse proxy)
   3. Unified FastAPI + WebSocket Gateway on 127.0.0.1:<GatewayPort>
-  4. Optional ngrok HTTPS tunnel exposing <GatewayPort> on one public URL
+  4. Public HTTPS tunnel exposing <GatewayPort> via ngrok (static domain) or cloudflared (0-signup fallback)
 
 .EXAMPLE
   .\scripts\start_server.ps1 -Domain scopewise-5060.ngrok-free.app
+  .\scripts\start_server.ps1 -Provider cloudflared
   .\scripts\start_server.ps1 -LocalOnly
 #>
 param(
+    [ValidateSet("auto", "ngrok", "cloudflared")]
+    [string]$Provider = "auto",
     [string]$Domain = $env:NGROK_DOMAIN,
     [int]$GatewayPort = 8080,
     [int]$StreamlitPort = 8501,
@@ -29,6 +32,40 @@ $Uvicorn = Join-Path $RepoRoot ".venv\Scripts\uvicorn.exe"
 $Streamlit = Join-Path $RepoRoot ".venv\Scripts\streamlit.exe"
 if (-not (Test-Path $Python)) { throw "Missing .venv Python at $Python" }
 
+function Find-Cloudflared {
+    $cmd = Get-Command cloudflared -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    $localExe = Join-Path $env:LOCALAPPDATA "cloudflared\cloudflared.exe"
+    if (Test-Path $localExe) { return $localExe }
+    return $null
+}
+
+function Ensure-Cloudflared {
+    $exe = Find-Cloudflared
+    if ($exe) { return $exe }
+    $cfDir = Join-Path $env:LOCALAPPDATA "cloudflared"
+    New-Item -ItemType Directory -Force $cfDir | Out-Null
+    $exe = Join-Path $cfDir "cloudflared.exe"
+    Write-Host "Downloading portable cloudflared.exe..." -ForegroundColor Yellow
+    Invoke-WebRequest -Uri "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe" -OutFile $exe -UseBasicParsing
+    return $exe
+}
+
+function Test-NgrokConfigured {
+    $candidates = @()
+    $std = Join-Path $env:LOCALAPPDATA "ngrok\ngrok.yml"
+    if (Test-Path $std) { $candidates += $std }
+    $msix = Get-ChildItem (Join-Path $env:LOCALAPPDATA "Packages") -Filter "ngrok*" -Directory -ErrorAction SilentlyContinue |
+        ForEach-Object { Join-Path $_.FullName "LocalCache\Local\ngrok\ngrok.yml" } |
+        Where-Object { Test-Path $_ }
+    if ($msix) { $candidates += $msix }
+    foreach ($cfg in $candidates) {
+        $raw = Get-Content $cfg -Raw -ErrorAction SilentlyContinue
+        if ($raw -and $raw -match "authtoken\s*:") { return $true }
+    }
+    return $false
+}
+
 # Clear preview/override variables unless explicitly running fake smoke mode
 $env:OLLAMA_HOST = "http://localhost:11434"
 $env:GALENT_STREAMLIT_HOST = "127.0.0.1"
@@ -43,14 +80,12 @@ if ($FakeModels) {
     Remove-Item Env:GALENT_ASSUMPTIONS -ErrorAction SilentlyContinue
 }
 
-# Report GPU
 $gpu = (& nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>$null | Select-Object -First 1)
 if (-not $gpu) { $gpu = "No NVIDIA GPU detected (CPU fallback)" }
 Write-Host "=== ScopeWise Server Launcher ===" -ForegroundColor Cyan
 Write-Host "Repo: $RepoRoot"
 Write-Host "GPU : $gpu"
 
-# Ensure Ollama is running & warm if real models
 if (-not $FakeModels) {
     try {
         $null = Invoke-RestMethod -Uri "http://localhost:11434/api/tags" -TimeoutSec 3
@@ -65,6 +100,7 @@ if (-not $FakeModels) {
 }
 
 $procs = @()
+$tempLogs = @()
 try {
     $stArgs = @(
         "run", "app\streamlit_app.py",
@@ -90,7 +126,6 @@ try {
     $pGw = Start-Process -FilePath $Uvicorn -ArgumentList $gwArgs -WorkingDirectory $RepoRoot -PassThru -NoNewWindow
     $procs += $pGw
 
-    # Wait until both /api/health and Streamlit /_stcore/health answer 200
     $ready = $false
     for ($i = 0; $i -lt 45; $i++) {
         Start-Sleep -Seconds 1
@@ -112,42 +147,87 @@ try {
     Write-Host "  API Health    : http://127.0.0.1:$GatewayPort/api/health"
 
     if (-not $LocalOnly) {
-        $ngrokCmd = Get-Command ngrok -ErrorAction SilentlyContinue
-        if (-not $ngrokCmd) { throw "ngrok not found in PATH. Install ngrok and run: ngrok config add-authtoken <TOKEN>" }
-
-        $ngArgs = @("http", "$GatewayPort")
-        if ($Domain) {
-            $cleanDomain = $Domain -replace "^https?://", "" -replace "/.*$", ""
-            $ngArgs += @("--domain=$cleanDomain")
+        $chosen = $Provider
+        if ($chosen -eq "auto") {
+            if ($Domain -or (Test-NgrokConfigured)) {
+                $chosen = "ngrok"
+            } else {
+                $chosen = "cloudflared"
+                Write-Host "ngrok authtoken not configured; using 0-signup cloudflared Quick Tunnel." -ForegroundColor Yellow
+            }
         }
-        Write-Host "Starting ngrok tunnel ($($ngArgs -join ' '))..."
-        $pNg = Start-Process -FilePath $ngrokCmd.Source -ArgumentList $ngArgs -WorkingDirectory $RepoRoot -PassThru -NoNewWindow
-        $procs += $pNg
 
         $publicUrl = $null
-        for ($i = 0; $i -lt 20; $i++) {
-            Start-Sleep -Seconds 1
-            if ($pNg.HasExited) {
-                throw "ngrok exited early (code $($pNg.ExitCode)). Verify authtoken/domain in ngrok dashboard."
+        if ($chosen -eq "ngrok") {
+            $ngrokCmd = Get-Command ngrok -ErrorAction SilentlyContinue
+            if (-not $ngrokCmd) { throw "ngrok not found in PATH. Pass -Provider cloudflared or install ngrok." }
+            $ngArgs = @("http", "$GatewayPort")
+            if ($Domain) {
+                $cleanDomain = $Domain -replace "^https?://", "" -replace "/.*$", ""
+                $ngArgs += @("--domain=$cleanDomain")
             }
-            try {
-                $tunnels = Invoke-RestMethod -Uri "http://127.0.0.1:4040/api/tunnels" -TimeoutSec 2
-                $httpsTunnel = $tunnels.tunnels | Where-Object { $_.public_url -like "https://*" } | Select-Object -First 1
-                if ($httpsTunnel) {
-                    $publicUrl = $httpsTunnel.public_url.TrimEnd("/")
+            Write-Host "Starting ngrok tunnel ($($ngArgs -join ' '))..."
+            $pNg = Start-Process -FilePath $ngrokCmd.Source -ArgumentList $ngArgs -WorkingDirectory $RepoRoot -PassThru -NoNewWindow
+            $procs += $pNg
+
+            for ($i = 0; $i -lt 20; $i++) {
+                Start-Sleep -Seconds 1
+                if ($pNg.HasExited) {
+                    throw "ngrok exited early (code $($pNg.ExitCode)). Configure authtoken or run with -Provider cloudflared."
+                }
+                try {
+                    $tunnels = Invoke-RestMethod -Uri "http://127.0.0.1:4040/api/tunnels" -TimeoutSec 2
+                    $httpsTunnel = $tunnels.tunnels | Where-Object { $_.public_url -like "https://*" } | Select-Object -First 1
+                    if ($httpsTunnel) {
+                        $publicUrl = $httpsTunnel.public_url.TrimEnd("/")
+                        break
+                    }
+                } catch {}
+            }
+        } else {
+            $cfExe = Ensure-Cloudflared
+            $cfOut = [System.IO.Path]::GetTempFileName()
+            $cfErr = [System.IO.Path]::GetTempFileName()
+            $tempLogs += @($cfOut, $cfErr)
+            Write-Host "Starting Cloudflare Quick Tunnel -> http://127.0.0.1:$GatewayPort..."
+            $pCf = Start-Process -FilePath $cfExe `
+                -ArgumentList @("tunnel", "--url", "http://127.0.0.1:$GatewayPort", "--no-autoupdate") `
+                -RedirectStandardOutput $cfOut -RedirectStandardError $cfErr `
+                -WorkingDirectory $RepoRoot -PassThru -NoNewWindow
+            $procs += $pCf
+
+            for ($i = 0; $i -lt 30; $i++) {
+                Start-Sleep -Seconds 1
+                if ($pCf.HasExited) {
+                    $errTxt = (Get-Content $cfErr -Raw -ErrorAction SilentlyContinue)
+                    throw "cloudflared exited early (code $($pCf.ExitCode)): $errTxt"
+                }
+                $txt = (Get-Content $cfErr -Raw -ErrorAction SilentlyContinue) + "`n" + (Get-Content $cfOut -Raw -ErrorAction SilentlyContinue)
+                if ($txt -match "(https://[a-z0-9-]+\.trycloudflare\.com)") {
+                    $publicUrl = $Matches[1].TrimEnd("/")
                     break
                 }
-            } catch {}
+            }
         }
 
         if ($publicUrl) {
             Write-Host ""
-            Write-Host "=== PUBLIC LIVE SERVER ONLINE ===" -ForegroundColor Green
+            Write-Host "=== PUBLIC LIVE SERVER ONLINE ($chosen) ===" -ForegroundColor Green
             Write-Host "  Public Gateway / Streamlit : $publicUrl/"
             Write-Host "  Public FastAPI Swagger     : $publicUrl/api/docs"
             Write-Host "  Netlify Connected Portal   : https://scopewisee.netlify.app/?server=$publicUrl#live-server"
+            for ($k = 0; $k -lt 10; $k++) {
+                Start-Sleep -Seconds 1
+                try {
+                    $hc = Invoke-RestMethod -Uri "$publicUrl/api/health" -Headers @{"ngrok-skip-browser-warning"="true"} -TimeoutSec 5
+                    if ($hc.status -eq "ok") {
+                        Write-Host "  LIVE PUBLIC CHECK          : PASS ($($hc.device))" -ForegroundColor Green
+                        break
+                    }
+                } catch {}
+            }
         } else {
-            Write-Host "ngrok started but tunnel URL could not be read from http://127.0.0.1:4040" -ForegroundColor Yellow
+            Write-Host "Tunnel started, waiting for public URL timed out." -ForegroundColor Yellow
         }
     }
 
@@ -166,5 +246,8 @@ finally {
         if ($p -and -not $p.HasExited) {
             Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
         }
+    }
+    foreach ($f in $tempLogs) {
+        Remove-Item $f -Force -ErrorAction SilentlyContinue
     }
 }

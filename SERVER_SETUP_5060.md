@@ -53,19 +53,27 @@ powercfg /change hibernate-timeout-ac 0
 
 ## Starting the Hosted 5060 Server (1 Command)
 
-Replace `YOUR_STATIC_DOMAIN` with your domain from step 2:
+- **Fastest zero-signup mode (Cloudflare Quick Tunnel, auto-selected when ngrok isn't configured):**
+  ```cmd
+  cd /d C:\Users\abhig\OneDrive\Desktop\ScopeWise\galent-mvp
+  scripts\start_server.bat -Provider cloudflared
+  ```
+  Needs **zero login** and **zero visitor warning screen**.
 
-**PowerShell:**
-```powershell
-cd C:\Users\abhig\OneDrive\Desktop\ScopeWise\galent-mvp
-.\scripts\start_server.ps1 -Domain YOUR_STATIC_DOMAIN
-```
+- **Permanent static domain mode (ngrok free static domain):**
+  Replace `YOUR_STATIC_DOMAIN` with your domain from step 2:
 
-**cmd.exe:**
-```cmd
-cd /d C:\Users\abhig\OneDrive\Desktop\ScopeWise\galent-mvp
-scripts\start_server.bat -Domain YOUR_STATIC_DOMAIN
-```
+  **PowerShell:**
+  ```powershell
+  cd C:\Users\abhig\OneDrive\Desktop\ScopeWise\galent-mvp
+  .\scripts\start_server.ps1 -Domain YOUR_STATIC_DOMAIN
+  ```
+
+  **cmd.exe:**
+  ```cmd
+  cd /d C:\Users\abhig\OneDrive\Desktop\ScopeWise\galent-mvp
+  scripts\start_server.bat -Domain YOUR_STATIC_DOMAIN
+  ```
 
 What the launcher prints automatically:
 - **Public Streamlit Console:** `https://YOUR_STATIC_DOMAIN/`
