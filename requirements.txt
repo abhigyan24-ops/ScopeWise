@@ -4,4 +4,7 @@ requests
 boto3
 sentence-transformers
 streamlit
+fastapi
+uvicorn
+httpx
 pytest

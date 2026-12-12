@@ -128,11 +128,101 @@ def test_project_monthly_assumptions_defaults_guards_and_validation():
     zero_rate = project_monthly(0.001, 0.0005, convs_per_employee_month=0)
     assert zero_rate["savings_pct"] == 0.0
 
+    base_kw = {"baseline_cost_per_conv": 0.1, "optimized_cost_per_conv": 0.05}
     for bad_kwargs in [
         {"repeat_fraction": 1.2},
         {"repeat_fraction": -0.1},
         {"employees": -1},
+        {"employees": True},
         {"inr_per_usd": 0},
+        {"inr_per_usd": float("nan")},
+        {"baseline_cost_per_conv": float("inf")},
     ]:
         with pytest.raises(ValueError):
-            project_monthly(0.1, 0.05, **bad_kwargs)
+            project_monthly(**{**base_kw, **bad_kwargs})
+
+    config.override("assumptions", {"employees": "TODO", "convs_per_employee_month": 2, "monthly_infra_usd": 0})
+    with pytest.raises(RuntimeError):
+        project_monthly(0.1, 0.05)
+
+
+def test_policy_doctor_airport_transfer_classification_and_tests_v2_slots():
+    import json
+    from galent.memory import Conversation
+    from galent.policy_doctor import _topic_hint
+
+    assert _topic_hint("local_conveyance.md", "Airport transfers") == "taxi mileage toll"
+
+    cases = [
+        json.loads(line)
+        for line in (ROOT / "data" / "tests_v2.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(cases) == 15
+    for case in cases:
+        conv = Conversation(case["id"])
+        for turn in case["turns"]:
+            conv.update_slots(turn["user"])
+            beh = turn["expect"]["behavior"]
+            if beh == "answer":
+                assert conv.missing() == [], f"{case['id']} missing slots: {conv.missing()}"
+            elif beh == "clarify":
+                assert conv.missing(), f"{case['id']} expected missing slots for clarify"
+
+
+def test_policies_v2_fact_sheet_and_scoped_clean():
+    assert find_numeric_conflicts(ROOT / "data" / "policies_v2", ROOT / "data" / "fact_sheet_v2.yaml") == []
+    assert find_gap_patterns(ROOT / "data" / "policies_v2") == []
+    assert find_numeric_conflicts(ROOT / "data" / "policies_scoped") == []
+
+
+def test_real_policies_scoped_pipeline_isolation():
+    from galent.embed import get_embedder
+    from galent.factory import build_pipeline
+    from galent.memory import Conversation
+
+    scoped_dir = ROOT / "data" / "policies_scoped"
+    pipe = build_pipeline("ALL", "scoped-real", policy_dir=scoped_dir)
+    emb = get_embedder()
+
+    lounge_q = "Eligible managers executive airport lounge access per international trip"
+    meal_q = "Acme Corp Grade 3 in a Tier 1 city daily meal allowance"
+
+    # employee @ northwind: must retrieve neither manager_perks nor acme_meals
+    r_emp_lounge = pipe.turn(Conversation("c1-l", role="employee", tenant_id="northwind"), lounge_q)
+    r_emp_meal = pipe.turn(Conversation("c1-m", role="employee", tenant_id="northwind"), meal_q)
+    assert r_emp_lounge.chunk_ids == []
+    assert r_emp_meal.chunk_ids == []
+
+    # manager @ northwind: retrieves manager_perks (2500 / 5000 / 4000), never acme_meals
+    mgr_hits = [m for _, m in pipe.store.search(emb.encode([lounge_q])[0], 10, role="manager", tenant_id="northwind")]
+    mgr_blob = " ".join(m["text"] for m in mgr_hits)
+    assert any(val in mgr_blob for val in ("2500", "5000", "4000"))
+    assert all(m["id"].startswith("manager_perks-") for m in mgr_hits)
+
+    r_mgr_lounge = pipe.turn(Conversation("c2-l", role="manager", tenant_id="northwind"), lounge_q)
+    r_mgr_meal = pipe.turn(Conversation("c2-m", role="manager", tenant_id="northwind"), meal_q)
+    assert any(cid.startswith("manager_perks-") for cid in r_mgr_lounge.chunk_ids)
+    assert not any(cid.startswith("acme_meals-") for cid in r_mgr_lounge.chunk_ids)
+    assert "2500" in r_mgr_lounge.text
+    assert not any(cid.startswith("acme_meals-") for cid in r_mgr_meal.chunk_ids)
+
+    # employee @ acme: retrieves acme_meals (1500 / 1100 / 850), never manager_perks
+    acme_hits = [m for _, m in pipe.store.search(emb.encode([meal_q])[0], 10, role="employee", tenant_id="acme")]
+    acme_blob = " ".join(m["text"] for m in acme_hits)
+    assert all(val in acme_blob for val in ("1500", "1100", "850"))
+    assert all(m["id"].startswith("acme_meals-") for m in acme_hits)
+
+    r_acme_meal = pipe.turn(Conversation("c3-m", role="employee", tenant_id="acme"), meal_q)
+    r_acme_lounge = pipe.turn(Conversation("c3-l", role="employee", tenant_id="acme"), lounge_q)
+    assert any(cid.startswith("acme_meals-") for cid in r_acme_meal.chunk_ids)
+    assert not any(cid.startswith("manager_perks-") for cid in r_acme_meal.chunk_ids)
+    assert not any(cid.startswith("manager_perks-") for cid in r_acme_lounge.chunk_ids)
+
+    # Cache hit stays isolated to same (tenant_id, role)
+    r_mgr_hit = pipe.turn(Conversation("c4-l", role="manager", tenant_id="northwind"), lounge_q)
+    r_emp_after = pipe.turn(Conversation("c5-l", role="employee", tenant_id="northwind"), lounge_q)
+    assert r_mgr_hit.cache_hit
+    assert not r_emp_after.cache_hit
+
+

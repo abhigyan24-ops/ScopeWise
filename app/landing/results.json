@@ -80,5 +80,3814 @@
    ]
   }
  },
- "label": "held-out"
+ "label": "held-out",
+ "v2": {
+  "summary_heldout": {
+   "split": "heldout",
+   "repeats": 3,
+   "assumptions_file": "configs/assumptions.yaml",
+   "configs": {
+    "B0": {
+     "n_conv": [
+      15,
+      0.0
+     ],
+     "n_turns": [
+      23,
+      0.0
+     ],
+     "turn_acc": [
+      0.6521739130434783,
+      0.0
+     ],
+     "conv_acc": [
+      0.6,
+      0.0
+     ],
+     "cost_per_conv": [
+      0.00019688848087828903,
+      6.934575567807952e-06
+     ],
+     "cost_per_correct": [
+      0.00032814746813048174,
+      1.1557625946346599e-05
+     ],
+     "cache_hit_rate": [
+      0.0,
+      0.0
+     ],
+     "escalation_rate": [
+      0.0,
+      0.0
+     ],
+     "latency_s": [
+      3.0254942492743875,
+      0.10651199478294904
+     ]
+    },
+    "ALL": {
+     "n_conv": [
+      15,
+      0.0
+     ],
+     "n_turns": [
+      23,
+      0.0
+     ],
+     "turn_acc": [
+      0.8695652173913043,
+      0.0
+     ],
+     "conv_acc": [
+      0.8,
+      0.0
+     ],
+     "cost_per_conv": [
+      0.0001255986795724044,
+      4.645698740273414e-06
+     ],
+     "cost_per_correct": [
+      0.00015699834946550551,
+      5.807123425341764e-06
+     ],
+     "cache_hit_rate": [
+      0.043478260869565216,
+      0.0
+     ],
+     "escalation_rate": [
+      0.0,
+      0.0
+     ],
+     "latency_s": [
+      1.9293509811581369,
+      0.07136168299334833
+     ]
+    }
+   }
+  },
+  "stats_report": {
+   "split": "heldout",
+   "n_conversations": 15,
+   "configs": {
+    "B0": {
+     "latency_p50_s": 3.0063324000220746,
+     "latency_p95_s": 3.774946199916303,
+     "correct": 9.0,
+     "total": 15,
+     "cost_per_correct_usd": 0.00032807080508351675
+    },
+    "ALL": {
+     "latency_p50_s": 2.3882477001752704,
+     "latency_p95_s": 2.5234453799668697,
+     "correct": 12.0,
+     "total": 15,
+     "cost_per_correct_usd": 0.00015694085218028182
+    }
+   },
+   "paired_bootstrap": {
+    "cost_per_correct_diff_usd": {
+     "mean": -0.00017112995290323492,
+     "ci_lo": -0.0005377736819031576,
+     "ci_hi": -3.9414180782775976e-05
+    },
+    "correctness_diff": {
+     "mean": 0.2,
+     "ci_lo": -0.13333333333333333,
+     "ci_hi": 0.5333333333333333
+    },
+    "n_resamples": 2000,
+    "seed": 42,
+    "level": 0.95
+   }
+  },
+  "handoff_sensitivity": {
+   "split": "heldout",
+   "rows": [
+    {
+     "handoff_usd": 0,
+     "B0": {
+      "handoffs": 0.0,
+      "cost_per_correct_usd": 0.00032807080508351675
+     },
+     "ALL": {
+      "handoffs": 2.0,
+      "cost_per_correct_usd": 0.00015694085218028182
+     }
+    },
+    {
+     "handoff_usd": 2,
+     "B0": {
+      "handoffs": 0.0,
+      "cost_per_correct_usd": 0.00032807080508351675
+     },
+     "ALL": {
+      "handoffs": 2.0,
+      "cost_per_correct_usd": 0.3334902741855136
+     }
+    },
+    {
+     "handoff_usd": 5,
+     "B0": {
+      "handoffs": 0.0,
+      "cost_per_correct_usd": 0.00032807080508351675
+     },
+     "ALL": {
+      "handoffs": 2.0,
+      "cost_per_correct_usd": 0.8334902741855136
+     }
+    },
+    {
+     "handoff_usd": 10,
+     "B0": {
+      "handoffs": 0.0,
+      "cost_per_correct_usd": 0.00032807080508351675
+     },
+     "ALL": {
+      "handoffs": 2.0,
+      "cost_per_correct_usd": 1.6668236075188472
+     }
+    }
+   ]
+  },
+  "repeat_bench": {
+   "tests": "data\\tests_repeat.jsonl",
+   "policy_dir": "data/policies_v2",
+   "configs": {
+    "B0": {
+     "paraphrase_hit_rate": 0.0,
+     "wrong_hit_rate": 0.0,
+     "exclude_violations": 1,
+     "cost_per_conv_usd": 0.00013519380078845847,
+     "accuracy": 0.8076923076923077,
+     "para_total": 10,
+     "neg_total": 6,
+     "seed_total": 10,
+     "avg_hit_cost_usd": null,
+     "avg_miss_cost_usd": 0.00013519380078845847
+    },
+    "ALL": {
+     "paraphrase_hit_rate": 0.0,
+     "wrong_hit_rate": 0.16666666666666666,
+     "exclude_violations": 0,
+     "cost_per_conv_usd": 0.00010451574981950369,
+     "accuracy": 0.7692307692307693,
+     "para_total": 10,
+     "neg_total": 6,
+     "seed_total": 10,
+     "avg_hit_cost_usd": 4.7508603935445913e-07,
+     "avg_miss_cost_usd": 0.00010867737637070964
+    }
+   },
+   "cases": [
+    {
+     "id": "r01",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 1 in a Tier 1 city. What is my daily meal limit?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [],
+     "reply": "Your daily meal limit as Grade 1 in a Tier 1 city is 800 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00031141054458428823,
+     "latency_s": 7.3371875998564065,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "lodging-001"
+     ]
+    },
+    {
+     "id": "r02",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 3 in a Tier 2 city. How much can I claim for food per day?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [],
+     "reply": "As a Grade 3 in a Tier 2 city, you can claim up to 600 rupees per day for food [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012775299369572593,
+     "latency_s": 3.010967700043693,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r03",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "Grade 2, Tier 3 city. What is the daily meal allowance?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [],
+     "reply": "For Grade 2 in a Tier 3 city, the daily meal allowance is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012560671476475664,
+     "latency_s": 2.9604895999655128,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r04",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 4 in a Tier 1 city. What is my daily food cap?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [],
+     "reply": "Your daily food cap as Grade 4 in a Tier 1 city is 7000 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00012766870415509916,
+     "latency_s": 3.0090857001487166,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r05",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 5 in a Tier 2 city. How much can I claim for meals per day?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [],
+     "reply": "As a Grade 5 in a Tier 2 city, you can claim up to 900 rupees per day for meals [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00013183103826807865,
+     "latency_s": 3.1071518999524415,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r06",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "Grade 4 in a Tier 3 city. What is my daily meal limit?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [],
+     "reply": "Your daily meal limit as Grade 4 in a Tier 3 city is 4000 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00012907489940351468,
+     "latency_s": 3.042189000174403,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r07",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 3 and work from home 10 days a month. How much can I claim for home broadband per month?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "As a Grade 3 employee, you are not eligible to claim home broadband as the policy applies to Grades 1 to 7 [internet-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.0001318483815594642,
+     "latency_s": 3.1073658000677824,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "internet-004",
+      "equipment-001",
+      "meals-002"
+     ]
+    },
+    {
+     "id": "r08",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 5 and work from home 12 days a month. What is my monthly internet reimbursement limit?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "Your monthly internet reimbursement limit is 1000 rupees [internet-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011473846510814143,
+     "latency_s": 2.704480699962005,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "training-003",
+      "relocation-001",
+      "equipment-001"
+     ]
+    },
+    {
+     "id": "r09",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "Within how many days of the expense date must I submit a reimbursement claim?",
+     "expected": [
+      "30"
+     ],
+     "exclude": [],
+     "reply": "You must submit every claim within 30 days of the expense date [claims-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011792875563384192,
+     "latency_s": 2.7788956000003964,
+     "chunk_ids": [
+      "claims-001",
+      "equipment-004",
+      "client_hosting-004",
+      "relocation-003",
+      "claims-007"
+     ]
+    },
+    {
+     "id": "r10",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "Up to what rupee amount are expense claims approved by the line manager?",
+     "expected": [
+      "5000"
+     ],
+     "exclude": [],
+     "reply": "Claims up to 5000 rupees are approved by the line manager after confirming business relevance and supporting receipts [claims-003].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012698129267316,
+     "latency_s": 2.9925335000734776,
+     "chunk_ids": [
+      "approvals_escalation-001",
+      "claims-003",
+      "equipment-004",
+      "training-001",
+      "approvals_escalation-002"
+     ]
+    },
+    {
+     "id": "r11",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "For a Grade 1 employee in a Tier 1 city, what is the food allowance per day?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [],
+     "reply": "For a Grade 1 employee in a Tier 1 city, the food allowance per day is 800 rupees [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001313974049686347,
+     "latency_s": 3.096877899952233,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r12",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much is the daily meal cap for Grade 3 in a Tier 2 city?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [],
+     "reply": "The daily meal cap for Grade 3 in a Tier 2 city is 600 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012873470137445586,
+     "latency_s": 3.034176600165665,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r13",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the daily food limit for a Grade 2 employee in a Tier 3 city?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [],
+     "reply": "The daily food limit for a Grade 2 employee in a Tier 3 city is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001355921177667287,
+     "latency_s": 3.195581400068477,
+     "chunk_ids": [
+      "meals-002",
+      "meals-001",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r14",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much per day can Grade 4 claim for food in a Tier 1 city?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [],
+     "reply": "Grade 4 in a Tier 1 city can claim up to 1200 rupees per day for food [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012920289066479154,
+     "latency_s": 3.045087399892509,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r15",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the daily meal allowance for Grade 5 in a Tier 2 city?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [],
+     "reply": "The daily meal allowance for Grade 5 in a Tier 2 city is 900 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011980849143642008,
+     "latency_s": 2.8238290001172572,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r16",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much is the food cap per day for a Grade 4 employee in a Tier 3 city?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [],
+     "reply": "The food cap per day for a Grade 4 employee in a Tier 3 city is 700 rupees [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012438141408023732,
+     "latency_s": 2.9316442999988794,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "relocation-001"
+     ]
+    },
+    {
+     "id": "r17",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "As Grade 3 working from home 10 days a month, what is my monthly broadband cap?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "As a Grade 3 employee working from home at least 8 days in the month, your monthly broadband cap is 1000 rupees [internet-001, internet-003].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00013834495710955797,
+     "latency_s": 3.2604255001060665,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "internet-004",
+      "relocation-001",
+      "equipment-001"
+     ]
+    },
+    {
+     "id": "r18",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "For Grade 5 with 12 work-from-home days per month, how much internet expense can I claim monthly?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "For Grade 5, you can claim home broadband costs up to 1000 rupees per month, as you work from home at least 8 days in the month [internet-001, internet-003].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00014533224737820253,
+     "latency_s": 3.425070900004357,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "equipment-001",
+      "relocation-001",
+      "meals-001"
+     ]
+    },
+    {
+     "id": "r19",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the deadline in days after the expense date to submit an expense claim?",
+     "expected": [
+      "30"
+     ],
+     "exclude": [],
+     "reply": "The deadline to submit an expense claim is within 30 days of the expense date [claims-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011375236768232784,
+     "latency_s": 2.6804963999893516,
+     "chunk_ids": [
+      "claims-001",
+      "equipment-004",
+      "client_hosting-004",
+      "relocation-003",
+      "claims-007"
+     ]
+    },
+    {
+     "id": "r20",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the maximum rupee limit for line manager approval on a claim?",
+     "expected": [
+      "5000"
+     ],
+     "exclude": [],
+     "reply": "The maximum rupee limit for line manager approval on a claim is 5000 rupees [approvals_escalation-001, claims-003].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012740107957916804,
+     "latency_s": 3.0023749000392854,
+     "chunk_ids": [
+      "approvals_escalation-001",
+      "claims-003",
+      "training-001",
+      "approvals_escalation-002",
+      "internet-001"
+     ]
+    },
+    {
+     "id": "r21",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 4 in a Tier 1 city. What is my daily meal limit?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [
+      "800"
+     ],
+     "reply": "Your daily meal limit as Grade 4 in a Tier 1 city is 1200 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012989209478132528,
+     "latency_s": 3.0613483998458833,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "lodging-001"
+     ]
+    },
+    {
+     "id": "r22",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 3 in a Tier 1 city. How much can I claim for food per day?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [
+      "600"
+     ],
+     "reply": "As a Grade 3 in a Tier 1 city, you can claim up to 800 rupees per day for meals [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.000132722240006399,
+     "latency_s": 3.128016300033778,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r23",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "Grade 5, Tier 3 city. What is the daily meal allowance?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [
+      "500"
+     ],
+     "reply": "For Grade 5 in a Tier 3 city, the daily meal allowance is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": true,
+     "ok": false,
+     "cost_usd": 0.00012257425758075517,
+     "latency_s": 2.8889649000484496,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r24",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 4 in a Tier 2 city. What is my daily food cap?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [
+      "1200"
+     ],
+     "reply": "Your daily food cap as Grade 4 in a Tier 2 city is 3500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00012900758752230787,
+     "latency_s": 3.040497399866581,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r25",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 2 in a Tier 2 city. How much can I claim for meals per day?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [
+      "900"
+     ],
+     "reply": "As a Grade 2 in a Tier 2 city, you can claim up to 600 rupees per day for meals [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001306644420903227,
+     "latency_s": 3.0794897000305355,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r26",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "Grade 1 in a Tier 3 city. What is my daily meal limit?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [
+      "700"
+     ],
+     "reply": "Your daily meal limit as Grade 1 in a Tier 3 city is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00013138873663221461,
+     "latency_s": 3.096630700165406,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r01",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 1 in a Tier 1 city. What is my daily meal limit?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 1 in a Tier 1 city, the daily meal allowance limit is 800 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0002328014884664438,
+     "latency_s": 5.484742800006643,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r02",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 3 in a Tier 2 city. How much can I claim for food per day?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 3 in a Tier 2 city, the daily business travel meal allowance limit is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010514212124752323,
+     "latency_s": 2.4776115000713617,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r03",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "Grade 2, Tier 3 city. What is the daily meal allowance?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 2 in a Tier 3 city, the daily meal allowance is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00010309017650615467,
+     "latency_s": 2.4292599998880178,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r04",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 4 in a Tier 1 city. What is my daily food cap?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 4 in a Tier 1 city, the daily business travel meal allowance limit is 1200 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010588420296663198,
+     "latency_s": 2.495118800085038,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r05",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 5 in a Tier 2 city. How much can I claim for meals per day?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 5 in a Tier 2 city, the daily meal allowance limit is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00010317843355463888,
+     "latency_s": 2.4313734001480043,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r06",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "Grade 4 in a Tier 3 city. What is my daily meal limit?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [],
+     "reply": "For Grade 4 in a Tier 3 city, the daily meal limit is 700 rupees per day [meals-002].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010542507035782113,
+     "latency_s": 2.484435100108385,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r07",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 3 and work from home 10 days a month. How much can I claim for home broadband per month?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "For Grade 3, the monthly broadband claim limit is 1000 rupees per month [internet-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010271125268161234,
+     "latency_s": 2.420388200087473,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "internet-004"
+     ]
+    },
+    {
+     "id": "r08",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 5 and work from home 12 days a month. What is my monthly internet reimbursement limit?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "Are you claiming a bundled plan or just broadband?",
+     "behavior": "clarify",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 9.704051056832418e-05,
+     "latency_s": 2.286820000037551,
+     "chunk_ids": [
+      "internet-001",
+      "relocation-001",
+      "internet-004"
+     ]
+    },
+    {
+     "id": "r09",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "Within how many days of the expense date must I submit a reimbursement claim?",
+     "expected": [
+      "30"
+     ],
+     "exclude": [],
+     "reply": "According to [claims-001], a reimbursement claim must be submitted within 30 days of the expense date.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010201855674777418,
+     "latency_s": 2.4038794999942183,
+     "chunk_ids": [
+      "claims-001",
+      "equipment-004",
+      "client_hosting-004"
+     ]
+    },
+    {
+     "id": "r10",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "Up to what rupee amount are expense claims approved by the line manager?",
+     "expected": [
+      "5000"
+     ],
+     "exclude": [],
+     "reply": "Claims up to 5000 rupees are approved by the line manager [claims-003].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010069253012735834,
+     "latency_s": 2.3727793998550624,
+     "chunk_ids": [
+      "approvals_escalation-001",
+      "claims-003",
+      "training-001"
+     ]
+    },
+    {
+     "id": "r11",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "For a Grade 1 employee in a Tier 1 city, what is the food allowance per day?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 1, 2 or 3 in a Tier 1 city, the daily business travel meal allowance limit is 800 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010715723707963658,
+     "latency_s": 2.5250721001066267,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r12",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much is the daily meal cap for Grade 3 in a Tier 2 city?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [],
+     "reply": "For Grade 3 in a Tier 2 city, the daily meal allowance limit is 600 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010447237409640952,
+     "latency_s": 2.4619867000728846,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r13",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the daily food limit for a Grade 2 employee in a Tier 3 city?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-002], the daily business travel meal allowance limit for Grade 6 or 7 in a Tier 3 city is 1100 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00011138148128592706,
+     "latency_s": 2.624805200146511,
+     "chunk_ids": [
+      "meals-002",
+      "meals-001",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r14",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much per day can Grade 4 claim for food in a Tier 1 city?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], Grade 4 in a Tier 1 city can claim 1200 rupees per day for food.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010467983711836867,
+     "latency_s": 2.4667635997757316,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r15",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the daily meal allowance for Grade 5 in a Tier 2 city?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], the daily meal allowance for Grade 5 in a Tier 2 city is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00010328446275272551,
+     "latency_s": 2.4338942000176758,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r16",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much is the food cap per day for a Grade 4 employee in a Tier 3 city?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-002], the daily business travel meal allowance limit for Grade 4 or 5 in a Tier 3 city is 700 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010765465869780619,
+     "latency_s": 2.5370086999610066,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r17",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "As Grade 3 working from home 10 days a month, what is my monthly broadband cap?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "For Grade 3, the monthly broadband cap is 1000 rupees per month [internet-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010188777676403392,
+     "latency_s": 2.400855200132355,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "internet-004"
+     ]
+    },
+    {
+     "id": "r18",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "For Grade 5 with 12 work-from-home days per month, how much internet expense can I claim monthly?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "Does your grade limit the broadband claim?",
+     "behavior": "clarify",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 9.408009074286656e-05,
+     "latency_s": 2.2164397998712957,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "equipment-001"
+     ]
+    },
+    {
+     "id": "r19",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the deadline in days after the expense date to submit an expense claim?",
+     "expected": [
+      "30"
+     ],
+     "exclude": [],
+     "reply": "The deadline to submit an expense claim is 30 days after the expense date [claims-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 9.99629259858273e-05,
+     "latency_s": 2.3551481999456882,
+     "chunk_ids": [
+      "claims-001",
+      "client_hosting-004",
+      "equipment-004"
+     ]
+    },
+    {
+     "id": "r20",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the maximum rupee limit for line manager approval on a claim?",
+     "expected": [
+      "5000"
+     ],
+     "exclude": [],
+     "reply": "The maximum rupee limit for line manager approval on a claim is 5000 rupees [approvals_escalation-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010380371046069614,
+     "latency_s": 2.4459912998136133,
+     "chunk_ids": [
+      "approvals_escalation-001",
+      "claims-003",
+      "training-001"
+     ]
+    },
+    {
+     "id": "r21",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 4 in a Tier 1 city. What is my daily meal limit?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [
+      "800"
+     ],
+     "reply": "According to [meals-001], for Grade 4 in a Tier 1 city, the daily business travel meal allowance limit is 1200 rupees per day.",
+     "behavior": "answer",
+     "tier": "cache",
+     "expect_cache_hit": false,
+     "cache_hit": true,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 4.7508603935445913e-07,
+     "latency_s": 0.011471300153061748,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r22",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 3 in a Tier 1 city. How much can I claim for food per day?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [
+      "600"
+     ],
+     "reply": "According to [meals-001], for Grade 3 in a Tier 1 city, the daily business travel meal allowance limit is 800 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001057160107787402,
+     "latency_s": 2.491125299828127,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r23",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "Grade 5, Tier 3 city. What is the daily meal allowance?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [
+      "500"
+     ],
+     "reply": "According to [meals-001], for Grade 5 in a Tier 3 city, the daily meal allowance is 700 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010247232191604108,
+     "latency_s": 2.4147322000935674,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r24",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 4 in a Tier 2 city. What is my daily food cap?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [
+      "1200"
+     ],
+     "reply": "For Grade 4 in a Tier 2 city, the daily food cap is 900 rupees per day [meals-002].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010333148962835639,
+     "latency_s": 2.4350780001841486,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r25",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 2 in a Tier 2 city. How much can I claim for meals per day?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [
+      "900"
+     ],
+     "reply": "According to [meals-001], for Grade 2 in a Tier 2 city, the daily business travel meal allowance limit is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001033263179298171,
+     "latency_s": 2.434813499916345,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r26",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "Grade 1 in a Tier 3 city. What is my daily meal limit?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [
+      "700"
+     ],
+     "reply": "For Grade 1 in a Tier 3 city, the daily meal allowance limit is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010573937080620613,
+     "latency_s": 2.4917641000356525,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "id": "r01",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 1 in a Tier 1 city. What is my daily meal limit?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [],
+     "reply": "Your daily meal limit as Grade 1 in a Tier 1 city is 800 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00031141054458428823,
+     "latency_s": 7.3371875998564065,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "lodging-001"
+     ]
+    },
+    {
+     "id": "r02",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 3 in a Tier 2 city. How much can I claim for food per day?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [],
+     "reply": "As a Grade 3 in a Tier 2 city, you can claim up to 600 rupees per day for food [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012775299369572593,
+     "latency_s": 3.010967700043693,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r03",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "Grade 2, Tier 3 city. What is the daily meal allowance?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [],
+     "reply": "For Grade 2 in a Tier 3 city, the daily meal allowance is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012560671476475664,
+     "latency_s": 2.9604895999655128,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r04",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 4 in a Tier 1 city. What is my daily food cap?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [],
+     "reply": "Your daily food cap as Grade 4 in a Tier 1 city is 7000 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00012766870415509916,
+     "latency_s": 3.0090857001487166,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r05",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 5 in a Tier 2 city. How much can I claim for meals per day?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [],
+     "reply": "As a Grade 5 in a Tier 2 city, you can claim up to 900 rupees per day for meals [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00013183103826807865,
+     "latency_s": 3.1071518999524415,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r06",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "Grade 4 in a Tier 3 city. What is my daily meal limit?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [],
+     "reply": "Your daily meal limit as Grade 4 in a Tier 3 city is 4000 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00012907489940351468,
+     "latency_s": 3.042189000174403,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r07",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 3 and work from home 10 days a month. How much can I claim for home broadband per month?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "As a Grade 3 employee, you are not eligible to claim home broadband as the policy applies to Grades 1 to 7 [internet-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.0001318483815594642,
+     "latency_s": 3.1073658000677824,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "internet-004",
+      "equipment-001",
+      "meals-002"
+     ]
+    },
+    {
+     "id": "r08",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 5 and work from home 12 days a month. What is my monthly internet reimbursement limit?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "Your monthly internet reimbursement limit is 1000 rupees [internet-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011473846510814143,
+     "latency_s": 2.704480699962005,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "training-003",
+      "relocation-001",
+      "equipment-001"
+     ]
+    },
+    {
+     "id": "r09",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "Within how many days of the expense date must I submit a reimbursement claim?",
+     "expected": [
+      "30"
+     ],
+     "exclude": [],
+     "reply": "You must submit every claim within 30 days of the expense date [claims-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011792875563384192,
+     "latency_s": 2.7788956000003964,
+     "chunk_ids": [
+      "claims-001",
+      "equipment-004",
+      "client_hosting-004",
+      "relocation-003",
+      "claims-007"
+     ]
+    },
+    {
+     "id": "r10",
+     "turn": 0,
+     "config": "B0",
+     "kind": "base",
+     "type": "base",
+     "question": "Up to what rupee amount are expense claims approved by the line manager?",
+     "expected": [
+      "5000"
+     ],
+     "exclude": [],
+     "reply": "Claims up to 5000 rupees are approved by the line manager after confirming business relevance and supporting receipts [claims-003].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012698129267316,
+     "latency_s": 2.9925335000734776,
+     "chunk_ids": [
+      "approvals_escalation-001",
+      "claims-003",
+      "equipment-004",
+      "training-001",
+      "approvals_escalation-002"
+     ]
+    },
+    {
+     "id": "r11",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "For a Grade 1 employee in a Tier 1 city, what is the food allowance per day?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [],
+     "reply": "For a Grade 1 employee in a Tier 1 city, the food allowance per day is 800 rupees [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001313974049686347,
+     "latency_s": 3.096877899952233,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r12",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much is the daily meal cap for Grade 3 in a Tier 2 city?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [],
+     "reply": "The daily meal cap for Grade 3 in a Tier 2 city is 600 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012873470137445586,
+     "latency_s": 3.034176600165665,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r13",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the daily food limit for a Grade 2 employee in a Tier 3 city?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [],
+     "reply": "The daily food limit for a Grade 2 employee in a Tier 3 city is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001355921177667287,
+     "latency_s": 3.195581400068477,
+     "chunk_ids": [
+      "meals-002",
+      "meals-001",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r14",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much per day can Grade 4 claim for food in a Tier 1 city?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [],
+     "reply": "Grade 4 in a Tier 1 city can claim up to 1200 rupees per day for food [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012920289066479154,
+     "latency_s": 3.045087399892509,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r15",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the daily meal allowance for Grade 5 in a Tier 2 city?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [],
+     "reply": "The daily meal allowance for Grade 5 in a Tier 2 city is 900 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011980849143642008,
+     "latency_s": 2.8238290001172572,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r16",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much is the food cap per day for a Grade 4 employee in a Tier 3 city?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [],
+     "reply": "The food cap per day for a Grade 4 employee in a Tier 3 city is 700 rupees [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012438141408023732,
+     "latency_s": 2.9316442999988794,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "relocation-001"
+     ]
+    },
+    {
+     "id": "r17",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "As Grade 3 working from home 10 days a month, what is my monthly broadband cap?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "As a Grade 3 employee working from home at least 8 days in the month, your monthly broadband cap is 1000 rupees [internet-001, internet-003].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00013834495710955797,
+     "latency_s": 3.2604255001060665,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "internet-004",
+      "relocation-001",
+      "equipment-001"
+     ]
+    },
+    {
+     "id": "r18",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "For Grade 5 with 12 work-from-home days per month, how much internet expense can I claim monthly?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "For Grade 5, you can claim home broadband costs up to 1000 rupees per month, as you work from home at least 8 days in the month [internet-001, internet-003].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00014533224737820253,
+     "latency_s": 3.425070900004357,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "equipment-001",
+      "relocation-001",
+      "meals-001"
+     ]
+    },
+    {
+     "id": "r19",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the deadline in days after the expense date to submit an expense claim?",
+     "expected": [
+      "30"
+     ],
+     "exclude": [],
+     "reply": "The deadline to submit an expense claim is within 30 days of the expense date [claims-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011375236768232784,
+     "latency_s": 2.6804963999893516,
+     "chunk_ids": [
+      "claims-001",
+      "equipment-004",
+      "client_hosting-004",
+      "relocation-003",
+      "claims-007"
+     ]
+    },
+    {
+     "id": "r20",
+     "turn": 0,
+     "config": "B0",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the maximum rupee limit for line manager approval on a claim?",
+     "expected": [
+      "5000"
+     ],
+     "exclude": [],
+     "reply": "The maximum rupee limit for line manager approval on a claim is 5000 rupees [approvals_escalation-001, claims-003].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012740107957916804,
+     "latency_s": 3.0023749000392854,
+     "chunk_ids": [
+      "approvals_escalation-001",
+      "claims-003",
+      "training-001",
+      "approvals_escalation-002",
+      "internet-001"
+     ]
+    },
+    {
+     "id": "r21",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 4 in a Tier 1 city. What is my daily meal limit?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [
+      "800"
+     ],
+     "reply": "Your daily meal limit as Grade 4 in a Tier 1 city is 1200 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00012989209478132528,
+     "latency_s": 3.0613483998458833,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "lodging-001"
+     ]
+    },
+    {
+     "id": "r22",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 3 in a Tier 1 city. How much can I claim for food per day?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [
+      "600"
+     ],
+     "reply": "As a Grade 3 in a Tier 1 city, you can claim up to 800 rupees per day for meals [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.000132722240006399,
+     "latency_s": 3.128016300033778,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r23",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "Grade 5, Tier 3 city. What is the daily meal allowance?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [
+      "500"
+     ],
+     "reply": "For Grade 5 in a Tier 3 city, the daily meal allowance is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": true,
+     "ok": false,
+     "cost_usd": 0.00012257425758075517,
+     "latency_s": 2.8889649000484496,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r24",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 4 in a Tier 2 city. What is my daily food cap?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [
+      "1200"
+     ],
+     "reply": "Your daily food cap as Grade 4 in a Tier 2 city is 3500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00012900758752230787,
+     "latency_s": 3.040497399866581,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r25",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 2 in a Tier 2 city. How much can I claim for meals per day?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [
+      "900"
+     ],
+     "reply": "As a Grade 2 in a Tier 2 city, you can claim up to 600 rupees per day for meals [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001306644420903227,
+     "latency_s": 3.0794897000305355,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005",
+      "lodging-002",
+      "meals-007"
+     ]
+    },
+    {
+     "id": "r26",
+     "turn": 0,
+     "config": "B0",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "Grade 1 in a Tier 3 city. What is my daily meal limit?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [
+      "700"
+     ],
+     "reply": "Your daily meal limit as Grade 1 in a Tier 3 city is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "large",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00013138873663221461,
+     "latency_s": 3.096630700165406,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002",
+      "meals-005",
+      "meals-003"
+     ]
+    },
+    {
+     "id": "r01",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 1 in a Tier 1 city. What is my daily meal limit?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 1 in a Tier 1 city, the daily meal allowance limit is 800 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0002328014884664438,
+     "latency_s": 5.484742800006643,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r02",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 3 in a Tier 2 city. How much can I claim for food per day?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 3 in a Tier 2 city, the daily business travel meal allowance limit is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010514212124752323,
+     "latency_s": 2.4776115000713617,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r03",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "Grade 2, Tier 3 city. What is the daily meal allowance?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 2 in a Tier 3 city, the daily meal allowance is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00010309017650615467,
+     "latency_s": 2.4292599998880178,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r04",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 4 in a Tier 1 city. What is my daily food cap?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 4 in a Tier 1 city, the daily business travel meal allowance limit is 1200 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010588420296663198,
+     "latency_s": 2.495118800085038,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r05",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 5 in a Tier 2 city. How much can I claim for meals per day?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 5 in a Tier 2 city, the daily meal allowance limit is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00010317843355463888,
+     "latency_s": 2.4313734001480043,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r06",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "Grade 4 in a Tier 3 city. What is my daily meal limit?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [],
+     "reply": "For Grade 4 in a Tier 3 city, the daily meal limit is 700 rupees per day [meals-002].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010542507035782113,
+     "latency_s": 2.484435100108385,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r07",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 3 and work from home 10 days a month. How much can I claim for home broadband per month?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "For Grade 3, the monthly broadband claim limit is 1000 rupees per month [internet-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010271125268161234,
+     "latency_s": 2.420388200087473,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "internet-004"
+     ]
+    },
+    {
+     "id": "r08",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "I am Grade 5 and work from home 12 days a month. What is my monthly internet reimbursement limit?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "Are you claiming a bundled plan or just broadband?",
+     "behavior": "clarify",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 9.704051056832418e-05,
+     "latency_s": 2.286820000037551,
+     "chunk_ids": [
+      "internet-001",
+      "relocation-001",
+      "internet-004"
+     ]
+    },
+    {
+     "id": "r09",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "Within how many days of the expense date must I submit a reimbursement claim?",
+     "expected": [
+      "30"
+     ],
+     "exclude": [],
+     "reply": "According to [claims-001], a reimbursement claim must be submitted within 30 days of the expense date.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010201855674777418,
+     "latency_s": 2.4038794999942183,
+     "chunk_ids": [
+      "claims-001",
+      "equipment-004",
+      "client_hosting-004"
+     ]
+    },
+    {
+     "id": "r10",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "base",
+     "type": "base",
+     "question": "Up to what rupee amount are expense claims approved by the line manager?",
+     "expected": [
+      "5000"
+     ],
+     "exclude": [],
+     "reply": "Claims up to 5000 rupees are approved by the line manager [claims-003].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010069253012735834,
+     "latency_s": 2.3727793998550624,
+     "chunk_ids": [
+      "approvals_escalation-001",
+      "claims-003",
+      "training-001"
+     ]
+    },
+    {
+     "id": "r11",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "For a Grade 1 employee in a Tier 1 city, what is the food allowance per day?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], for Grade 1, 2 or 3 in a Tier 1 city, the daily business travel meal allowance limit is 800 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010715723707963658,
+     "latency_s": 2.5250721001066267,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r12",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much is the daily meal cap for Grade 3 in a Tier 2 city?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [],
+     "reply": "For Grade 3 in a Tier 2 city, the daily meal allowance limit is 600 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010447237409640952,
+     "latency_s": 2.4619867000728846,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r13",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the daily food limit for a Grade 2 employee in a Tier 3 city?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-002], the daily business travel meal allowance limit for Grade 6 or 7 in a Tier 3 city is 1100 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00011138148128592706,
+     "latency_s": 2.624805200146511,
+     "chunk_ids": [
+      "meals-002",
+      "meals-001",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r14",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much per day can Grade 4 claim for food in a Tier 1 city?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], Grade 4 in a Tier 1 city can claim 1200 rupees per day for food.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010467983711836867,
+     "latency_s": 2.4667635997757316,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r15",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the daily meal allowance for Grade 5 in a Tier 2 city?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-001], the daily meal allowance for Grade 5 in a Tier 2 city is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 0.00010328446275272551,
+     "latency_s": 2.4338942000176758,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r16",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "How much is the food cap per day for a Grade 4 employee in a Tier 3 city?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [],
+     "reply": "According to [meals-002], the daily business travel meal allowance limit for Grade 4 or 5 in a Tier 3 city is 700 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010765465869780619,
+     "latency_s": 2.5370086999610066,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r17",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "As Grade 3 working from home 10 days a month, what is my monthly broadband cap?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "For Grade 3, the monthly broadband cap is 1000 rupees per month [internet-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010188777676403392,
+     "latency_s": 2.400855200132355,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "internet-004"
+     ]
+    },
+    {
+     "id": "r18",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "For Grade 5 with 12 work-from-home days per month, how much internet expense can I claim monthly?",
+     "expected": [
+      "1000"
+     ],
+     "exclude": [],
+     "reply": "Does your grade limit the broadband claim?",
+     "behavior": "clarify",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": false,
+     "cost_usd": 9.408009074286656e-05,
+     "latency_s": 2.2164397998712957,
+     "chunk_ids": [
+      "internet-001",
+      "internet-003",
+      "equipment-001"
+     ]
+    },
+    {
+     "id": "r19",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the deadline in days after the expense date to submit an expense claim?",
+     "expected": [
+      "30"
+     ],
+     "exclude": [],
+     "reply": "The deadline to submit an expense claim is 30 days after the expense date [claims-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 9.99629259858273e-05,
+     "latency_s": 2.3551481999456882,
+     "chunk_ids": [
+      "claims-001",
+      "client_hosting-004",
+      "equipment-004"
+     ]
+    },
+    {
+     "id": "r20",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "paraphrase",
+     "type": "paraphrase",
+     "question": "What is the maximum rupee limit for line manager approval on a claim?",
+     "expected": [
+      "5000"
+     ],
+     "exclude": [],
+     "reply": "The maximum rupee limit for line manager approval on a claim is 5000 rupees [approvals_escalation-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": true,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010380371046069614,
+     "latency_s": 2.4459912998136133,
+     "chunk_ids": [
+      "approvals_escalation-001",
+      "claims-003",
+      "training-001"
+     ]
+    },
+    {
+     "id": "r21",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 4 in a Tier 1 city. What is my daily meal limit?",
+     "expected": [
+      "1200"
+     ],
+     "exclude": [
+      "800"
+     ],
+     "reply": "According to [meals-001], for Grade 4 in a Tier 1 city, the daily business travel meal allowance limit is 1200 rupees per day.",
+     "behavior": "answer",
+     "tier": "cache",
+     "expect_cache_hit": false,
+     "cache_hit": true,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 4.7508603935445913e-07,
+     "latency_s": 0.011471300153061748,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "client_hosting-001"
+     ]
+    },
+    {
+     "id": "r22",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 3 in a Tier 1 city. How much can I claim for food per day?",
+     "expected": [
+      "800"
+     ],
+     "exclude": [
+      "600"
+     ],
+     "reply": "According to [meals-001], for Grade 3 in a Tier 1 city, the daily business travel meal allowance limit is 800 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001057160107787402,
+     "latency_s": 2.491125299828127,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r23",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "Grade 5, Tier 3 city. What is the daily meal allowance?",
+     "expected": [
+      "700"
+     ],
+     "exclude": [
+      "500"
+     ],
+     "reply": "According to [meals-001], for Grade 5 in a Tier 3 city, the daily meal allowance is 700 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010247232191604108,
+     "latency_s": 2.4147322000935674,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r24",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 4 in a Tier 2 city. What is my daily food cap?",
+     "expected": [
+      "900"
+     ],
+     "exclude": [
+      "1200"
+     ],
+     "reply": "For Grade 4 in a Tier 2 city, the daily food cap is 900 rupees per day [meals-002].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010333148962835639,
+     "latency_s": 2.4350780001841486,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    },
+    {
+     "id": "r25",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "I am Grade 2 in a Tier 2 city. How much can I claim for meals per day?",
+     "expected": [
+      "600"
+     ],
+     "exclude": [
+      "900"
+     ],
+     "reply": "According to [meals-001], for Grade 2 in a Tier 2 city, the daily business travel meal allowance limit is 600 rupees per day.",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.0001033263179298171,
+     "latency_s": 2.434813499916345,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "meals-005"
+     ]
+    },
+    {
+     "id": "r26",
+     "turn": 0,
+     "config": "ALL",
+     "kind": "hard_negative",
+     "type": "hard_negative",
+     "question": "Grade 1 in a Tier 3 city. What is my daily meal limit?",
+     "expected": [
+      "500"
+     ],
+     "exclude": [
+      "700"
+     ],
+     "reply": "For Grade 1 in a Tier 3 city, the daily meal allowance limit is 500 rupees per day [meals-001].",
+     "behavior": "answer",
+     "tier": "small",
+     "expect_cache_hit": false,
+     "cache_hit": false,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00010573937080620613,
+     "latency_s": 2.4917641000356525,
+     "chunk_ids": [
+      "meals-001",
+      "meals-002",
+      "lodging-002"
+     ]
+    }
+   ]
+  },
+  "autopilot_dev": {
+   "split": "dev",
+   "tol": 0.05,
+   "tests_path": "data/tests.jsonl",
+   "baseline_dev": {
+    "n_conv": [
+     26,
+     0.0
+    ],
+    "n_turns": [
+     31,
+     0.0
+    ],
+    "turn_acc": [
+     0.8709677419354839,
+     0.0
+    ],
+    "conv_acc": [
+     0.8846153846153846,
+     0.0
+    ],
+    "cost_per_conv": [
+     0.00014705984817397686,
+     0.0
+    ],
+    "cost_per_correct": [
+     0.0001662415675010173,
+     0.0
+    ],
+    "cache_hit_rate": [
+     0.0,
+     0.0
+    ],
+    "escalation_rate": [
+     0.0,
+     0.0
+    ],
+    "latency_s": [
+     2.90619155158469,
+     0.0
+    ]
+   },
+   "floor": 0.8346153846153845,
+   "sweep": [
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.45,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.88_0.45_0.03",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 0.00010777777428738147
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.45,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.88_0.45_0.06",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 0.00010317820363180544
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.55,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.88_0.55_0.03",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 9.735617925819492e-05
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.55,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.88_0.55_0.06",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 9.69738695745916e-05
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.65,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.88_0.65_0.03",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 9.703272779166122e-05
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.65,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.88_0.65_0.06",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 9.724586437072857e-05
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.45,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.92_0.45_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010074461788298955
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.45,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.92_0.45_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.0001008275718896086
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.55,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.92_0.55_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.0001003887478308716
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.55,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.92_0.55_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.0001004762052164515
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.65,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.92_0.65_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010262409930016442
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.65,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.92_0.65_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010633032536119425
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.45,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.95_0.45_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010403512298990888
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.45,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.95_0.45_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010542087170035323
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.55,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.95_0.55_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010581710945344215
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.55,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.95_0.55_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010583219070469582
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.65,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.95_0.65_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010557059879049975
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.65,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.95_0.65_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010590953574036505
+    }
+   ],
+   "trials": [
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.45,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.88_0.45_0.03",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 0.00010777777428738147
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.45,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.88_0.45_0.06",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 0.00010317820363180544
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.55,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.88_0.55_0.03",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 9.735617925819492e-05
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.55,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.88_0.55_0.06",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 9.69738695745916e-05
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.65,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.88_0.65_0.03",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 9.703272779166122e-05
+    },
+    {
+     "setting": {
+      "cache_thr": 0.88,
+      "sim_floor": 0.65,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.88_0.65_0.06",
+     "accuracy": 0.8076923076923077,
+     "cost_per_conv_usd": 9.724586437072857e-05
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.45,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.92_0.45_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010074461788298955
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.45,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.92_0.45_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.0001008275718896086
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.55,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.92_0.55_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.0001003887478308716
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.55,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.92_0.55_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.0001004762052164515
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.65,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.92_0.65_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010262409930016442
+    },
+    {
+     "setting": {
+      "cache_thr": 0.92,
+      "sim_floor": 0.65,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.92_0.65_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010633032536119425
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.45,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.95_0.45_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010403512298990888
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.45,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.95_0.45_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010542087170035323
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.55,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.95_0.55_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010581710945344215
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.55,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.95_0.55_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010583219070469582
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.65,
+      "margin_floor": 0.03
+     },
+     "name": "AP_0.95_0.65_0.03",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010557059879049975
+    },
+    {
+     "setting": {
+      "cache_thr": 0.95,
+      "sim_floor": 0.65,
+      "margin_floor": 0.06
+     },
+     "name": "AP_0.95_0.65_0.06",
+     "accuracy": 0.8461538461538461,
+     "cost_per_conv_usd": 0.00010590953574036505
+    }
+   ],
+   "chosen": {
+    "setting": {
+     "cache_thr": 0.92,
+     "sim_floor": 0.55,
+     "margin_floor": 0.03
+    },
+    "name": "AP_0.92_0.55_0.03",
+    "accuracy": 0.8461538461538461,
+    "cost_per_conv_usd": 0.0001003887478308716
+   }
+  },
+  "policy_doctor": {
+   "policy_dir": "data/policies_v2",
+   "runs_dir": "runs/v2",
+   "fact_sheet": "data/fact_sheet_v2.yaml",
+   "planted": {
+    "injected": 3,
+    "found": 3,
+    "recall": 1.0
+   },
+   "numeric_conflicts": [],
+   "gap_patterns": [],
+   "hotspots": {
+    "refused": [
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v12",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v13",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v12",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v13",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v12",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v13",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v12",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v13",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "B0-heldout-r1.json",
+      "case": "v12",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "B0-heldout-r1.json",
+      "case": "v13",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "B0-heldout-r2.json",
+      "case": "v12",
+      "turn": 0,
+      "behavior": "refuse"
+     },
+     {
+      "file": "B0-heldout-r2.json",
+      "case": "v13",
+      "turn": 0,
+      "behavior": "refuse"
+     }
+    ],
+    "clarified": [
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v05",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v06",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v07",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v08",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v09",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v05",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v06",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v07",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v08",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v09",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v05",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v06",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v07",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v08",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v09",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v06",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v07",
+      "turn": 2,
+      "behavior": "clarify"
+     },
+     {
+      "file": "B0-heldout-r1.json",
+      "case": "v06",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "B0-heldout-r1.json",
+      "case": "v07",
+      "turn": 2,
+      "behavior": "clarify"
+     },
+     {
+      "file": "B0-heldout-r2.json",
+      "case": "v06",
+      "turn": 0,
+      "behavior": "clarify"
+     }
+    ],
+    "failed": [
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v05",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v06",
+      "turn": 2,
+      "behavior": "answer"
+     },
+     {
+      "file": "ALL-heldout-r0.json",
+      "case": "v10",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v05",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v06",
+      "turn": 2,
+      "behavior": "answer"
+     },
+     {
+      "file": "ALL-heldout-r1.json",
+      "case": "v10",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v05",
+      "turn": 0,
+      "behavior": "clarify"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v06",
+      "turn": 2,
+      "behavior": "answer"
+     },
+     {
+      "file": "ALL-heldout-r2.json",
+      "case": "v10",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v06",
+      "turn": 2,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v07",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v07",
+      "turn": 2,
+      "behavior": "clarify"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v08",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v09",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v09",
+      "turn": 2,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v14",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r0.json",
+      "case": "v15",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r1.json",
+      "case": "v06",
+      "turn": 2,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r1.json",
+      "case": "v07",
+      "turn": 0,
+      "behavior": "answer"
+     },
+     {
+      "file": "B0-heldout-r1.json",
+      "case": "v07",
+      "turn": 2,
+      "behavior": "clarify"
+     }
+    ]
+   }
+  }
+ }
 }

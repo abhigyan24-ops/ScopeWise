@@ -38,6 +38,7 @@ h1 em{font-style:normal;color:var(--red)}h2{font-size:clamp(1.6rem,3vw,2.2rem);m
 .kpis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:26px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}.kpi .v{font-size:1.9rem;font-weight:800}.kpi .l{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.kpi .s{color:var(--muted);font-size:.82rem}
 .note{color:var(--muted);font-size:.85rem;margin-top:16px}
+.illus{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;border:1px solid var(--amber);color:#fcd34d;font-size:.72rem;letter-spacing:.06em}
 .reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.on{opacity:1;transform:none}
 footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
 @media(max-width:860px){.hero{grid-template-columns:1fr}nav a{display:none}}
@@ -55,7 +56,10 @@ footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text
     <p class="lead">A multi-turn reimbursement assistant that answers from your own policies, cites its sources, and records the cost of every stage. Cheaper only counts if accuracy holds, so we measure both.</p>
     <a class="btn" href="#proof">See the measured results</a><a class="btn ghost" href="#how">How it works</a>
   </div>
-  <div class="phone"><div class="bar"><i></i><i></i><i></i></div><div id="chat"></div></div>
+  <div>
+    <div class="phone"><div class="bar"><i></i><i></i><i></i></div><div id="demo-illustration-badge" class="illus">ILLUSTRATION · scripted example, not a live chat</div><div id="chat" aria-label="Scripted illustration of a conversation"></div></div>
+    <p id="demo-illustration-note" class="note">Illustration only: this animated chat is a scripted example, not a live system. Figures measured on the real system are in the Proof section below.</p>
+  </div>
 </section>
 
 <section id="problem" class="reveal">
@@ -90,9 +94,9 @@ footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text
 <section id="proof" class="reveal">
   <div class="eyebrow">Proof</div>
   <h2>Measured, not promised.</h2>
-  <p class="lead" id="proofLead">Results pending: they appear here only after the evaluation harness has produced them.</p>
+  <p class="lead" id="proofLead">Loading measured results.</p>
   <div class="kpis" id="kpis"></div>
-  <p class="note" id="proofNote">Cost = electricity + hardware amortization for local compute, plus ingestion and infrastructure shares. Both model tiers run locally.</p>
+  <p class="note" id="proofNote">Cost = electricity + hardware amortization for local compute, plus ingestion and infrastructure shares. Both model tiers run locally on one laptop; costs are modelled estimates, not a cloud bill. Small test set: counts are shown, no significance claim.</p>
 </section>
 
 <section class="reveal">
@@ -100,8 +104,8 @@ footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text
   <h2>What this prototype is, and is not.</h2>
   <div class="grid">
     <div class="card"><h3>Privacy-aware by design</h3><p>PII is redacted before any model call; raw messages are never stored in history. We make no compliance or certification claims.</p></div>
-    <div class="card"><h3>Pre-set honesty</h3><p>The accuracy tolerance is written before the held-out run, and the held-out set is looked at once.</p></div>
-    <div class="card"><h3>Known limits</h3><p>Small test set, fictional company policies, cache savings depend on how repetitive traffic is, no live HR-system integration.</p></div>
+    <div class="card"><h3>Pre-set honesty</h3><p>The pass/fail rule for accuracy was written before the final test run, and results are reported as measured.</p></div>
+    <div class="card"><h3>Known limits</h3><p>Small test set, fictional company policies and test questions drafted with an AI assistant (see the README), no live HR-system integration. Questions did not repeat in the final test, so the cache did not contribute to the measured savings; the cache in the animation is not part of the measured result.</p></div>
   </div>
 </section>
 
@@ -110,7 +114,7 @@ footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text
   <h2>Abhigyan · Shubh Jain · Abhigyan Shukla · Suha Kashish</h2>
   <p class="lead">BMSIT&amp;M · Code Red 2026 · Galent PS 01</p>
 </section>
-<footer>ScopeWise prototype. Figures on this page are loaded from the evaluation harness output, never typed by hand.</footer>
+<footer>ScopeWise prototype. Figures in the Proof section are loaded from the evaluation output (results.json). The animated chat is a scripted illustration. · <a href="https://github.com/abhigyan24-ops/ScopeWise" rel="noopener">Source on GitHub</a></footer>
 
 <script>
 // ---- animated demo: EDIT text to match your fact sheet. Chips are qualitative; no money figures are typed here.
@@ -132,14 +136,15 @@ play();
 const fmt=x=>x==null?"n/a":"$"+Number(x).toFixed(6);
 fetch("results.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  const B=d.configs.B0,A=d.configs.ALL;if(!B||!A)throw 0;
- document.getElementById("proofLead").textContent="Baseline (B0) vs all optimizations (ALL), measured on the "+d.label+" set, "+d.repeats+" repeat(s).";
+ const isFinal=(d.label==="held-out");
+ document.getElementById("proofLead").textContent="Baseline (B0) vs all optimizations (ALL), measured on the "+d.label+" set: "+B.n_conv[0]+" conversations, "+d.repeats+" repeat(s)."+(isFinal?"":" PRACTICE RESULTS: tuning set, not a final result.");
  const saving=B.cost_per_conv[0]>0?(1-A.cost_per_conv[0]/B.cost_per_conv[0])*100:null;
  const k=[["Cost / conversation","ALL "+fmt(A.cost_per_conv[0]),"B0 "+fmt(B.cost_per_conv[0])],
   ["Cost / correct resolution","ALL "+fmt(A.cost_per_correct[0]),"B0 "+fmt(B.cost_per_correct[0])],
-  ["Conversation accuracy","ALL "+A.conv_acc[0].toFixed(2),"B0 "+B.conv_acc[0].toFixed(2)],
+  ["Conversation accuracy","ALL "+A.conv_acc[0].toFixed(2),"B0 "+B.conv_acc[0].toFixed(2)+" · fully correct: ALL "+(A.conv_acc[0]*A.n_conv[0]).toFixed(1).replace(".0","")+" vs B0 "+(B.conv_acc[0]*B.n_conv[0]).toFixed(1).replace(".0","")+" of "+B.n_conv[0]],
   ["Change in cost per conversation",saving==null?"n/a":(saving>=0?"-":"+")+Math.abs(saving).toFixed(0)+"%","ALL vs B0, same test set"]];
  document.getElementById("kpis").innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");
-}).catch(()=>{document.getElementById("kpis").innerHTML=`<div class="kpi"><div class="l">Status</div><div class="v">Pending</div><div class="s">no measured results yet</div></div>`});
+}).catch(()=>{document.getElementById("kpis").innerHTML=`<div class="kpi"><div class="l">Status</div><div class="v">Unavailable</div><div class="s">The results file could not be loaded. Please reload the page.</div></div>`});
 // ---- reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
