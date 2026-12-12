@@ -168,3 +168,10 @@ def test_policy_doctor_airport_transfer_classification_and_tests_v2_slots():
                 assert conv.missing() == [], f"{case['id']} missing slots: {conv.missing()}"
             elif beh == "clarify":
                 assert conv.missing(), f"{case['id']} expected missing slots for clarify"
+
+
+def test_policies_v2_fact_sheet_and_scoped_clean():
+    assert find_numeric_conflicts(ROOT / "data" / "policies_v2", ROOT / "data" / "fact_sheet_v2.yaml") == []
+    assert find_gap_patterns(ROOT / "data" / "policies_v2") == []
+    assert find_numeric_conflicts(ROOT / "data" / "policies_scoped") == []
+
