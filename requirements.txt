@@ -6,7 +6,5 @@ sentence-transformers
 streamlit
 fastapi
 uvicorn
-pytest
-fastapi
-uvicorn
 httpx
+pytest

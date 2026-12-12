@@ -59,7 +59,7 @@ def _eval_config(cfg_name, cases, policy_dir):
                 neg_total += 1
                 if res.cache_hit:
                     neg_wrong_hits += 1
-            elif case_kind == "seed":
+            elif case_kind in ("seed", "base"):
                 seed_total += 1
 
             cost_val = float(res.cost_usd)

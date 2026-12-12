@@ -67,21 +67,24 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Run Policy Doctor checks and planted contradiction check.")
     ap.add_argument("--policy-dir", default="data/policies_v2")
     ap.add_argument("--runs-dir", default="runs/v2")
-    default_fs = "data/fact_sheet_v2.yaml" if Path("data/fact_sheet_v2.yaml").exists() else None
-    ap.add_argument("--fact-sheet", default=default_fs)
+    ap.add_argument("--fact-sheet", default=None)
     ap.add_argument("--planted-check", action="store_true")
     ap.add_argument("--out", default="runs/v2/policy_doctor.json")
     args = ap.parse_args(argv)
 
+    fact_sheet = args.fact_sheet
+    if fact_sheet is None and Path(args.policy_dir).name == "policies_v2" and Path("data/fact_sheet_v2.yaml").exists():
+        fact_sheet = "data/fact_sheet_v2.yaml"
+
     planted = _run_planted_check(args.policy_dir) if args.planted_check else None
-    conflicts = find_numeric_conflicts(args.policy_dir, fact_sheet_path=args.fact_sheet)
+    conflicts = find_numeric_conflicts(args.policy_dir, fact_sheet_path=fact_sheet)
     gaps = find_gap_patterns(args.policy_dir)
     hotspots = _collect_hotspots(args.runs_dir)
 
     payload = {
         "policy_dir": args.policy_dir,
         "runs_dir": args.runs_dir,
-        "fact_sheet": args.fact_sheet,
+        "fact_sheet": fact_sheet,
         "planted": planted,
         "numeric_conflicts": conflicts,
         "gap_patterns": gaps,
