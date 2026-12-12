@@ -3,7 +3,7 @@ import json
 import statistics as st
 from pathlib import Path
 from . import config
-from .factory import build_pipeline, get_index
+from .factory import POLICY_DIR, build_pipeline, get_index
 from .grounding import norm
 from .memory import Conversation
 
@@ -62,19 +62,20 @@ def metrics(ledger, results, ingest_total):
     )
 
 
-def run_experiment(cfg, tests_path, split, repeats=1, outdir="runs", max_hosted_calls=None):
+def run_experiment(cfg, tests_path, split, repeats=1, outdir="runs", max_hosted_calls=None, policy_dir=None):
     """Runs one config `repeats` times. Returns a list of per-repeat metric dicts."""
-    Path(outdir).mkdir(exist_ok=True)
+    pdir = Path(policy_dir) if policy_dir is not None else POLICY_DIR
+    Path(outdir).mkdir(parents=True, exist_ok=True)
     cases = load_tests(tests_path, split)
     if not cases:
         raise RuntimeError(f"No test cases for split '{split}'")
-    _, _, ingest_ledger = get_index()
+    _, _, ingest_ledger = get_index(pdir)
     ingest_total = ingest_ledger.total()
     ingest_ledger.save(Path(outdir) / "ingest.csv")
     name = cfg if isinstance(cfg, str) else cfg.name
     rows = []
     for rep in range(repeats):
-        pipe = build_pipeline(cfg, f"{name}-{split}-r{rep}", max_hosted_calls)
+        pipe = build_pipeline(cfg, f"{name}-{split}-r{rep}", max_hosted_calls, policy_dir=pdir)
         results = run_cases(pipe, cases)
         pipe.L.save(Path(outdir) / f"{name}-{split}-r{rep}.csv")
         (Path(outdir) / f"{name}-{split}-r{rep}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")

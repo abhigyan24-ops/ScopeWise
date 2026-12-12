@@ -4,8 +4,9 @@ from . import config
 
 
 class Conversation:
-    def __init__(self, conv_id):
+    def __init__(self, conv_id, role=None, tenant_id=None):
         self.id, self.turns, self.slots, self.category = conv_id, [], {}, None
+        self.role, self.tenant_id = role, tenant_id
         self.cfg = config.load("slots")
 
     def update_slots(self, msg):
@@ -30,8 +31,11 @@ class Conversation:
         return " ".join(self.cfg["slots"][s]["ask"] for s in self.missing())
 
     def signature(self):
-        """Cache key part: category plus the slot values that change the answer."""
-        return (self.category,) + tuple(self.slots.get(s) for s in self.required())
+        """Cache key part: category, slot values, and optional tenant/role scope."""
+        base = (self.category,) + tuple(self.slots.get(s) for s in self.required())
+        if self.role is None and self.tenant_id is None:
+            return base
+        return (self.tenant_id or "northwind", self.role or "all") + base
 
     def known_facts(self):
         return ", ".join(f"{k}={v}" for k, v in self.slots.items())

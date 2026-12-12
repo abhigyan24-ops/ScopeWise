@@ -7,3 +7,6 @@ streamlit
 fastapi
 uvicorn
 pytest
+fastapi
+uvicorn
+httpx
