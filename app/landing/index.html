@@ -130,11 +130,28 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
 td{overflow-wrap:anywhere}
-input[type=number]{
+input[type=number],input[type=url],input[type=text],select{
  width:100%;background:#0b0b0f;color:var(--text);
  border:1px solid var(--line);padding:12px;border-radius:8px;
  font:inherit;margin-top:6px
 }
+.live-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:14px}
+.live-row .grow{flex:1 1 300px}
+.live-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.live-actions .btn{margin:0}
+.live-log{
+ margin-top:16px;border:1px solid var(--line);border-radius:12px;
+ padding:14px;background:#101016;min-height:110px;max-height:320px;overflow-y:auto
+}
+.live-turn{margin:10px 0;padding:10px 12px;border-radius:10px;background:#181822;border:1px solid var(--line)}
+.live-turn.u{background:#23232d}
+.live-meta{color:var(--muted);font-size:.8rem;margin-top:6px}
+.status-pill{
+ display:inline-block;padding:4px 12px;border-radius:999px;font-size:.8rem;
+ border:1px solid var(--line);color:var(--muted);margin-top:10px
+}
+.status-pill.ok{border-color:var(--green);color:#86efac}
+.status-pill.err{border-color:var(--amber);color:#fcd34d}
 .calc-grid{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
  gap:18px;margin-top:18px
@@ -169,7 +186,7 @@ footer{
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div>
-<nav><div class="logo">Scope<b>Wise</b></div><div><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#levers">Levers</a><a href="#proof">Proof</a><a href="#team">Team</a></div></nav>
+<nav><div class="logo">Scope<b>Wise</b></div><div><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#levers">Levers</a><a href="#proof">Proof</a><a href="#live-server">Live App</a><a href="#team">Team</a></div></nav>
 
 <section class="hero">
   <div>
@@ -323,6 +340,64 @@ footer{
    Waiting for measured results. This is an illustrative estimate,
    not a pricing quote or production forecast.
   </p>
+ </div>
+</section>
+<section id="live-server" class="reveal">
+ <div class="eyebrow">Live RTX Laptop Server</div>
+ <h2>Connect directly to the live inference backend.</h2>
+ <p class="lead">
+  Point this page at our running laptop gateway (served over HTTPS via ngrok) to open the full 5-tab Streamlit console, inspect Swagger API docs, or test queries directly on the local GPU.
+ </p>
+ <div class="panel">
+  <div class="live-row">
+   <div class="grow">
+    <label for="server-url">Live Gateway URL (for example https://your-domain.ngrok-free.app)</label>
+    <input id="server-url" type="url" aria-label="Live Gateway URL">
+   </div>
+   <div class="live-actions">
+    <button id="connect-btn" type="button" class="btn">Connect</button>
+    <a id="open-streamlit-link" class="btn ghost" href="#live-server" target="_blank" rel="noopener">Open Streamlit App</a>
+    <a id="open-docs-link" class="btn ghost" href="#live-server" target="_blank" rel="noopener">Open API Docs</a>
+   </div>
+  </div>
+  <div id="server-status" class="status-pill">Not connected — set a gateway URL or pass ?server=https://...</div>
+
+  <div class="calc-grid" style="margin-top:18px">
+   <div>
+    <label for="live-config">Pipeline config</label>
+    <select id="live-config"><option value="ALL">ALL (optimized)</option><option value="B0">B0 (baseline)</option></select>
+   </div>
+   <div>
+    <label for="live-role">Role scope</label>
+    <select id="live-role"><option value="employee">employee</option><option value="manager">manager</option><option value="hr">hr</option></select>
+   </div>
+   <div>
+    <label for="live-tenant">Tenant scope</label>
+    <select id="live-tenant"><option value="northwind">northwind</option><option value="acme">acme</option></select>
+   </div>
+  </div>
+
+  <div class="live-row">
+   <div class="grow">
+    <label for="live-question">Ask the live policy assistant</label>
+    <input id="live-question" type="text" value="What is my daily meal limit?">
+   </div>
+   <div class="live-actions">
+    <button id="send-live-btn" type="button" class="btn">Send Query</button>
+    <button id="reset-live-btn" type="button" class="btn ghost">Reset Session</button>
+   </div>
+  </div>
+  <div class="live-actions">
+   <button type="button" class="btn ghost preset-btn" data-q="What is my daily meal limit?">1. Missing slots (rule)</button>
+   <button type="button" class="btn ghost preset-btn" data-q="Grade 3, Tier 1.">2. Grade 3 Tier 1</button>
+   <button type="button" class="btn ghost preset-btn" data-q="How much can I claim for food per day as Grade 3 in a Tier 1 city?">3. Repeat (cache hit)</button>
+   <button type="button" class="btn ghost preset-btn" data-q="Same question, but I am Grade 5.">4. Grade 5 (slot change)</button>
+  </div>
+
+  <div id="live-log" class="live-log">
+   <div class="note" style="margin:0">Live responses from the laptop GPU will appear here when connected.</div>
+  </div>
+  <div id="live-session-total" class="note">Session cumulative cost: — (0 turns)</div>
  </div>
 </section>
 <section class="reveal">
@@ -609,6 +684,164 @@ fetch("results.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   updateCalculator();
 
 }).catch(()=>{document.getElementById("kpis").innerHTML=`<div class="kpi"><div class="l">Status</div><div class="v">Unavailable</div><div class="s">The results file could not be loaded. Please reload the page.</div></div>`});
+// ---- Live Server connector ----
+const DEFAULT_LIVE_SERVER = "";
+const STORAGE_KEY = "scopewise_live_server_url";
+const NGROK_HDR = {"ngrok-skip-browser-warning":"true"};
+let liveSessionId = "web-" + Math.random().toString(36).slice(2, 10);
+
+function cleanUrl(u) {
+ return String(u || "").trim().replace(/\/+$/, "");
+}
+
+function setLiveLinks(base) {
+ const st = $("open-streamlit-link");
+ const docs = $("open-docs-link");
+ if (base) {
+  st.href = base + "/";
+  docs.href = base + "/api/docs";
+ } else {
+  st.href = "#live-server";
+  docs.href = "#live-server";
+ }
+}
+
+function setServerBadge(text, cls) {
+ const el = $("server-status");
+ el.textContent = text;
+ el.className = "status-pill" + (cls ? " " + cls : "");
+}
+
+async function pingLiveServer(save) {
+ const base = cleanUrl($("server-url").value);
+ setLiveLinks(base);
+ if (!base) {
+  setServerBadge("Not connected — enter your ngrok or local gateway URL above.", "err");
+  return false;
+ }
+ if (location.protocol === "https:" && base.startsWith("http://")) {
+  setServerBadge("Browser blocks HTTP requests from HTTPS pages — use the https:// ngrok URL.", "err");
+  return false;
+ }
+ if (save) {
+  try { localStorage.setItem(STORAGE_KEY, base); } catch (_) {}
+ }
+ setServerBadge("Checking /api/health ...", "");
+ try {
+  const r = await fetch(base + "/api/health", {headers: NGROK_HDR});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const data = await r.json();
+  if (data.status !== "ok") throw new Error("Unexpected response");
+  setServerBadge("Online · connected to " + (data.device || "local") + " server (" + base + ")", "ok");
+  return true;
+ } catch (err) {
+  setServerBadge("Offline or unreachable (" + (err?.message || "check tunnel") + ") — static metrics remain active.", "err");
+  return false;
+ }
+}
+
+function appendLiveTurn(roleLabel, text, metaText) {
+ const log = $("live-log");
+ if (log.firstElementChild && log.firstElementChild.classList.contains("note")) {
+  log.innerHTML = "";
+ }
+ const div = document.createElement("div");
+ div.className = "live-turn " + (roleLabel === "user" ? "u" : "a");
+ const body = document.createElement("div");
+ body.textContent = text;
+ div.appendChild(body);
+ if (metaText) {
+  const m = document.createElement("div");
+  m.className = "live-meta";
+  m.textContent = metaText;
+  div.appendChild(m);
+ }
+ log.appendChild(div);
+ log.scrollTop = log.scrollHeight;
+}
+
+async function refreshSessionTotal(base) {
+ try {
+  const r = await fetch(base + "/api/cost/" + encodeURIComponent(liveSessionId), {headers: NGROK_HDR});
+  if (!r.ok) return;
+  const c = await r.json();
+  $("live-session-total").textContent =
+   "Session cumulative cost: " + money(c.total_cost_usd) + " (" + c.turns + " turn(s) · " +
+   (c.role || "employee") + " @ " + (c.tenant_id || "northwind") + ")";
+ } catch (_) {}
+}
+
+async function sendLiveQuery() {
+ const base = cleanUrl($("server-url").value);
+ const q = ($("live-question").value || "").trim();
+ if (!base || !q) {
+  setServerBadge("Enter a live gateway URL and question first.", "err");
+  return;
+ }
+ appendLiveTurn("user", q);
+ $("send-live-btn").disabled = true;
+ try {
+  const payload = {
+   session_id: liveSessionId,
+   message: q,
+   config: $("live-config").value,
+   role: $("live-role").value,
+   tenant_id: $("live-tenant").value
+  };
+  const r = await fetch(base + "/api/chat", {
+   method: "POST",
+   headers: Object.assign({"Content-Type":"application/json"}, NGROK_HDR),
+   body: JSON.stringify(payload)
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.detail || ("HTTP " + r.status));
+  const cites = (data.citations || []).length ? " · citations: [" + data.citations.join(", ") + "]" : "";
+  const meta = data.behavior + " · tier: " + data.tier + " · cache_hit: " + Boolean(data.cache_hit) +
+   " · cost: " + money(data.cost_usd) + " · latency: " + fixed(data.latency_s, 3) + " s" + cites;
+  appendLiveTurn("assistant", data.text, meta);
+  setServerBadge("Online · connected (" + base + ")", "ok");
+  await refreshSessionTotal(base);
+ } catch (err) {
+  appendLiveTurn("assistant", "Error: " + (err?.message || "request failed"));
+ } finally {
+  $("send-live-btn").disabled = false;
+ }
+}
+
+async function resetLiveSession() {
+ const base = cleanUrl($("server-url").value);
+ if (base) {
+  try {
+   await fetch(base + "/api/reset/" + encodeURIComponent(liveSessionId), {method:"POST", headers: NGROK_HDR});
+  } catch (_) {}
+ }
+ liveSessionId = "web-" + Math.random().toString(36).slice(2, 10);
+ $("live-log").innerHTML = `<div class="note" style="margin:0">Session reset. Send a query to start fresh.</div>`;
+ $("live-session-total").textContent = "Session cumulative cost: — (0 turns)";
+}
+
+(function initLiveServer() {
+ const qp = new URLSearchParams(location.search).get("server");
+ let saved = "";
+ try { saved = localStorage.getItem(STORAGE_KEY) || ""; } catch (_) {}
+ const initial = cleanUrl(qp || saved || DEFAULT_LIVE_SERVER);
+ $("server-url").value = initial;
+ setLiveLinks(initial);
+ if (initial) pingLiveServer(Boolean(qp));
+
+ $("connect-btn").addEventListener("click", () => pingLiveServer(true));
+ $("send-live-btn").addEventListener("click", sendLiveQuery);
+ $("reset-live-btn").addEventListener("click", resetLiveSession);
+ $("live-role").addEventListener("change", resetLiveSession);
+ $("live-tenant").addEventListener("change", resetLiveSession);
+ document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+   $("live-question").value = btn.getAttribute("data-q") || "";
+   if (cleanUrl($("server-url").value)) sendLiveQuery();
+  });
+ });
+})();
+
 // ---- reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
