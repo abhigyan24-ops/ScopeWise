@@ -594,23 +594,39 @@ def read_json(path: Path):
         return None, f"invalid JSON ({exc})"
 
 
+
 def conversation_param_support():
-    """Check whether Conversation.__init__ accepts role and/or tenant."""
+    """Check whether Conversation.__init__ accepts role and tenant."""
     sig = inspect.signature(Conversation.__init__)
     params = sig.parameters
-    has_varkw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
-    return ("role" in params or has_varkw), ("tenant" in params or has_varkw)
+    has_varkw = any(
+        p.kind == inspect.Parameter.VAR_KEYWORD
+        for p in params.values()
+    )
+
+    tenant_key = (
+        "tenant_id" if "tenant_id" in params
+        else "tenant" if "tenant" in params
+        else "tenant_id" if has_varkw
+        else None
+    )
+
+    return ("role" in params or has_varkw), tenant_key
 
 
 def make_conversation(conv_id, role, tenant):
-    """Instantiate Conversation with role/tenant when supported, else conv_id only."""
-    supports_role, supports_tenant = conversation_param_support()
+    """Instantiate Conversation with role/tenant when supported."""
+    supports_role, tenant_key = conversation_param_support()
     kwargs = {}
+
     if supports_role:
         kwargs["role"] = role
-    if supports_tenant:
-        kwargs["tenant"] = tenant
+
+    if tenant_key:
+        kwargs[tenant_key] = tenant
+
     return Conversation(conv_id, **kwargs)
+
 
 
 def current_context():
@@ -817,17 +833,44 @@ def _format_metric(entry, is_cost=False):
     return base
 
 
-def _load_calc_baseline():
-    """Load baseline held-out summary from runs/v2/summary_heldout.json or runs/summary_heldout.json."""
-    for rel in (Path("runs") / "v2" / "summary_heldout.json", Path("runs") / "summary_heldout.json"):
-        p = ROOT / rel
-        data, err = read_json(p)
-        if data is not None:
-            return str(rel).replace("\\", "/"), data, None
-        if err and err != "missing":
-            return str(rel).replace("\\", "/"), None, err
-    return None, None, "missing"
+def _usable_payload(data):
+    return isinstance(data, dict) and bool(data) and data.get("status") != "pending"
 
+
+def _load_v2_artifact(filename, result_key):
+    """Prefer local runs/v2 output, then use the tracked landing results snapshot."""
+    rel = Path("runs") / "v2" / filename
+    data, err = read_json(ROOT / rel)
+    if _usable_payload(data):
+        return data, str(rel).replace("\\", "/"), None
+
+    landing_path = ROOT / "app" / "landing" / "results.json"
+    landing, landing_err = read_json(landing_path)
+    v2 = landing.get("v2", {}) if isinstance(landing, dict) else {}
+    fallback = v2.get(result_key) if isinstance(v2, dict) else None
+    if _usable_payload(fallback):
+        return fallback, "app/landing/results.json", None
+
+    if err not in (None, "missing"):
+        return None, str(rel).replace("\\", "/"), err
+    if landing_err not in (None, "missing"):
+        return None, "app/landing/results.json", landing_err
+    return None, str(rel).replace("\\", "/"), "missing"
+
+
+def _load_calc_baseline():
+    """Load held-out baseline, including tracked v2 results on a clean clone."""
+    data, source, err = _load_v2_artifact("summary_heldout.json", "summary_heldout")
+    if data is not None:
+        return source, data, None
+
+    rel = Path("runs") / "summary_heldout.json"
+    fallback, fallback_err = read_json(ROOT / rel)
+    if _usable_payload(fallback):
+        return str(rel).replace("\\", "/"), fallback, None
+    if fallback_err not in (None, "missing"):
+        return str(rel).replace("\\", "/"), None, fallback_err
+    return None, None, err or "missing"
 
 def _call_with_signature(fn, candidates):
     """Invoke fn using only the keyword parameters it accepts."""
@@ -878,8 +921,8 @@ with st.sidebar:
         st.session_state["_active_tenant"] = tenant
         reset_conversations(role, tenant)
 
-    supports_role, supports_tenant = conversation_param_support()
-    if supports_role and supports_tenant:
+    supports_role, tenant_key = conversation_param_support()
+    if supports_role and tenant_key:
         st.markdown(
             f'<div class="sw-sb-note"><strong>Scope active:</strong> <code>{esc(role)}</code> @ <code>{esc(tenant)}</code></div>',
             unsafe_allow_html=True,
@@ -1179,77 +1222,108 @@ with tab_calc:
 
 # ---------------------------------------------------------------- policy doctor
 with tab_doc:
+    policy_data, policy_src, policy_err = _load_v2_artifact(
+        "policy_doctor.json", "policy_doctor"
+    )
     section_header(
         "Corpus & Runtime Diagnostics",
         "Policy Doctor",
-        "Live static numeric-conflict and policy-gap checks against the Round 2 policy corpus. "
-        "Runtime hotspots and planted-conflict recall remain pending until instrumentation exists.",
-        badge_html='<span class="chip green">Live static audit</span>',
+        "Static policy checks plus the frozen Round 2 planted-conflict and runtime hotspot report.",
+        badge_html=(
+            f'<span class="chip green">Loaded from {esc(policy_src)}</span>'
+            if policy_data else '<span class="chip amber">Status: Pending</span>'
+        ),
     )
 
-    if find_numeric_conflicts is None or find_gap_patterns is None:
-        pending_box(
-            "Policy Doctor Dependencies Missing",
-            f"Could not import the policy diagnostics: "
-            f"{esc(POLICY_DOCTOR_IMPORT_ERROR or 'unknown error')}"
-        )
-    else:
-        policy_dir = ROOT / "data" / "policies_v2"
-        slots_path = ROOT / "configs" / "slots.yaml"
-
+    conflicts, gaps = [], []
+    if find_numeric_conflicts is not None and find_gap_patterns is not None:
         try:
+            policy_dir = ROOT / "data" / "policies_v2"
+            slots_path = ROOT / "configs" / "slots.yaml"
             conflicts = find_numeric_conflicts(policy_dir)
             gaps = find_gap_patterns(policy_dir, slots_path)
-
-            d1, d2 = st.columns(2)
-            d1.markdown(
-                card(
-                    "Candidate numeric conflicts",
-                    str(len(conflicts)),
-                    "No conflicts detected" if not conflicts else "Review required"
-                ),
-                unsafe_allow_html=True
-            )
-            d2.markdown(
-                card(
-                    "Policy gap patterns",
-                    str(len(gaps)),
-                    "No gaps detected" if not gaps else "Review required"
-                ),
-                unsafe_allow_html=True
-            )
-
-            st.markdown("#### Candidate Numeric Conflicts")
-            if conflicts:
-                st.dataframe(_sanitize_df(conflicts), width="stretch")
-            else:
-                st.success("0 numeric conflicts detected in data/policies_v2.")
-
-            st.markdown("#### Policy Gap Audit")
-            if gaps:
-                st.dataframe(_sanitize_df(gaps), width="stretch")
-            else:
-                st.success("0 policy gaps detected against configs/slots.yaml.")
-
-            st.markdown("#### Additional Diagnostics")
-            pending_metrics = [
-                ("Planted-conflict recall",
-                 "Pending ? no planted-conflict recall evaluator is available."),
-                ("Clarification hotspots",
-                 "Pending ? runtime clarification telemetry is unavailable."),
-                ("Refusal hotspots",
-                 "Pending ? runtime refusal telemetry is unavailable."),
-                ("Failure hotspots",
-                 "Pending ? runtime failure analysis is unavailable."),
-            ]
-            for metric, explanation in pending_metrics:
-                st.markdown(f"- **{metric}:** {explanation}")
-
         except Exception as exc:
-            pending_box(
-                "Policy Audit Could Not Complete",
-                f"{type(exc).__name__}: {esc(str(exc))}"
-            )
+            st.caption(f"Live static checks unavailable: {type(exc).__name__}: {exc}")
+    else:
+        st.caption(
+            "Live static checks unavailable: "
+            + (POLICY_DOCTOR_IMPORT_ERROR or "diagnostic dependency missing")
+        )
+
+    d1, d2 = st.columns(2)
+    d1.markdown(
+        card("Candidate numeric conflicts", str(len(conflicts)),
+             "No conflicts detected" if not conflicts else "Review required"),
+        unsafe_allow_html=True,
+    )
+    d2.markdown(
+        card("Policy gap patterns", str(len(gaps)),
+             "No gaps detected" if not gaps else "Review required"),
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("#### Candidate Numeric Conflicts")
+    if conflicts:
+        st.dataframe(_sanitize_df(conflicts), width="stretch")
+    else:
+        st.success("0 numeric conflicts detected in data/policies_v2.")
+
+    st.markdown("#### Policy Gap Audit")
+    if gaps:
+        st.dataframe(_sanitize_df(gaps), width="stretch")
+    else:
+        st.success("0 policy gaps detected against configs/slots.yaml.")
+
+    st.markdown("#### Frozen Policy Doctor Evaluation")
+    if not policy_data:
+        pending_box(
+            "Policy Doctor Evaluation",
+            "Neither runs/v2/policy_doctor.json nor app/landing/results.json contains a completed report."
+            + (f" ({policy_err})" if policy_err and policy_err != "missing" else ""),
+        )
+    else:
+        planted = policy_data.get("planted", {})
+        injected = planted.get("injected")
+        found = planted.get("found")
+        recall = planted.get("recall")
+        recall_text = (
+            f"{found}/{injected} ({float(recall):.1%})"
+            if injected is not None and found is not None and recall is not None
+            else "Unavailable"
+        )
+        st.markdown(
+            card("Planted-conflict recall", recall_text,
+                 "Measured planted-conflict detection"),
+            unsafe_allow_html=True,
+        )
+
+        hotspots = policy_data.get("hotspots", {})
+        hotspot_rows = []
+        for key, label in (
+            ("clarified", "Clarification"),
+            ("refused", "Refusal"),
+            ("failed", "Failure"),
+        ):
+            items = hotspots.get(key, [])
+            if isinstance(items, list):
+                hotspot_rows.append({"behavior": label, "count": len(items)})
+                with st.expander(f"{label} hotspots ({len(items)})"):
+                    if items:
+                        st.dataframe(_sanitize_df(items), width="stretch")
+                    else:
+                        st.caption("No hotspot rows recorded.")
+            else:
+                hotspot_rows.append({"behavior": label, "count": "Unavailable"})
+        st.dataframe(pd.DataFrame(hotspot_rows).set_index("behavior"), width="stretch")
+
+        for key, label in (
+            ("numeric_conflicts", "Numeric conflicts in frozen report"),
+            ("gap_patterns", "Gap patterns in frozen report"),
+        ):
+            rows = policy_data.get(key, [])
+            st.markdown(f"**{label}:** {len(rows) if isinstance(rows, list) else 'Unavailable'}")
+            if isinstance(rows, list) and rows:
+                st.dataframe(_sanitize_df(rows), width="stretch")
 
 
 # ---------------------------------------------------------------- results
@@ -1349,145 +1423,170 @@ with tab_res:
             "Numbers come from runs/summary_*.json written by the evaluation harness."
         )
 
-    # ---- Round 2: Second Evaluation — v2-frozen
-    st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
-    v2_dir = ROOT / "runs" / "v2"
-    v2_summary, v2_summary_err = read_json(v2_dir / "summary_heldout.json")
-    v2_stats, v2_stats_err = read_json(v2_dir / "stats_report.json")
-    v2_handoff, _ = read_json(v2_dir / "handoff_sensitivity.json")
-    v2_repeat, _ = read_json(v2_dir / "repeat_bench.json")
-    v2_auto, _ = read_json(v2_dir / "autopilot_dev.json")
-
-    v2_present = sum(1 for x in (v2_summary, v2_stats, v2_handoff, v2_repeat, v2_auto) if x is not None)
+    v2_summary, v2_summary_src, _ = _load_v2_artifact("summary_heldout.json", "summary_heldout")
+    v2_stats, v2_stats_src, _ = _load_v2_artifact("stats_report.json", "stats_report")
+    v2_handoff, _, _ = _load_v2_artifact("handoff_sensitivity.json", "handoff_sensitivity")
+    v2_repeat, _, _ = _load_v2_artifact("repeat_bench.json", "repeat_bench")
+    v2_auto, _, _ = _load_v2_artifact("autopilot_dev.json", "autopilot_dev")
+    v2_policy, _, _ = _load_v2_artifact("policy_doctor.json", "policy_doctor")
+    artifacts = (v2_summary, v2_stats, v2_handoff, v2_repeat, v2_auto, v2_policy)
+    v2_present = sum(1 for item in artifacts if item is not None)
     section_header(
         "Round 2 Frozen Benchmark",
         "Second Evaluation — v2-frozen",
-        "Reads runs/v2/*.json outputs strictly. Unpopulated artifacts display Pending states with zero fabricated metrics.",
-        badge_html=(
-            f'<span class="chip {"green" if v2_present == 5 else "amber"}">{v2_present}/5 artifacts loaded</span>'
-        ),
+        "Loads local runs/v2 outputs first, with the tracked results.json snapshot as a clean-clone fallback.",
+        badge_html=f'<span class="chip {"green" if v2_present == 6 else "amber"}">{v2_present}/6 artifacts loaded</span>',
     )
 
-    st.markdown("#### Held-out Summary (`runs/v2/summary_heldout.json`)")
-    if not isinstance(v2_summary, dict) or not v2_summary.get("configs"):
-        pending_box(
-            "Held-out Summary",
-            "runs/v2/summary_heldout.json "
-            + ("not found yet." if v2_summary_err == "missing" else f"unavailable ({v2_summary_err})."),
-        )
+    st.markdown("#### Held-out Summary")
+    if not isinstance(v2_summary, dict) or not isinstance(v2_summary.get("configs"), dict):
+        pending_box("Held-out Summary", "No completed held-out summary is available.")
     else:
-        st.caption(f"Split: `{v2_summary.get('split', 'heldout')}` · Repeats: `{v2_summary.get('repeats', 'n/a')}`")
-        v2_cf = v2_summary["configs"]
-        if "B0" in v2_cf and "ALL" in v2_cf:
-            b0_c = _metric_mean(v2_cf["B0"].get("cost_per_conv"))
-            all_c = _metric_mean(v2_cf["ALL"].get("cost_per_conv"))
-            b0_acc = _metric_mean(v2_cf["B0"].get("conv_acc"))
-            all_acc = _metric_mean(v2_cf["ALL"].get("conv_acc"))
-            b0_p95 = _metric_mean(
-                v2_cf["B0"].get("latency_p95_s", v2_cf["B0"].get("p95_latency_s", v2_cf["B0"].get("p95_latency")))
-            )
-            all_p95 = _metric_mean(
-                v2_cf["ALL"].get("latency_p95_s", v2_cf["ALL"].get("p95_latency_s", v2_cf["ALL"].get("p95_latency")))
-            )
-            k2 = st.columns(4)
-            k2[0].markdown(
-                card("Cost / conversation", f"ALL {fmt(all_c) if all_c is not None else 'n/a'}",
-                     f"B0 {fmt(b0_c) if b0_c is not None else 'n/a'}"),
-                unsafe_allow_html=True,
-            )
-            k2[1].markdown(
-                card("Conversation accuracy", f"ALL {all_acc:.3f}" if all_acc is not None else "n/a",
-                     f"B0 {b0_acc:.3f}" if b0_acc is not None else "n/a"),
-                unsafe_allow_html=True,
-            )
-            k2[2].markdown(
-                card("p95 latency", f"ALL {all_p95:.2f}s" if all_p95 is not None else "n/a",
-                     f"B0 {b0_p95:.2f}s" if b0_p95 is not None else "n/a"),
-                unsafe_allow_html=True,
-            )
-            all_cache = _metric_mean(v2_cf["ALL"].get("cache_hit_rate"))
-            all_esc = _metric_mean(v2_cf["ALL"].get("escalation_rate"))
-            k2[3].markdown(
-                card("Cache hit / escalation",
-                     f"{all_cache:.2f}" if all_cache is not None else "n/a",
-                     f"escalation {all_esc:.2f}" if all_esc is not None else "n/a"),
-                unsafe_allow_html=True,
-            )
-
-        v2_rows = []
-        for name, metrics_dict in v2_cf.items():
-            if not isinstance(metrics_dict, dict):
-                continue
-            row = {"config": name}
-            for k, val in metrics_dict.items():
-                if k in ("n_conv", "n_turns"):
-                    row[k] = _metric_mean(val)
-                else:
-                    row[k] = _format_metric(val, is_cost=("cost" in k))
-            v2_rows.append(row)
-        if v2_rows:
-            st.dataframe(pd.DataFrame(v2_rows).set_index("config"), width="stretch")
-
-    st.markdown("#### Statistical Report & 95% Confidence Intervals (`runs/v2/stats_report.json`)")
-    if v2_stats is None:
-        pending_box(
-            "Statistical Report",
-            "runs/v2/stats_report.json " + ("not found yet." if v2_stats_err == "missing" else f"({v2_stats_err})."),
+        st.caption(
+            f"Source: {esc(v2_summary_src)} · Split: `{esc(v2_summary.get('split', 'heldout'))}` · "
+            f"Repeats: {v2_summary.get('repeats', 'n/a')}"
         )
-    elif isinstance(v2_stats, list):
-        st.dataframe(_sanitize_df(v2_stats), width="stretch")
-    elif isinstance(v2_stats, dict):
-        rendered_any = False
-        for key in ("comparisons", "metrics", "confidence_intervals", "ci95", "rows"):
-            val = v2_stats.get(key)
-            if isinstance(val, list) and val:
-                st.dataframe(_sanitize_df(val), width="stretch")
-                rendered_any = True
-            elif isinstance(val, dict) and val:
-                flat = [{"metric": mk, **(mv if isinstance(mv, dict) else {"value": mv})} for mk, mv in val.items()]
-                st.dataframe(_sanitize_df(flat), width="stretch")
-                rendered_any = True
-        if not rendered_any:
-            st.json(v2_stats)
+        v2_cf = v2_summary["configs"]
+        stat_cf = v2_stats.get("configs", {}) if isinstance(v2_stats, dict) else {}
+        kpis = st.columns(4)
+        for idx, (name, title) in enumerate((("B0", "Baseline"), ("ALL", "Optimized"))):
+            metrics = v2_cf.get(name, {})
+            cost = _metric_mean(metrics.get("cost_per_conv"))
+            cpc = _metric_mean(metrics.get("cost_per_correct"))
+            kpis[idx].markdown(
+                card(
+                    f"{title} cost / conversation",
+                    fmt(cost) if cost is not None else "n/a",
+                    f"Cost / correct: {fmt(cpc) if cpc is not None else 'n/a'}",
+                ),
+                unsafe_allow_html=True,
+            )
+        for idx, name in enumerate(("B0", "ALL")):
+            stats = stat_cf.get(name, {}) if isinstance(stat_cf, dict) else {}
+            p50, p95 = stats.get("latency_p50_s"), stats.get("latency_p95_s")
+            metrics = v2_cf.get(name, {})
+            accuracy = _metric_mean(metrics.get("conv_acc"))
+            kpis[idx + 2].markdown(
+                card(
+                    f"{name} p50 / p95 latency",
+                    f"{p50:.2f}s / {p95:.2f}s" if isinstance(p50, (int, float)) and isinstance(p95, (int, float)) else "n/a",
+                    f"Conversation accuracy: {accuracy:.3f}" if accuracy is not None else "",
+                ),
+                unsafe_allow_html=True,
+            )
 
-    c_left, c_right = st.columns(2, gap="medium")
-    with c_left:
-        st.markdown("#### Handoff Sensitivity (`runs/v2/handoff_sensitivity.json`)")
-        if v2_handoff is None:
-            pending_box("Handoff Sensitivity", "runs/v2/handoff_sensitivity.json not found yet.")
-        elif isinstance(v2_handoff, list):
-            st.dataframe(_sanitize_df(v2_handoff), width="stretch")
-        elif isinstance(v2_handoff, dict):
-            rows_h = v2_handoff.get("rows", v2_handoff.get("sweep", v2_handoff.get("points")))
-            if isinstance(rows_h, list) and rows_h:
-                st.dataframe(_sanitize_df(rows_h), width="stretch")
-            else:
-                st.json(v2_handoff)
+        summary_rows = []
+        for name, metrics in v2_cf.items():
+            if isinstance(metrics, dict):
+                row = {"config": name}
+                for key in ("n_conv", "n_turns", "turn_acc", "conv_acc", "cost_per_conv", "cost_per_correct", "latency_s"):
+                    if key in metrics:
+                        row[key] = _format_metric(metrics[key], is_cost="cost" in key)
+                summary_rows.append(row)
+        if summary_rows:
+            st.dataframe(pd.DataFrame(summary_rows).set_index("config"), width="stretch")
 
-    with c_right:
-        st.markdown("#### Repeat-Traffic Benchmark (`runs/v2/repeat_bench.json`)")
-        if v2_repeat is None:
-            pending_box("Repeat Benchmark", "runs/v2/repeat_bench.json not found yet.")
-        elif isinstance(v2_repeat, list):
-            st.dataframe(_sanitize_df(v2_repeat), width="stretch")
-        elif isinstance(v2_repeat, dict):
-            rows_r = v2_repeat.get("rows", v2_repeat.get("results", v2_repeat.get("points")))
-            if isinstance(rows_r, list) and rows_r:
-                st.dataframe(_sanitize_df(rows_r), width="stretch")
-            else:
-                st.json(v2_repeat)
+    st.markdown("#### Statistical Report & 95% Paired Bootstrap Intervals")
+    if isinstance(v2_stats, dict):
+        stat_configs = v2_stats.get("configs", {})
+        if isinstance(stat_configs, dict) and stat_configs:
+            stat_rows = []
+            for name, metrics in stat_configs.items():
+                if isinstance(metrics, dict):
+                    stat_rows.append({
+                        "config": name,
+                        "p50_latency_s": metrics.get("latency_p50_s"),
+                        "p95_latency_s": metrics.get("latency_p95_s"),
+                        "correct": metrics.get("correct"),
+                        "total": metrics.get("total"),
+                        "cost_per_correct_usd": metrics.get("cost_per_correct_usd"),
+                    })
+            st.dataframe(pd.DataFrame(stat_rows).set_index("config"), width="stretch")
+        bootstrap = v2_stats.get("paired_bootstrap", {})
+        if isinstance(bootstrap, dict) and bootstrap:
+            boot_rows = []
+            for metric, values in bootstrap.items():
+                if isinstance(values, dict) and "mean" in values:
+                    boot_rows.append({
+                        "metric": metric,
+                        "mean": values.get("mean"),
+                        "ci_low": values.get("ci_lo"),
+                        "ci_high": values.get("ci_hi"),
+                    })
+            if boot_rows:
+                st.markdown("**Paired bootstrap (95% CI)**")
+                st.dataframe(pd.DataFrame(boot_rows).set_index("metric"), width="stretch")
+            st.caption(
+                f"Resamples: {bootstrap.get('n_resamples', 'n/a')} · "
+                f"Seed: {bootstrap.get('seed', 'n/a')} · "
+                f"Confidence level: {float(bootstrap.get('level', 0.95)):.0%}"
+            )
+    else:
+        pending_box("Statistical Report", "No completed stats_report.json or results.json snapshot is available.")
 
-    st.markdown("#### Autopilot Dev Sweep (`runs/v2/autopilot_dev.json`)")
-    if v2_auto is None:
-        pending_box("Autopilot Dev Sweep", "runs/v2/autopilot_dev.json not found yet.")
-    elif isinstance(v2_auto, list):
-        st.dataframe(_sanitize_df(v2_auto), width="stretch")
-    elif isinstance(v2_auto, dict):
-        rows_a = v2_auto.get("candidates", v2_auto.get("trials", v2_auto.get("rows")))
-        if isinstance(rows_a, list) and rows_a:
-            st.dataframe(_sanitize_df(rows_a), width="stretch")
+    left, right = st.columns(2, gap="medium")
+    with left:
+        st.markdown("#### Handoff Sensitivity")
+        handoff_rows = v2_handoff.get("rows", []) if isinstance(v2_handoff, dict) else v2_handoff
+        if isinstance(handoff_rows, list) and handoff_rows:
+            flat = []
+            for row in handoff_rows:
+                if isinstance(row, dict):
+                    flat.append({
+                        "handoff_usd": row.get("handoff_usd"),
+                        "B0_handoffs": row.get("B0", {}).get("handoffs"),
+                        "B0_cost_per_correct_usd": row.get("B0", {}).get("cost_per_correct_usd"),
+                        "ALL_handoffs": row.get("ALL", {}).get("handoffs"),
+                        "ALL_cost_per_correct_usd": row.get("ALL", {}).get("cost_per_correct_usd"),
+                    })
+            st.dataframe(pd.DataFrame(flat), hide_index=True, width="stretch")
         else:
-            st.json(v2_auto)
+            pending_box("Handoff Sensitivity", "No completed handoff sensitivity rows are available.")
+
+    with right:
+        st.markdown("#### Repeat-Traffic Benchmark")
+        repeat_cfg = v2_repeat.get("configs", {}) if isinstance(v2_repeat, dict) else {}
+        if isinstance(repeat_cfg, dict) and repeat_cfg:
+            repeat_rows = [{"config": name, **metrics} for name, metrics in repeat_cfg.items() if isinstance(metrics, dict)]
+            st.dataframe(pd.DataFrame(repeat_rows).set_index("config"), width="stretch")
+        repeat_details = v2_repeat.get("rows", v2_repeat.get("cases", [])) if isinstance(v2_repeat, dict) else []
+        if isinstance(repeat_details, list) and repeat_details:
+            with st.expander(f"Repeat benchmark cases ({len(repeat_details)})"):
+                st.dataframe(_sanitize_df(repeat_details), width="stretch")
+        elif not repeat_cfg:
+            pending_box("Repeat Benchmark", "No completed repeat benchmark data is available.")
+
+    st.markdown("#### Cost Autopilot — Development Sweep")
+    if isinstance(v2_auto, dict):
+        chosen = v2_auto.get("chosen", {})
+        baseline = v2_auto.get("baseline_dev", {})
+        if chosen:
+            st.markdown(
+                card(
+                    "Selected setting",
+                    str(chosen.get("name", "Unavailable")),
+                    f"Accuracy: {chosen.get('accuracy', 'n/a')} · "
+                    f"Cost / conversation: {fmt(chosen.get('cost_per_conv_usd')) if chosen.get('cost_per_conv_usd') is not None else 'n/a'}",
+                ),
+                unsafe_allow_html=True,
+            )
+        if baseline:
+            n_conv = baseline.get("n_conv", "n/a")
+            n_conv = n_conv[0] if isinstance(n_conv, (list, tuple)) and n_conv else n_conv
+            base_acc = _metric_mean(baseline.get("conv_acc"))
+            base_cost = _metric_mean(baseline.get("cost_per_conv"))
+            st.caption(
+                f"Dev baseline: {n_conv} conversations · Accuracy: {base_acc if base_acc is not None else 'n/a'} · "
+                f"Cost / conversation: {fmt(base_cost) if base_cost is not None else 'n/a'}"
+            )
+        trials = v2_auto.get("trials", v2_auto.get("sweep", []))
+        if isinstance(trials, list) and trials:
+            st.dataframe(_sanitize_df(trials), width="stretch")
+        else:
+            pending_box("Autopilot Trials", "No trial rows are available.")
+    else:
+        pending_box("Cost Autopilot", "No completed autopilot_dev.json or results.json snapshot is available.")
+
 
 # ---------------------------------------------------------------- how it works
 with tab_how:
