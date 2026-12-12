@@ -256,26 +256,26 @@
     "B0": {
      "paraphrase_hit_rate": 0.0,
      "wrong_hit_rate": 0.0,
-     "exclude_violations": 1,
-     "cost_per_conv_usd": 0.00013519380078845847,
-     "accuracy": 0.8076923076923077,
+     "exclude_violations": 0,
+     "cost_per_conv_usd": 0.000135167774827165,
+     "accuracy": 0.8461538461538461,
      "para_total": 10,
      "neg_total": 6,
      "seed_total": 10,
      "avg_hit_cost_usd": null,
-     "avg_miss_cost_usd": 0.00013519380078845847
+     "avg_miss_cost_usd": 0.000135167774827165
     },
     "ALL": {
      "paraphrase_hit_rate": 0.0,
-     "wrong_hit_rate": 0.16666666666666666,
+     "wrong_hit_rate": 0.0,
      "exclude_violations": 0,
-     "cost_per_conv_usd": 0.00010451574981950369,
+     "cost_per_conv_usd": 0.00010923320203983852,
      "accuracy": 0.7692307692307693,
      "para_total": 10,
      "neg_total": 6,
      "seed_total": 10,
-     "avg_hit_cost_usd": 4.7508603935445913e-07,
-     "avg_miss_cost_usd": 0.00010867737637070964
+     "avg_hit_cost_usd": null,
+     "avg_miss_cost_usd": 0.00010923320203983852
     }
    },
    "cases": [
@@ -297,8 +297,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00031141054458428823,
-     "latency_s": 7.3371875998564065,
+     "cost_usd": 0.00030051821351255497,
+     "latency_s": 7.080585399875417,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -325,8 +325,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012775299369572593,
-     "latency_s": 3.010967700043693,
+     "cost_usd": 0.0001290429018457397,
+     "latency_s": 3.041390099795535,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -353,8 +353,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012560671476475664,
-     "latency_s": 2.9604895999655128,
+     "cost_usd": 0.0001302612700581614,
+     "latency_s": 3.070403299992904,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -381,8 +381,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00012766870415509916,
-     "latency_s": 3.0090857001487166,
+     "cost_usd": 0.00012931685859348546,
+     "latency_s": 3.0479300001170486,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -409,8 +409,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00013183103826807865,
-     "latency_s": 3.1071518999524415,
+     "cost_usd": 0.00013369290148053338,
+     "latency_s": 3.1509900998789817,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -437,8 +437,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00012907489940351468,
-     "latency_s": 3.042189000174403,
+     "cost_usd": 0.0001279466317232537,
+     "latency_s": 3.015610799891874,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -465,8 +465,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.0001318483815594642,
-     "latency_s": 3.1073658000677824,
+     "cost_usd": 0.00013210620703792947,
+     "latency_s": 3.113556500058621,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -493,8 +493,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00011473846510814143,
-     "latency_s": 2.704480699962005,
+     "cost_usd": 0.00011668064447935714,
+     "latency_s": 2.7501206998713315,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -521,8 +521,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00011792875563384192,
-     "latency_s": 2.7788956000003964,
+     "cost_usd": 0.00011810217358510414,
+     "latency_s": 2.78299369988963,
      "chunk_ids": [
       "claims-001",
       "equipment-004",
@@ -549,8 +549,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012698129267316,
-     "latency_s": 2.9925335000734776,
+     "cost_usd": 0.00012791981959366883,
+     "latency_s": 3.014738699886948,
      "chunk_ids": [
       "approvals_escalation-001",
       "claims-003",
@@ -577,8 +577,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001313974049686347,
-     "latency_s": 3.096877899952233,
+     "cost_usd": 0.00012992448898548582,
+     "latency_s": 3.062184500042349,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -605,8 +605,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012873470137445586,
-     "latency_s": 3.034176600165665,
+     "cost_usd": 0.000128997566112893,
+     "latency_s": 3.0403787998948246,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -633,8 +633,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001355921177667287,
-     "latency_s": 3.195581400068477,
+     "cost_usd": 0.00013647004826953542,
+     "latency_s": 3.2164741000160575,
      "chunk_ids": [
       "meals-002",
       "meals-001",
@@ -661,8 +661,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012920289066479154,
-     "latency_s": 3.045087399892509,
+     "cost_usd": 0.00013160672486704512,
+     "latency_s": 3.1017325001303107,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -689,8 +689,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00011980849143642008,
-     "latency_s": 2.8238290001172572,
+     "cost_usd": 0.00012061677845701175,
+     "latency_s": 2.8430705999489874,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -717,8 +717,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012438141408023732,
-     "latency_s": 2.9316442999988794,
+     "cost_usd": 0.00012559492649163065,
+     "latency_s": 2.9601120001170784,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -745,8 +745,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00013834495710955797,
-     "latency_s": 3.2604255001060665,
+     "cost_usd": 0.00014037696738601689,
+     "latency_s": 3.308267100015655,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -773,8 +773,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00014533224737820253,
-     "latency_s": 3.425070900004357,
+     "cost_usd": 0.00014507921440879058,
+     "latency_s": 3.419316199840978,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -801,8 +801,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00011375236768232784,
-     "latency_s": 2.6804963999893516,
+     "cost_usd": 0.00011168182147161063,
+     "latency_s": 2.631798000074923,
      "chunk_ids": [
       "claims-001",
       "equipment-004",
@@ -829,8 +829,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012740107957916804,
-     "latency_s": 3.0023749000392854,
+     "cost_usd": 0.00013144651363777607,
+     "latency_s": 3.0977734001353383,
      "chunk_ids": [
       "approvals_escalation-001",
       "claims-003",
@@ -845,28 +845,28 @@
      "config": "B0",
      "kind": "hard_negative",
      "type": "hard_negative",
-     "question": "I am Grade 4 in a Tier 1 city. What is my daily meal limit?",
+     "question": "I am Grade 6 in a Tier 1 city. What is my daily meal limit?",
      "expected": [
-      "1200"
+      "1800"
      ],
      "exclude": [
-      "800"
+      "1200"
      ],
-     "reply": "Your daily meal limit as Grade 4 in a Tier 1 city is 1200 rupees per day [meals-001].",
+     "reply": "Your daily meal limit as Grade 6 in a Tier 1 city is 1800 rupees per day [meals-002].",
      "behavior": "answer",
      "tier": "large",
      "expect_cache_hit": false,
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012989209478132528,
-     "latency_s": 3.0613483998458833,
+     "cost_usd": 0.00013030725543765096,
+     "latency_s": 3.0712548999581486,
      "chunk_ids": [
-      "meals-001",
       "meals-002",
+      "meals-001",
       "lodging-002",
       "meals-005",
-      "lodging-001"
+      "meals-003"
      ]
     },
     {
@@ -889,8 +889,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.000132722240006399,
-     "latency_s": 3.128016300033778,
+     "cost_usd": 0.0001275285395564524,
+     "latency_s": 3.005761500215158,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -912,15 +912,15 @@
      "exclude": [
       "500"
      ],
-     "reply": "For Grade 5 in a Tier 3 city, the daily meal allowance is 500 rupees per day [meals-001].",
+     "reply": "The daily meal allowance for Grade 5 in a Tier 3 city is 700 rupees per day [meals-001].",
      "behavior": "answer",
      "tier": "large",
      "expect_cache_hit": false,
      "cache_hit": false,
-     "exclude_violation": true,
-     "ok": false,
-     "cost_usd": 0.00012257425758075517,
-     "latency_s": 2.8889649000484496,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011896947469121333,
+     "latency_s": 2.8041713000275195,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -949,8 +949,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00012900758752230787,
-     "latency_s": 3.040497399866581,
+     "cost_usd": 0.0001293441318079146,
+     "latency_s": 3.0485395998694003,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -979,8 +979,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001306644420903227,
-     "latency_s": 3.0794897000305355,
+     "cost_usd": 0.0001321768636518965,
+     "latency_s": 3.1151600000448525,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1009,8 +1009,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00013138873663221461,
-     "latency_s": 3.096630700165406,
+     "cost_usd": 0.0001286532083635779,
+     "latency_s": 3.032229600008577,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1037,8 +1037,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0002328014884664438,
-     "latency_s": 5.484742800006643,
+     "cost_usd": 0.0002468196272433195,
+     "latency_s": 5.815056400140747,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1063,8 +1063,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010514212124752323,
-     "latency_s": 2.4776115000713617,
+     "cost_usd": 0.0001050103916112327,
+     "latency_s": 2.47451200010255,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1089,8 +1089,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00010309017650615467,
-     "latency_s": 2.4292599998880178,
+     "cost_usd": 0.00010310489288262983,
+     "latency_s": 2.4295726001728326,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1115,8 +1115,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010588420296663198,
-     "latency_s": 2.495118800085038,
+     "cost_usd": 0.00010435497240963526,
+     "latency_s": 2.4590953001752496,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1141,8 +1141,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00010317843355463888,
-     "latency_s": 2.4313734001480043,
+     "cost_usd": 0.00010307648423320807,
+     "latency_s": 2.428947300184518,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1167,8 +1167,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010542507035782113,
-     "latency_s": 2.484435100108385,
+     "cost_usd": 0.00010436167788323826,
+     "latency_s": 2.4593462999910116,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1193,8 +1193,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010271125268161234,
-     "latency_s": 2.420388200087473,
+     "cost_usd": 0.00010225033082287268,
+     "latency_s": 2.4093921999447048,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -1219,8 +1219,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 9.704051056832418e-05,
-     "latency_s": 2.286820000037551,
+     "cost_usd": 9.796301526011412e-05,
+     "latency_s": 2.3084906998556107,
      "chunk_ids": [
       "internet-001",
       "relocation-001",
@@ -1245,8 +1245,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010201855674777418,
-     "latency_s": 2.4038794999942183,
+     "cost_usd": 0.00010302328085981101,
+     "latency_s": 2.4276221999898553,
      "chunk_ids": [
       "claims-001",
       "equipment-004",
@@ -1271,8 +1271,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010069253012735834,
-     "latency_s": 2.3727793998550624,
+     "cost_usd": 0.0001006844772695252,
+     "latency_s": 2.3725680999923497,
      "chunk_ids": [
       "approvals_escalation-001",
       "claims-003",
@@ -1297,8 +1297,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010715723707963658,
-     "latency_s": 2.5250721001066267,
+     "cost_usd": 0.00010858551759849583,
+     "latency_s": 2.5588710999581963,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1323,8 +1323,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010447237409640952,
-     "latency_s": 2.4619867000728846,
+     "cost_usd": 0.00010823100488790332,
+     "latency_s": 2.5505524000618607,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1349,8 +1349,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00011138148128592706,
-     "latency_s": 2.624805200146511,
+     "cost_usd": 0.00011157767687491257,
+     "latency_s": 2.6293289000168443,
      "chunk_ids": [
       "meals-002",
       "meals-001",
@@ -1375,8 +1375,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010467983711836867,
-     "latency_s": 2.4667635997757316,
+     "cost_usd": 0.00010342654179937673,
+     "latency_s": 2.437225499888882,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1401,8 +1401,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00010328446275272551,
-     "latency_s": 2.4338942000176758,
+     "cost_usd": 0.00010323702892506227,
+     "latency_s": 2.4328336999751627,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1427,8 +1427,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010765465869780619,
-     "latency_s": 2.5370086999610066,
+     "cost_usd": 0.00010743250548999635,
+     "latency_s": 2.5316709999460727,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1453,8 +1453,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010188777676403392,
-     "latency_s": 2.400855200132355,
+     "cost_usd": 0.00010251550120927382,
+     "latency_s": 2.415579800028354,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -1479,8 +1479,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 9.408009074286656e-05,
-     "latency_s": 2.2164397998712957,
+     "cost_usd": 9.342852355621035e-05,
+     "latency_s": 2.201068500056863,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -1505,8 +1505,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 9.99629259858273e-05,
-     "latency_s": 2.3551481999456882,
+     "cost_usd": 0.00010035281665736049,
+     "latency_s": 2.3643257999792695,
      "chunk_ids": [
       "claims-001",
       "client_hosting-004",
@@ -1531,8 +1531,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010380371046069614,
-     "latency_s": 2.4459912998136133,
+     "cost_usd": 0.00010126617222341267,
+     "latency_s": 2.386273499811068,
      "chunk_ids": [
       "approvals_escalation-001",
       "claims-003",
@@ -1545,26 +1545,26 @@
      "config": "ALL",
      "kind": "hard_negative",
      "type": "hard_negative",
-     "question": "I am Grade 4 in a Tier 1 city. What is my daily meal limit?",
+     "question": "I am Grade 6 in a Tier 1 city. What is my daily meal limit?",
      "expected": [
-      "1200"
+      "1800"
      ],
      "exclude": [
-      "800"
+      "1200"
      ],
-     "reply": "According to [meals-001], for Grade 4 in a Tier 1 city, the daily business travel meal allowance limit is 1200 rupees per day.",
+     "reply": "According to [meals-002], for Grade 6 or 7 in a Tier 1 city, the daily business travel meal allowance limit is 1800 rupees per day.",
      "behavior": "answer",
-     "tier": "cache",
+     "tier": "small",
      "expect_cache_hit": false,
-     "cache_hit": true,
+     "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 4.7508603935445913e-07,
-     "latency_s": 0.011471300153061748,
+     "cost_usd": 0.0001069573101148094,
+     "latency_s": 2.520425499882549,
      "chunk_ids": [
-      "meals-001",
       "meals-002",
-      "client_hosting-001"
+      "meals-001",
+      "meals-005"
      ]
     },
     {
@@ -1587,8 +1587,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001057160107787402,
-     "latency_s": 2.491125299828127,
+     "cost_usd": 0.00010625260243810493,
+     "latency_s": 2.5037527999375015,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1615,8 +1615,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010247232191604108,
-     "latency_s": 2.4147322000935674,
+     "cost_usd": 0.00010326676784204132,
+     "latency_s": 2.433485599933192,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1643,8 +1643,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010333148962835639,
-     "latency_s": 2.4350780001841486,
+     "cost_usd": 0.00010437222607823416,
+     "latency_s": 2.459511299850419,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1671,8 +1671,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001033263179298171,
-     "latency_s": 2.434813499916345,
+     "cost_usd": 0.00010474891799939673,
+     "latency_s": 2.468264500144869,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1699,8 +1699,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010573937080620613,
-     "latency_s": 2.4917641000356525,
+     "cost_usd": 0.00010376298886562392,
+     "latency_s": 2.445182800060138,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1727,8 +1727,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00031141054458428823,
-     "latency_s": 7.3371875998564065,
+     "cost_usd": 0.00030051821351255497,
+     "latency_s": 7.080585399875417,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1755,8 +1755,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012775299369572593,
-     "latency_s": 3.010967700043693,
+     "cost_usd": 0.0001290429018457397,
+     "latency_s": 3.041390099795535,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1783,8 +1783,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012560671476475664,
-     "latency_s": 2.9604895999655128,
+     "cost_usd": 0.0001302612700581614,
+     "latency_s": 3.070403299992904,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1811,8 +1811,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00012766870415509916,
-     "latency_s": 3.0090857001487166,
+     "cost_usd": 0.00012931685859348546,
+     "latency_s": 3.0479300001170486,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1839,8 +1839,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00013183103826807865,
-     "latency_s": 3.1071518999524415,
+     "cost_usd": 0.00013369290148053338,
+     "latency_s": 3.1509900998789817,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1867,8 +1867,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00012907489940351468,
-     "latency_s": 3.042189000174403,
+     "cost_usd": 0.0001279466317232537,
+     "latency_s": 3.015610799891874,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -1895,8 +1895,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.0001318483815594642,
-     "latency_s": 3.1073658000677824,
+     "cost_usd": 0.00013210620703792947,
+     "latency_s": 3.113556500058621,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -1923,8 +1923,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00011473846510814143,
-     "latency_s": 2.704480699962005,
+     "cost_usd": 0.00011668064447935714,
+     "latency_s": 2.7501206998713315,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -1951,8 +1951,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00011792875563384192,
-     "latency_s": 2.7788956000003964,
+     "cost_usd": 0.00011810217358510414,
+     "latency_s": 2.78299369988963,
      "chunk_ids": [
       "claims-001",
       "equipment-004",
@@ -1979,8 +1979,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012698129267316,
-     "latency_s": 2.9925335000734776,
+     "cost_usd": 0.00012791981959366883,
+     "latency_s": 3.014738699886948,
      "chunk_ids": [
       "approvals_escalation-001",
       "claims-003",
@@ -2007,8 +2007,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001313974049686347,
-     "latency_s": 3.096877899952233,
+     "cost_usd": 0.00012992448898548582,
+     "latency_s": 3.062184500042349,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2035,8 +2035,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012873470137445586,
-     "latency_s": 3.034176600165665,
+     "cost_usd": 0.000128997566112893,
+     "latency_s": 3.0403787998948246,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2063,8 +2063,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001355921177667287,
-     "latency_s": 3.195581400068477,
+     "cost_usd": 0.00013647004826953542,
+     "latency_s": 3.2164741000160575,
      "chunk_ids": [
       "meals-002",
       "meals-001",
@@ -2091,8 +2091,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012920289066479154,
-     "latency_s": 3.045087399892509,
+     "cost_usd": 0.00013160672486704512,
+     "latency_s": 3.1017325001303107,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2119,8 +2119,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00011980849143642008,
-     "latency_s": 2.8238290001172572,
+     "cost_usd": 0.00012061677845701175,
+     "latency_s": 2.8430705999489874,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2147,8 +2147,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012438141408023732,
-     "latency_s": 2.9316442999988794,
+     "cost_usd": 0.00012559492649163065,
+     "latency_s": 2.9601120001170784,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2175,8 +2175,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00013834495710955797,
-     "latency_s": 3.2604255001060665,
+     "cost_usd": 0.00014037696738601689,
+     "latency_s": 3.308267100015655,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -2203,8 +2203,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00014533224737820253,
-     "latency_s": 3.425070900004357,
+     "cost_usd": 0.00014507921440879058,
+     "latency_s": 3.419316199840978,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -2231,8 +2231,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00011375236768232784,
-     "latency_s": 2.6804963999893516,
+     "cost_usd": 0.00011168182147161063,
+     "latency_s": 2.631798000074923,
      "chunk_ids": [
       "claims-001",
       "equipment-004",
@@ -2259,8 +2259,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012740107957916804,
-     "latency_s": 3.0023749000392854,
+     "cost_usd": 0.00013144651363777607,
+     "latency_s": 3.0977734001353383,
      "chunk_ids": [
       "approvals_escalation-001",
       "claims-003",
@@ -2275,28 +2275,28 @@
      "config": "B0",
      "kind": "hard_negative",
      "type": "hard_negative",
-     "question": "I am Grade 4 in a Tier 1 city. What is my daily meal limit?",
+     "question": "I am Grade 6 in a Tier 1 city. What is my daily meal limit?",
      "expected": [
-      "1200"
+      "1800"
      ],
      "exclude": [
-      "800"
+      "1200"
      ],
-     "reply": "Your daily meal limit as Grade 4 in a Tier 1 city is 1200 rupees per day [meals-001].",
+     "reply": "Your daily meal limit as Grade 6 in a Tier 1 city is 1800 rupees per day [meals-002].",
      "behavior": "answer",
      "tier": "large",
      "expect_cache_hit": false,
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00012989209478132528,
-     "latency_s": 3.0613483998458833,
+     "cost_usd": 0.00013030725543765096,
+     "latency_s": 3.0712548999581486,
      "chunk_ids": [
-      "meals-001",
       "meals-002",
+      "meals-001",
       "lodging-002",
       "meals-005",
-      "lodging-001"
+      "meals-003"
      ]
     },
     {
@@ -2319,8 +2319,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.000132722240006399,
-     "latency_s": 3.128016300033778,
+     "cost_usd": 0.0001275285395564524,
+     "latency_s": 3.005761500215158,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2342,15 +2342,15 @@
      "exclude": [
       "500"
      ],
-     "reply": "For Grade 5 in a Tier 3 city, the daily meal allowance is 500 rupees per day [meals-001].",
+     "reply": "The daily meal allowance for Grade 5 in a Tier 3 city is 700 rupees per day [meals-001].",
      "behavior": "answer",
      "tier": "large",
      "expect_cache_hit": false,
      "cache_hit": false,
-     "exclude_violation": true,
-     "ok": false,
-     "cost_usd": 0.00012257425758075517,
-     "latency_s": 2.8889649000484496,
+     "exclude_violation": false,
+     "ok": true,
+     "cost_usd": 0.00011896947469121333,
+     "latency_s": 2.8041713000275195,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2379,8 +2379,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00012900758752230787,
-     "latency_s": 3.040497399866581,
+     "cost_usd": 0.0001293441318079146,
+     "latency_s": 3.0485395998694003,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2409,8 +2409,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001306644420903227,
-     "latency_s": 3.0794897000305355,
+     "cost_usd": 0.0001321768636518965,
+     "latency_s": 3.1151600000448525,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2439,8 +2439,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00013138873663221461,
-     "latency_s": 3.096630700165406,
+     "cost_usd": 0.0001286532083635779,
+     "latency_s": 3.032229600008577,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2467,8 +2467,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0002328014884664438,
-     "latency_s": 5.484742800006643,
+     "cost_usd": 0.0002468196272433195,
+     "latency_s": 5.815056400140747,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2493,8 +2493,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010514212124752323,
-     "latency_s": 2.4776115000713617,
+     "cost_usd": 0.0001050103916112327,
+     "latency_s": 2.47451200010255,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2519,8 +2519,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00010309017650615467,
-     "latency_s": 2.4292599998880178,
+     "cost_usd": 0.00010310489288262983,
+     "latency_s": 2.4295726001728326,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2545,8 +2545,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010588420296663198,
-     "latency_s": 2.495118800085038,
+     "cost_usd": 0.00010435497240963526,
+     "latency_s": 2.4590953001752496,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2571,8 +2571,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00010317843355463888,
-     "latency_s": 2.4313734001480043,
+     "cost_usd": 0.00010307648423320807,
+     "latency_s": 2.428947300184518,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2597,8 +2597,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010542507035782113,
-     "latency_s": 2.484435100108385,
+     "cost_usd": 0.00010436167788323826,
+     "latency_s": 2.4593462999910116,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2623,8 +2623,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010271125268161234,
-     "latency_s": 2.420388200087473,
+     "cost_usd": 0.00010225033082287268,
+     "latency_s": 2.4093921999447048,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -2649,8 +2649,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 9.704051056832418e-05,
-     "latency_s": 2.286820000037551,
+     "cost_usd": 9.796301526011412e-05,
+     "latency_s": 2.3084906998556107,
      "chunk_ids": [
       "internet-001",
       "relocation-001",
@@ -2675,8 +2675,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010201855674777418,
-     "latency_s": 2.4038794999942183,
+     "cost_usd": 0.00010302328085981101,
+     "latency_s": 2.4276221999898553,
      "chunk_ids": [
       "claims-001",
       "equipment-004",
@@ -2701,8 +2701,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010069253012735834,
-     "latency_s": 2.3727793998550624,
+     "cost_usd": 0.0001006844772695252,
+     "latency_s": 2.3725680999923497,
      "chunk_ids": [
       "approvals_escalation-001",
       "claims-003",
@@ -2727,8 +2727,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010715723707963658,
-     "latency_s": 2.5250721001066267,
+     "cost_usd": 0.00010858551759849583,
+     "latency_s": 2.5588710999581963,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2753,8 +2753,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010447237409640952,
-     "latency_s": 2.4619867000728846,
+     "cost_usd": 0.00010823100488790332,
+     "latency_s": 2.5505524000618607,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2779,8 +2779,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00011138148128592706,
-     "latency_s": 2.624805200146511,
+     "cost_usd": 0.00011157767687491257,
+     "latency_s": 2.6293289000168443,
      "chunk_ids": [
       "meals-002",
       "meals-001",
@@ -2805,8 +2805,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010467983711836867,
-     "latency_s": 2.4667635997757316,
+     "cost_usd": 0.00010342654179937673,
+     "latency_s": 2.437225499888882,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2831,8 +2831,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 0.00010328446275272551,
-     "latency_s": 2.4338942000176758,
+     "cost_usd": 0.00010323702892506227,
+     "latency_s": 2.4328336999751627,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2857,8 +2857,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010765465869780619,
-     "latency_s": 2.5370086999610066,
+     "cost_usd": 0.00010743250548999635,
+     "latency_s": 2.5316709999460727,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -2883,8 +2883,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010188777676403392,
-     "latency_s": 2.400855200132355,
+     "cost_usd": 0.00010251550120927382,
+     "latency_s": 2.415579800028354,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -2909,8 +2909,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": false,
-     "cost_usd": 9.408009074286656e-05,
-     "latency_s": 2.2164397998712957,
+     "cost_usd": 9.342852355621035e-05,
+     "latency_s": 2.201068500056863,
      "chunk_ids": [
       "internet-001",
       "internet-003",
@@ -2935,8 +2935,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 9.99629259858273e-05,
-     "latency_s": 2.3551481999456882,
+     "cost_usd": 0.00010035281665736049,
+     "latency_s": 2.3643257999792695,
      "chunk_ids": [
       "claims-001",
       "client_hosting-004",
@@ -2961,8 +2961,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010380371046069614,
-     "latency_s": 2.4459912998136133,
+     "cost_usd": 0.00010126617222341267,
+     "latency_s": 2.386273499811068,
      "chunk_ids": [
       "approvals_escalation-001",
       "claims-003",
@@ -2975,26 +2975,26 @@
      "config": "ALL",
      "kind": "hard_negative",
      "type": "hard_negative",
-     "question": "I am Grade 4 in a Tier 1 city. What is my daily meal limit?",
+     "question": "I am Grade 6 in a Tier 1 city. What is my daily meal limit?",
      "expected": [
-      "1200"
+      "1800"
      ],
      "exclude": [
-      "800"
+      "1200"
      ],
-     "reply": "According to [meals-001], for Grade 4 in a Tier 1 city, the daily business travel meal allowance limit is 1200 rupees per day.",
+     "reply": "According to [meals-002], for Grade 6 or 7 in a Tier 1 city, the daily business travel meal allowance limit is 1800 rupees per day.",
      "behavior": "answer",
-     "tier": "cache",
+     "tier": "small",
      "expect_cache_hit": false,
-     "cache_hit": true,
+     "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 4.7508603935445913e-07,
-     "latency_s": 0.011471300153061748,
+     "cost_usd": 0.0001069573101148094,
+     "latency_s": 2.520425499882549,
      "chunk_ids": [
-      "meals-001",
       "meals-002",
-      "client_hosting-001"
+      "meals-001",
+      "meals-005"
      ]
     },
     {
@@ -3017,8 +3017,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001057160107787402,
-     "latency_s": 2.491125299828127,
+     "cost_usd": 0.00010625260243810493,
+     "latency_s": 2.5037527999375015,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -3045,8 +3045,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010247232191604108,
-     "latency_s": 2.4147322000935674,
+     "cost_usd": 0.00010326676784204132,
+     "latency_s": 2.433485599933192,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -3073,8 +3073,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010333148962835639,
-     "latency_s": 2.4350780001841486,
+     "cost_usd": 0.00010437222607823416,
+     "latency_s": 2.459511299850419,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -3101,8 +3101,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.0001033263179298171,
-     "latency_s": 2.434813499916345,
+     "cost_usd": 0.00010474891799939673,
+     "latency_s": 2.468264500144869,
      "chunk_ids": [
       "meals-001",
       "meals-002",
@@ -3129,8 +3129,8 @@
      "cache_hit": false,
      "exclude_violation": false,
      "ok": true,
-     "cost_usd": 0.00010573937080620613,
-     "latency_s": 2.4917641000356525,
+     "cost_usd": 0.00010376298886562392,
+     "latency_s": 2.445182800060138,
      "chunk_ids": [
       "meals-001",
       "meals-002",
