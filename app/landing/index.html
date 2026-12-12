@@ -5,66 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ScopeWise | Know what every HR conversation costs</title>
 <style>
-:root{--bg:#0b0b0f;--surface:#15151c;--line:#26262f;--text:#f3f3f5;--muted:#9a9aa6;--red:#e53935;--amber:#f59e0b;--purple:#8b5cf6;--green:#22c55e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
-.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;pointer-events:none}
-.g1{width:520px;height:520px;background:#b7791f;top:-160px;right:-120px}.g2{width:420px;height:420px;background:#6b21a8;bottom:-120px;left:-120px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;position:sticky;top:0;background:rgba(11,11,15,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-.logo{font-weight:800;letter-spacing:.02em}.logo b{color:var(--red)}
-nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:.92rem}nav a:hover{color:var(--text)}
-section{padding:84px 6vw;max-width:1200px;margin:0 auto}
-h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
-h1 em{font-style:normal;color:var(--red)}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px;letter-spacing:-.01em}
-.lead{color:var(--muted);font-size:1.1rem;max-width:640px}.eyebrow{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;margin-bottom:12px}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding-top:64px}
-.btn{display:inline-block;margin:20px 12px 0 0;padding:12px 22px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-.phone{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:420px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.bar{display:flex;gap:6px;margin-bottom:12px}.bar i{width:10px;height:10px;border-radius:50%;background:#333}
-.msg{max-width:88%;padding:10px 14px;border-radius:14px;margin:8px 0;font-size:.93rem;opacity:0;transform:translateY(8px);animation:in .4s forwards}
-.msg.u{background:#23232d;margin-left:auto}.msg.a{background:#1d1a24;border:1px solid var(--line)}
-.tags{margin-top:6px}.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.72rem;border:1px solid #333;margin:3px 6px 0 0}
-.chip.green{border-color:var(--green);color:#86efac}.chip.amber{border-color:var(--amber);color:#fcd34d}.chip.red{border-color:var(--red);color:#ff8a80}
-@keyframes in{to{opacity:1;transform:none}}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:28px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.93rem}
-.num{color:var(--red);font-weight:800;font-size:.8rem;letter-spacing:.1em}
-.stages{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.stages span{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.9rem}
-.stages .seen{border-color:var(--red);color:#ff8a80}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px}.flow div{padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.88rem}
-.flow .llm{border-color:var(--red)}.flow .free{border-color:var(--green)}.flow b{color:var(--muted)}
-.kpis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:26px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}.kpi .v{font-size:1.9rem;font-weight:800}.kpi .l{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.kpi .s{color:var(--muted);font-size:.82rem}
-.note{color:var(--muted);font-size:.85rem;margin-top:16px}
-.illus{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;border:1px solid var(--amber);color:#fcd34d;font-size:.72rem;letter-spacing:.06em}
-.reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.on{opacity:1;transform:none}
-footer{padding:50px 6vw;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
-@media(max-width:860px){.hero{grid-template-columns:1fr}nav a{display:none}}
-@media(prefers-reduced-motion:reduce){.msg{animation:none;opacity:1;transform:none}.reveal{opacity:1;transform:none;transition:none}}
-
-/* Round 2 styles */
-
-:root {
+:root{
  --bg:#0b0b0f;--surface:#15151c;--line:#26262f;
  --text:#f3f3f5;--muted:#9a9aa6;--red:#e53935;
  --amber:#f59e0b;--purple:#8b5cf6;--green:#22c55e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body {
+body{
  margin:0;background:var(--bg);color:var(--text);
  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
  line-height:1.55;overflow-x:hidden
 }
-.glow {
+.glow{
  position:fixed;border-radius:50%;filter:blur(90px);
  opacity:.35;z-index:-1;pointer-events:none
 }
 .g1{width:520px;height:520px;background:#b7791f;top:-160px;right:-120px}
 .g2{width:420px;height:420px;background:#6b21a8;bottom:-120px;left:-120px}
-nav {
+nav{
  display:flex;justify-content:space-between;align-items:center;
  padding:18px 6vw;position:sticky;top:0;
  background:rgba(11,11,15,.9);backdrop-filter:blur(8px);
@@ -72,39 +31,39 @@ nav {
 }
 .logo{font-weight:800;letter-spacing:.02em}
 .logo b{color:var(--red)}
-nav a {
+nav a{
  color:var(--muted);text-decoration:none;
  margin-left:18px;font-size:.88rem
 }
 nav a:hover{color:var(--text)}
 section{padding:76px 6vw;max-width:1200px;margin:0 auto}
-h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
 h1 em{font-style:normal;color:var(--red)}
-h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px;letter-spacing:-.01em}
 h3{margin:0 0 8px}
 .lead{color:var(--muted);font-size:1.08rem;max-width:720px}
-.eyebrow {
+.eyebrow{
  color:var(--muted);letter-spacing:.14em;
  text-transform:uppercase;font-size:.75rem;margin-bottom:12px
 }
-.hero {
+.hero{
  display:grid;grid-template-columns:1.05fr 1fr;
  gap:44px;align-items:center;padding-top:64px
 }
-.btn {
+.btn{
  display:inline-block;margin:20px 12px 0 0;padding:12px 22px;
  border-radius:10px;background:var(--red);color:#fff;
  text-decoration:none;font-weight:600;border:0;cursor:pointer
 }
-.btn.ghost{background:transparent;border:1px solid var(--line)}
-.phone {
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.phone{
  background:var(--surface);border:1px solid var(--line);
  border-radius:18px;padding:16px;min-height:420px;
  box-shadow:0 30px 80px rgba(0,0,0,.5)
 }
 .bar{display:flex;gap:6px;margin-bottom:12px}
 .bar i{width:10px;height:10px;border-radius:50%;background:#333}
-.msg {
+.msg{
  max-width:88%;padding:10px 14px;border-radius:14px;
  margin:8px 0;font-size:.93rem;opacity:0;
  transform:translateY(8px);animation:in .4s forwards
@@ -112,7 +71,7 @@ h3{margin:0 0 8px}
 .msg.u{background:#23232d;margin-left:auto}
 .msg.a{background:#1d1a24;border:1px solid var(--line)}
 .tags{margin-top:6px}
-.chip {
+.chip{
  display:inline-block;padding:1px 9px;border-radius:999px;
  font-size:.72rem;border:1px solid #333;margin:3px 6px 0 0
 }
@@ -120,46 +79,48 @@ h3{margin:0 0 8px}
 .chip.amber{border-color:var(--amber);color:#fcd34d}
 .chip.red{border-color:var(--red);color:#ff8a80}
 @keyframes in{to{opacity:1;transform:none}}
-.grid {
+.grid{
  display:grid;gap:16px;
  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
  margin-top:26px
 }
-.card,.kpi {
+.card,.kpi{
  background:var(--surface);border:1px solid var(--line);
  border-radius:14px;padding:20px
 }
+.card h3{margin:0 0 6px;font-size:1.05rem}
 .card p{margin:0;color:var(--muted);font-size:.93rem}
-.num{color:var(--red);font-weight:800;font-size:.8rem}
+.num{color:var(--red);font-weight:800;font-size:.8rem;letter-spacing:.1em}
 .stages{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.stages span {
+.stages span{
  padding:8px 14px;border-radius:10px;border:1px solid var(--line);
  background:var(--surface);font-size:.9rem
 }
 .stages .seen{border-color:var(--red);color:#ff8a80}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px}
-.flow div {
+.flow div{
  padding:10px 14px;border-radius:10px;background:var(--surface);
  border:1px solid var(--line);font-size:.88rem
 }
 .flow .llm{border-color:var(--red)}
 .flow .free{border-color:var(--green)}
 .flow b{color:var(--muted)}
-.kpis {
+.kpis{
  display:grid;gap:16px;
  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
  margin-top:26px
 }
 .kpi .v{font-size:1.65rem;font-weight:800;overflow-wrap:anywhere}
-.kpi .l {
+.kpi .l{
  color:var(--muted);font-size:.78rem;
  letter-spacing:.08em;text-transform:uppercase
 }
 .kpi .s{color:var(--muted);font-size:.82rem;margin-top:5px}
 .note{color:var(--muted);font-size:.85rem;margin-top:16px}
+.illus{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;border:1px solid var(--amber);color:#fcd34d;font-size:.72rem;letter-spacing:.06em}
 .reveal{opacity:0;transform:translateY(18px);transition:.6s}
 .reveal.on{opacity:1;transform:none}
-.panel {
+.panel{
  background:var(--surface);border:1px solid var(--line);
  border-radius:14px;padding:22px;margin-top:24px
 }
@@ -169,42 +130,41 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
 td{overflow-wrap:anywhere}
-input[type=number] {
+input[type=number]{
  width:100%;background:#0b0b0f;color:var(--text);
  border:1px solid var(--line);padding:12px;border-radius:8px;
  font:inherit;margin-top:6px
 }
-.calc-grid {
+.calc-grid{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
  gap:18px;margin-top:18px
 }
-.calc-result {
+.calc-result{
  padding:16px;border:1px solid var(--line);
  border-radius:12px;background:#101016
 }
 .calc-result strong{font-size:1.45rem;display:block}
 .status{color:var(--green)}
 .warning{color:var(--amber)}
-footer {
+footer{
  padding:42px 6vw;border-top:1px solid var(--line);
  color:var(--muted);text-align:center;font-size:.9rem
 }
 .footer-art{margin:12px auto;max-width:260px}
-#demo-illustration-badge {
+#demo-illustration-badge{
  display:inline-block;border:1px solid var(--green);
  color:#86efac;border-radius:99px;padding:5px 12px;font-size:.78rem
 }
 #demo-illustration-note{color:var(--muted);font-size:.82rem}
-@media(max-width:860px) {
+@media(max-width:860px){
  .hero{grid-template-columns:1fr}
  nav a{display:none}
  section{padding:58px 6vw}
 }
-@media(prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion:reduce){
  .msg{animation:none;opacity:1;transform:none}
  .reveal{opacity:1;transform:none;transition:none}
 }
-
 </style>
 </head>
 <body>
@@ -386,6 +346,10 @@ footer {
 
 "use strict";
 
+// ---------- Shared evaluation state ----------
+let benchmarkData = null;
+let handoffData = [];
+
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
 const num = (v, fallback=0) => {
@@ -394,7 +358,7 @@ const num = (v, fallback=0) => {
 };
 const first = v => Array.isArray(v) ? num(v[0]) : num(v);
 const money = v => v==null || !Number.isFinite(Number(v))
- ? "n/a" : "$"+Number(v).toFixed(6);
+ ? "n/a" : (Number(v) < 0 ? "-$"+Math.abs(Number(v)).toFixed(6) : "$"+Number(v).toFixed(6));
 const pct = v => v==null || !Number.isFinite(Number(v))
  ? "n/a" : (Number(v)*100).toFixed(1)+"%";
 const fixed = (v,d=3) => v==null || !Number.isFinite(Number(v))
@@ -513,8 +477,8 @@ function renderRepeat(v) {
   ["Paraphrase hit rate",pct(B.paraphrase_hit_rate),pct(A.paraphrase_hit_rate)],
   ["Wrong hit rate",pct(B.wrong_hit_rate),pct(A.wrong_hit_rate)],
   ["Exclude violations",B.exclude_violations,A.exclude_violations],
-  ["Average hit cost",money(B.avg_hit_cost),money(A.avg_hit_cost)],
-  ["Average miss cost",money(B.avg_miss_cost),money(A.avg_miss_cost)]
+  ["Average hit cost",money(B.avg_hit_cost_usd ?? B.avg_hit_cost),money(A.avg_hit_cost_usd ?? A.avg_hit_cost)],
+  ["Average miss cost",money(B.avg_miss_cost_usd ?? B.avg_miss_cost),money(A.avg_miss_cost_usd ?? A.avg_miss_cost)]
  ];
  $("repeat-table").innerHTML=metrics.map(x=>row(x[0],x[1],x[2])).join("");
 }
@@ -579,25 +543,17 @@ function updateCalculator() {
  const handoffCost = Math.max(0, num($("handoff").value, 0));
 
  const v = benchmarkData?.v2 || {};
- const configs = benchmarkData?.configs || {};
- const n = first(v.summary_heldout?.configs?.ALL?.n_conv) || 15;
+ const r2Configs = v.summary_heldout?.configs;
+ const configs = r2Configs?.B0 && r2Configs?.ALL ? r2Configs : (benchmarkData?.configs || {});
+ const n = Math.max(1, first(configs.ALL?.n_conv ?? configs.B0?.n_conv) || 15);
 
  const baselineCost = first(configs.B0?.cost_per_conv);
  const optimizedCost = first(configs.ALL?.cost_per_conv);
- const rows = v.handoff_sensitivity?.rows || [];
+ const rows = handoffData.length ? handoffData : (v.handoff_sensitivity?.rows || []);
+ const firstRow = rows[0] || {};
 
  function measuredHandoffs(configName) {
-  const entry = rows.find(r =>
-   Object.values(r).some(value =>
-    String(value).toUpperCase() === configName
-   )
-  );
-  if (!entry) return 0;
-
-  const key = Object.keys(entry).find(k =>
-   /handoff/i.test(k) && !/usd|cost|rate/i.test(k)
-  );
-  return key ? num(entry[key], 0) : 0;
+  return num(firstRow[configName]?.handoffs, 0);
  }
 
  const baselineRate = measuredHandoffs("B0") / n;
@@ -615,9 +571,10 @@ function updateCalculator() {
  $("calc-optimized").textContent = money(optimized);
  $("calc-saving").textContent = money(saving);
  $("calc-note").textContent =
-  "Illustrative monthly estimate using measured held-out base costs " +
-  "and handoffs per conversation. The handoff cost is an adjustable " +
-  "assumption; actual costs depend on traffic and real handoff frequency.";
+  "Illustrative monthly estimate using Round 2 measured held-out base costs " +
+  "(" + n + " conversations) and handoffs per conversation (B0: " +
+  fixed(measuredHandoffs("B0"), 1) + ", ALL: " + fixed(measuredHandoffs("ALL"), 1) +
+  "). The handoff cost is an adjustable assumption; actual costs depend on traffic and real handoff frequency.";
 }
 
 $("monthly").addEventListener("input",updateCalculator);
