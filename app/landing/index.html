@@ -685,7 +685,7 @@ fetch("results.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
 
 }).catch(()=>{document.getElementById("kpis").innerHTML=`<div class="kpi"><div class="l">Status</div><div class="v">Unavailable</div><div class="s">The results file could not be loaded. Please reload the page.</div></div>`});
 // ---- Live Server connector ----
-const DEFAULT_LIVE_SERVER = "";
+const DEFAULT_LIVE_SERVER = "https://scopewise.ngrok-free.dev";
 const STORAGE_KEY = "scopewise_live_server_url";
 const NGROK_HDR = {"ngrok-skip-browser-warning":"true"};
 let liveSessionId = "web-" + Math.random().toString(36).slice(2, 10);
