@@ -1,0 +1,21 @@
+# Cloud model configuration for 24/7 Hugging Face Spaces deployment.
+# Activated when GALENT_MODELS_CONFIG=configs/models_cloud.yaml.
+# Local RTX 5050/5060 runs continue to use configs/models.yaml unchanged.
+#
+# Option A2 (default): OpenAI-compatible open-weights endpoint (e.g. Groq / OpenRouter)
+#   Set Space secrets: OPENAI_API_KEY, OPENAI_BASE_URL (default https://api.groq.com/openai/v1)
+# Option A1 (Bedrock): change backend to `bedrock`, add `region: us-east-1`, and set
+#   Space secrets: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION.
+tiers:
+  small:
+    backend: openai_compatible
+    id: llama-3.1-8b-instant
+    max_tokens: 400
+  large:
+    backend: openai_compatible
+    id: llama-3.3-70b-versatile
+    max_tokens: 500
+embedder:
+  name: BAAI/bge-small-en-v1.5
+reranker:
+  name: cross-encoder/ms-marco-MiniLM-L-6-v2

@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+build/
+.env
+runs_v2/
+runs_round1_and_v2.zip
+runs_v2.zip
+.pytest_cache/

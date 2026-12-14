@@ -40,6 +40,25 @@ def _bedrock(model_id, region, system, messages, max_tokens):
             raise
 
 
+def _openai_compatible(model_id, system, messages, max_tokens):
+    base_url = os.environ.get("OPENAI_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("OPENAI_API_KEY is not set for cloud openai_compatible backend.")
+    msgs = [{"role": "system", "content": system}] + messages
+    r = requests.post(
+        f"{base_url}/chat/completions",
+        timeout=120,
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        json={"model": model_id, "messages": msgs, "temperature": 0, "max_tokens": max_tokens},
+    )
+    r.raise_for_status()
+    j = r.json()
+    usage = j.get("usage", {})
+    text = j["choices"][0]["message"]["content"]
+    return text, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0), ""
+
+
 def llm(system, messages, tier, ledger, stage="llm_generate"):
     """messages: [{'role': 'user'|'assistant', 'content': str}] ending with a user message."""
     cfg = config.load("models")["tiers"][tier]
@@ -54,6 +73,9 @@ def llm(system, messages, tier, ledger, stage="llm_generate"):
         ledger.check_cap()
         region = config.require(cfg["region"], f"models.yaml:tiers.{tier}.region")
         text, i, o, note = _bedrock(model, region, system, messages, cfg["max_tokens"])
+    elif backend in ("openai", "openai_compatible"):
+        ledger.check_cap()
+        text, i, o, note = _openai_compatible(model, system, messages, cfg["max_tokens"])
     else:
         raise ValueError(f"Unknown backend {backend}")
     ledger.log(stage, backend, model, i, o, time.perf_counter() - t0, note=note, watts_key="gpu_watts")

@@ -238,4 +238,38 @@ def test_api_endpoints():
     assert r_after.status_code == 200
 
 
+def test_cloud_models_config_and_rate_guard(monkeypatch):
+    from galent import config as cfg_mod, llm as llm_mod
+    from galent.ledger import Ledger
+
+    cfg_mod.clear_overrides()
+    monkeypatch.setenv("GALENT_MODELS_CONFIG", "configs/models_cloud.yaml")
+    loaded = cfg_mod.load("models")
+    assert loaded["tiers"]["small"]["backend"] == "openai_compatible"
+
+    p = factory.build_pipeline("ALL", "cloud-cap")
+    assert p.L.max_hosted_calls == 50
+
+    monkeypatch.setattr(llm_mod, "FAKE", None)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+
+    class FakeResp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "choices": [{"message": {"content": "[ANSWER] 800 rupees [meals-001]."}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 15},
+            }
+
+    monkeypatch.setattr(llm_mod.requests, "post", lambda *a, **kw: FakeResp())
+    L = Ledger("cloud-t", "ALL", max_hosted_calls=1)
+    out = llm_mod.llm("sys", [{"role": "user", "content": "hi"}], "small", L)
+    assert "800 rupees" in out
+    with pytest.raises(RuntimeError, match="Hosted call cap reached"):
+        llm_mod.llm("sys", [{"role": "user", "content": "hi"}], "small", L)
+    cfg_mod.clear_overrides()
+
+
 

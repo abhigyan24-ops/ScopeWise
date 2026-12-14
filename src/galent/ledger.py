@@ -51,6 +51,12 @@ class Ledger:
             cache_hit=False, note="", watts_key="gpu_watts"):
         if backend == "bedrock":
             cost, method = self.hosted_cost(model, in_tok, out_tok), "list_price"
+        elif backend in ("openai", "openai_compatible"):
+            hosted_prices = config.load("pricing").get("hosted", {})
+            if model in hosted_prices:
+                cost, method = self.hosted_cost(model, in_tok, out_tok), "list_price"
+            else:
+                cost, method = 0.0, "api_unlisted"
         else:
             cost, method = self.local_cost(seconds, watts_key), "local_amortized"
         self.rows.append(dict(run_id=self.run_id, config=self.cfg_name, **self.ctx, stage=stage,

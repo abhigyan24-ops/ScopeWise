@@ -23,8 +23,11 @@ def load(name):
         return _override[name]
     if name not in _cache:
         path = ROOT / "configs" / f"{name}.yaml"
-        if name == "models" and os.environ.get("GALENT_MODELS"):
-            path = pathlib.Path(os.environ["GALENT_MODELS"])  # offline fallback file
+        if name == "models":
+            models_env = os.environ.get("GALENT_MODELS_CONFIG") or os.environ.get("GALENT_MODELS")
+            if models_env:
+                p = pathlib.Path(models_env)
+                path = p if p.is_absolute() else (ROOT / p)
         if name == "assumptions" and os.environ.get("GALENT_ASSUMPTIONS"):
             path = pathlib.Path(os.environ["GALENT_ASSUMPTIONS"])  # per-machine dev-wiring file
         _cache[name] = yaml.safe_load(path.read_text(encoding="utf-8"))
